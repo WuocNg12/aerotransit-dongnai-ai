@@ -1132,32 +1132,38 @@ h1, h2, h3, h4, .brand-copy strong, .stub-time {
 
 /* ========== MOBILE RESPONSIVE (<= 768px) ========== */
 @media (max-width: 768px) {
-  .container { width: calc(100% - 1.5rem); max-width: 100%; }
+  .container { width: 100%; max-width: 100%; padding-left: 0.9rem; padding-right: 0.9rem; }
   .desk-nav { display: none; }
   .zoom-val { display: none; }
   .topbar-inner {
+    display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     min-height: auto;
-    padding: 0.5rem 0;
-    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    gap: 0.35rem;
   }
   .brand-copy small { display: none; }
-  .brand-copy strong { font-size: 0.96rem; }
-  .utility-group { gap: 0.3rem; flex-wrap: wrap; justify-content: flex-end; }
-  .lang-btn { padding: 0.24rem 0.38rem; font-size: 0.66rem; }
-  .zoom-btn { padding: 0.24rem 0.36rem; font-size: 0.66rem; }
-  .theme-btn { width: 1.9rem; height: 1.9rem; }
-  .main-shell { padding: 0.9rem 0 6.2rem; }
-  .hero-stage { padding: 1.45rem 1.15rem; border-radius: 1.25rem; }
-  .hero-stage h1 { font-size: 1.38rem; }
-  .hero-stage p { font-size: 0.88rem; }
-  .hero-highlights span { font-size: 0.72rem; padding: 0.3rem 0.65rem; }
-  .card { padding: 1rem; border-radius: 1.15rem; min-width: 0; }
+  .brand-copy strong { font-size: 0.95rem; }
+  .brand-icon { width: 2rem; height: 2rem; border-radius: 0.65rem; }
+  .utility-group { gap: 0.3rem; flex-shrink: 1; min-width: 0; justify-content: flex-end; }
+  .lang-box { order: 3; width: 100%; justify-content: center; margin-top: 0.1rem; }
+  .topbar-inner > .utility-group { display: contents; }
+  .zoom-box { margin-left: auto; }
+  .lang-btn { padding: 0.28rem 0.65rem; font-size: 0.72rem; flex: 1; text-align: center; }
+  .zoom-btn { padding: 0.26rem 0.48rem; font-size: 0.7rem; }
+  .theme-btn { width: 1.95rem; height: 1.95rem; flex-shrink: 0; }
+  .main-shell { padding: 0.85rem 0.9rem 6.2rem; }
+  .hero-stage { padding: 1.35rem 1.05rem; border-radius: 1.2rem; }
+  .hero-stage h1 { font-size: 1.32rem; }
+  .hero-stage p { font-size: 0.86rem; }
+  .hero-highlights span { font-size: 0.72rem; padding: 0.28rem 0.6rem; }
+  .card { padding: 0.95rem; border-radius: 1.1rem; min-width: 0; }
   .setup-block, .setup-mini-inputs, .seg-toggle { min-width: 0; }
   .duration-pills { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .setup-mini-inputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .seg-toggle { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .toggle-opt { font-size: 0.74rem; padding: 0.6rem 0.4rem; }
+  .toggle-opt { font-size: 0.74rem; padding: 0.58rem 0.35rem; }
   .input-group input, .input-group select, .chat-input-row input { font-size: 16px; min-width: 0; }
   .chat-input-row { min-width: 0; }
 
