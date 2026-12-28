@@ -1,0 +1,373 @@
+{
+  "meta": {
+    "source": "Cơ sở tri thức chuẩn hóa (Local RAG) – Đội AEROTRANSIT (DNTU)",
+    "airport": "Cảng hàng không quốc tế Long Thành (LTIA)",
+    "note": "Khoảng cách đường bộ ước tính theo mạng lưới giao thông kết nối hiện hữu và quy hoạch tại Đồng Nai."
+  },
+  "destinations": [
+    {
+      "id": "lt-food-hub",
+      "name_vi": "Không gian Ẩm thực địa phương Long Thành",
+      "name_en": "Long Thanh Local Culinary Hub",
+      "ring": 1,
+      "distance_km": 14,
+      "travel_minutes_oneway": 22,
+      "visit_duration_minutes": 60,
+      "category": "food",
+      "highlights_vi": "Thưởng thức đặc sản địa phương quanh khu vực Long Thành (bánh hỏi, bò tươi, sữa tươi bản địa), phù hợp khách có quỹ thời gian ngắn.",
+      "highlights_en": "Sample authentic local dishes around Long Thanh (fresh local dairy, grilled beef, rice vermicelli) ideal for tight layovers.",
+      "estimated_cost_vnd": 180000,
+      "coordinates_hint": "Trung tâm Long Thành – QL51"
+    },
+    {
+      "id": "son-tien",
+      "name_vi": "KDL sinh thái Sơn Tiên (The Amazing Bay)",
+      "name_en": "Son Tien Ecotourism & Water Park",
+      "ring": 1,
+      "distance_km": 18,
+      "travel_minutes_oneway": 28,
+      "visit_duration_minutes": 110,
+      "category": "eco",
+      "highlights_vi": "Tổ hợp du lịch sinh thái và giải trí ven QL51, vị trí thuận tiện nhất trên trục kết nối trực tiếp từ sân bay Long Thành hướng Biên Hòa.",
+      "highlights_en": "Large-scale ecotourism and leisure complex directly along Highway 51 connecting Long Thanh Airport toward Bien Hoa.",
+      "estimated_cost_vnd": 450000,
+      "coordinates_hint": "Phường An Hòa, Biên Hòa (QL51)"
+    },
+    {
+      "id": "long-hung-river",
+      "name_vi": "Bến thuyền & Cảnh quan ven sông Đồng Nai (Long Hưng)",
+      "name_en": "Long Hung Riverside Promenade",
+      "ring": 1,
+      "distance_km": 20,
+      "travel_minutes_oneway": 32,
+      "visit_duration_minutes": 70,
+      "category": "eco",
+      "highlights_vi": "Không gian thoáng đãng ven sông Đồng Nai thuộc phân khu du lịch sinh thái cửa ngõ, lý tưởng dạo bộ thư giãn và thưởng thức cà phê ngắm sông.",
+      "highlights_en": "Scenic riverside promenade along the Dong Nai River gateway, ideal for relaxing coffee breaks and sunset photography.",
+      "estimated_cost_vnd": 150000,
+      "coordinates_hint": "Xã Long Hưng, Biên Hòa"
+    },
+    {
+      "id": "giang-dien",
+      "name_vi": "Khu du lịch sinh thái Thác Giang Điền",
+      "name_en": "Giang Dien Waterfall Eco-Park",
+      "ring": 2,
+      "distance_km": 28,
+      "travel_minutes_oneway": 42,
+      "visit_duration_minutes": 100,
+      "category": "eco",
+      "highlights_vi": "Thắng cảnh thác nước tự nhiên xanh mát giữa không gian cây xanh rộng lớn tại Trảng Bom, rất được du khách yêu thiên nhiên ưa chuộng.",
+      "highlights_en": "Lush natural waterfall eco-park in Trang Bom offering cool cascades, walking paths, and open-air local dining.",
+      "estimated_cost_vnd": 250000,
+      "coordinates_hint": "Xã Giang Điền, Trảng Bom"
+    },
+    {
+      "id": "cu-lao-pho",
+      "name_vi": "Cù lao Phố – Không gian di sản thương cảng cổ",
+      "name_en": "Cu Lao Pho Heritage Island",
+      "ring": 2,
+      "distance_km": 34,
+      "travel_minutes_oneway": 50,
+      "visit_duration_minutes": 75,
+      "category": "culture",
+      "highlights_vi": "Vùng đất hơn 300 năm hình thành Biên Hòa với kiến trúc đình chùa cổ kính (Chùa Ông, Đền thờ Nguyễn Hữu Cảnh) và câu chuyện giao thương sông nước.",
+      "highlights_en": "Historic river island with over 300 years of Bien Hoa heritage, featuring ancient temples and river trade storytelling.",
+      "estimated_cost_vnd": 120000,
+      "coordinates_hint": "Phường Hiệp Hòa, Biên Hòa"
+    },
+    {
+      "id": "bien-hoa-pottery",
+      "name_vi": "Làng nghề Gốm mỹ nghệ Biên Hòa",
+      "name_en": "Bien Hoa Artisanal Pottery Village",
+      "ring": 2,
+      "distance_km": 35,
+      "travel_minutes_oneway": 52,
+      "visit_duration_minutes": 80,
+      "category": "culture",
+      "highlights_vi": "Tìm hiểu kỹ thuật men xanh đồng trổ bông nổi tiếng thế giới của Gốm Biên Hòa, tự tay trải nghiệm nặn gốm và chọn quà lưu niệm thủ công.",
+      "highlights_en": "Discover world-renowned emerald-glazed Bien Hoa ceramics, join a hands-on pottery session, and shop artisan souvenirs.",
+      "estimated_cost_vnd": 220000,
+      "coordinates_hint": "Khu vực Bửu Long / Tân Hạnh, Biên Hòa"
+    },
+    {
+      "id": "tran-bien-temple",
+      "name_vi": "Văn miếu Trấn Biên",
+      "name_en": "Tran Bien Temple of Literature",
+      "ring": 2,
+      "distance_km": 36,
+      "travel_minutes_oneway": 54,
+      "visit_duration_minutes": 70,
+      "category": "culture",
+      "highlights_vi": "Văn miếu đầu tiên ở vùng đất Nam Bộ (xây dựng năm 1715), biểu tượng truyền thống hiếu học và chiều sâu lịch sử văn hóa của Đồng Nai.",
+      "highlights_en": "Southern Vietnam's first Temple of Literature (est. 1715), showcasing classical architecture and Dong Nai's scholarly heritage.",
+      "estimated_cost_vnd": 80000,
+      "coordinates_hint": "Phường Bửu Long, Biên Hòa"
+    },
+    {
+      "id": "bien-hoa-cuisine",
+      "name_vi": "Phố ẩm thực sông nước & Chợ đêm Biên Hòa",
+      "name_en": "Bien Hoa Riverside Culinary Street",
+      "ring": 2,
+      "distance_km": 37,
+      "travel_minutes_oneway": 55,
+      "visit_duration_minutes": 75,
+      "category": "food",
+      "highlights_vi": "Khám phá ẩm thực địa phương đặc sắc như lẩu lá khổ qua rừng, chả lụi, gỏi cá Biên Hòa bên bờ sông Đồng Nai mát lành.",
+      "highlights_en": "Evening culinary experience featuring wild bitter-melon leaf hotpot, grilled rice-paper rolls, and regional riverside dishes.",
+      "estimated_cost_vnd": 260000,
+      "coordinates_hint": "Trung tâm Biên Hòa (ven sông Đồng Nai)"
+    },
+    {
+      "id": "buu-long-park",
+      "name_vi": "Khu du lịch Bửu Long (Hồ Long Ẩn)",
+      "name_en": "Buu Long Scenic Lake Park",
+      "ring": 2,
+      "distance_km": 39,
+      "travel_minutes_oneway": 58,
+      "visit_duration_minutes": 90,
+      "category": "eco",
+      "highlights_vi": "Cụm hồ nước và núi đá vôi được ví như “Vịnh Hạ Long thu nhỏ” của vùng Đông Nam Bộ, thích hợp tham quan chụp ảnh và nghỉ ngơi.",
+      "highlights_en": "Picturesque lake and limestone outcrop landscape nicknamed the miniature Ha Long Bay of Southern Vietnam.",
+      "estimated_cost_vnd": 200000,
+      "coordinates_hint": "Phường Bửu Long, Biên Hòa"
+    },
+    {
+      "id": "tan-trieu-pomelo",
+      "name_vi": "Làng bưởi Tân Triều",
+      "name_en": "Tan Trieu Pomelo Village",
+      "ring": 2,
+      "distance_km": 42,
+      "travel_minutes_oneway": 62,
+      "visit_duration_minutes": 95,
+      "category": "food",
+      "highlights_vi": "Tham quan vườn bưởi đường lá cam trứ danh, thưởng thức gỏi bưởi Tân Triều, gà hấp bưởi và mua rượu bưởi đặc sản OCOP chính gốc.",
+      "highlights_en": "Stroll through heritage pomelo orchards, taste famous pomelo salad and pomelo-steamed chicken, and sample local OCOP pomelo wine.",
+      "estimated_cost_vnd": 300000,
+      "coordinates_hint": "Xã Tân Bình, Vĩnh Cửu"
+    },
+    {
+      "id": "tri-an-lake",
+      "name_vi": "Hồ Trị An – Nghỉ dưỡng sinh thái lòng hồ",
+      "name_en": "Tri An Lake Eco-Retreat",
+      "ring": 3,
+      "distance_km": 50,
+      "travel_minutes_oneway": 78,
+      "visit_duration_minutes": 180,
+      "category": "eco",
+      "highlights_vi": "Không gian sinh thái hồ nước rộng lớn hàng đầu miền Nam, lý tưởng cho khách dừng chân dài (Stopover 15–24h) ngắm bình minh, chèo SUP và ẩm thực lòng hồ.",
+      "highlights_en": "Expansive tranquil reservoir ideal for 15–24h stopovers featuring eco-lakeside stays, sunrise views, SUP paddling, and lake cuisine.",
+      "estimated_cost_vnd": 650000,
+      "coordinates_hint": "Huyện Vĩnh Cửu, Đồng Nai"
+    },
+    {
+      "id": "ma-da-forest",
+      "name_vi": "Khu Bảo tồn Thiên nhiên – Văn hóa Đồng Nai (Mã Đà)",
+      "name_en": "Dong Nai Nature & Culture Reserve (Ma Da)",
+      "ring": 3,
+      "distance_km": 54,
+      "travel_minutes_oneway": 85,
+      "visit_duration_minutes": 150,
+      "category": "eco",
+      "highlights_vi": "Tuyến khám phá rừng xanh và di tích lịch sử Chiến khu Đ mang giá trị giáo dục sinh thái cao, dành riêng cho khách nối chuyến dài ngày.",
+      "highlights_en": "Protected rainforest corridor and heritage reserve offering guided eco-trails for travelers with long stopovers.",
+      "estimated_cost_vnd": 400000,
+      "coordinates_hint": "Xã Mã Đà, Vĩnh Cửu"
+    }
+  ],
+  "ocop_products": [
+    {
+      "id": "ocop-buoi-tan-trieu",
+      "name": "Hộp quà Bưởi đường lá cam Tân Triều (2 trái chọn lọc)",
+      "rating": "OCOP 4 sao",
+      "origin": "Xã Tân Bình, Vĩnh Cửu",
+      "price_vnd": 195000,
+      "price_usd": 7.8,
+      "delivery_minutes": 25,
+      "carry_on_ok": true,
+      "badge": "Bán chạy #1",
+      "story": "Giống bưởi trứ danh đất cù lao Tân Triều, vỏ mỏng, vị ngọt thanh, đóng hộp chuẩn xách tay sân bay."
+    },
+    {
+      "id": "ocop-gom-bien-hoa",
+      "name": "Cốc & Đĩa lưu niệm Gốm mỹ nghệ Biên Hòa (Men xanh đồng)",
+      "rating": "OCOP 4 sao",
+      "origin": "Biên Hòa, Đồng Nai",
+      "price_vnd": 260000,
+      "price_usd": 10.4,
+      "delivery_minutes": 20,
+      "carry_on_ok": true,
+      "badge": "Quà di sản",
+      "story": "Chế tác thủ công theo dòng men xanh đồng trổ bông đặc trưng hơn 100 năm của gốm Biên Hòa."
+    },
+    {
+      "id": "ocop-mit-say",
+      "name": "Combo Trái cây sấy giòn OCOP Đồng Nai (Mít, chuối, khoai)",
+      "rating": "OCOP 4 sao",
+      "origin": "Long Khánh – Đồng Nai",
+      "price_vnd": 135000,
+      "price_usd": 5.4,
+      "delivery_minutes": 15,
+      "carry_on_ok": true,
+      "badge": "Tiện mang bay",
+      "story": "Sản xuất từ nguồn trái cây tươi đất đỏ Long Khánh, không phẩm màu, túi zip gọn nhẹ mang lên khoang bay."
+    },
+    {
+      "id": "ocop-ruou-buoi",
+      "name": "Rượu bưởi Tân Triều đặc sản (Chai quà mini 100ml)",
+      "rating": "OCOP 4 sao",
+      "origin": "Vĩnh Cửu, Đồng Nai",
+      "price_vnd": 165000,
+      "price_usd": 6.6,
+      "delivery_minutes": 25,
+      "carry_on_ok": true,
+      "badge": "Chuẩn 100ml",
+      "story": "Ủ lên men tự nhiên từ tép bưởi Tân Triều; phiên bản chai 100ml đóng túi an ninh đạt chuẩn chất lỏng hàng không."
+    },
+    {
+      "id": "ocop-ca-phe",
+      "name": "Cà phê hạt rang mộc Đất Đỏ Đồng Nai (Hộp phin giấy 250g)",
+      "rating": "OCOP 4 sao",
+      "origin": "Cẩm Mỹ – Đồng Nai",
+      "price_vnd": 150000,
+      "price_usd": 6.0,
+      "delivery_minutes": 15,
+      "carry_on_ok": true,
+      "badge": "Hương vị Việt",
+      "story": "Hạt Robusta tuyển chọn vùng đất đỏ bazan gần Long Thành, tiện pha túi lọc mang theo hành trình quốc tế."
+    },
+    {
+      "id": "ocop-mat-ong",
+      "name": "Mật ong rừng tự nhiên Trị An (Set 2 lọ mini 45ml)",
+      "rating": "OCOP 4 sao",
+      "origin": "Khu vực Hồ Trị An, Vĩnh Cửu",
+      "price_vnd": 180000,
+      "price_usd": 7.2,
+      "delivery_minutes": 20,
+      "carry_on_ok": true,
+      "badge": "Thiên nhiên xanh",
+      "story": "Thu hoạch bền vững quanh khu rừng phòng hộ Trị An; đóng gói cặp lọ nhỏ dưới 100ml đúng chuẩn an ninh bay."
+    }
+  ],
+  "culture_lens_samples": [
+    {
+      "id": "goi-buoi",
+      "title_vi": "Gỏi bưởi Tân Triều",
+      "category_label": "Ẩm thực đặc sản",
+      "icon": "🥗",
+      "accent": "#0D9488",
+      "allergens": ["Tôm khô / Hải sản giáp xác", "Đậu phộng rang (lạc)", "Nước mắm (cá)"],
+      "translations": {
+        "vi": {
+          "title": "Gỏi bưởi Tân Triều",
+          "story": "Món ăn biểu tượng của Làng bưởi Tân Triều (Vĩnh Cửu, Đồng Nai). Tép bưởi đường lá cam giòn mọng được tách khéo không nát, trộn cùng tôm đất, thịt ba rọi, rau răm và đậu phộng rang, tạo vị chua ngọt thanh mát rất hợp khẩu vị du khách quốc tế.",
+          "eating_tip": "Thưởng thức cùng bánh phồng tôm giòn. Có thể yêu cầu bếp bỏ đậu phộng hoặc tôm nếu bị dị ứng."
+        },
+        "en": {
+          "title": "Tan Trieu Pomelo Salad",
+          "story": "The signature dish of Tan Trieu Pomelo Village (Dong Nai). Hand-separated sweet-tart pomelo segments are gently tossed with local shrimp, herbs, roasted peanuts, and light fish-sauce dressing for a refreshing citrus crunch.",
+          "eating_tip": "Best paired with crispy shrimp crackers. Ask for no peanuts or shellfish if you have food allergies."
+        },
+        "ko": {
+          "title": "탄찌에우 자몽 샐러드 (고이 부어이)",
+          "story": "동나이 탄찌에우 마을의 대표 요리입니다. 달콤하고 아삭한 자몽 과육에 새우, 신선한 허브, 구운 땅콩을 곁들여 상큼하게 즐길 수 있는 지역 특선 샐러드입니다.",
+          "eating_tip": "새우 과자와 함께 드시면 더욱 맛있습니다. 땅콩이나 갑각류 알레르기가 있다면 미리 빼달라고 요청하세요."
+        },
+        "ja": {
+          "title": "タンチエウ産ポメロサラダ（ゴイ・ブオイ）",
+          "story": "ドンナイ省タンチエウ村の代表的な郷土料理です。甘みと酸味のバランスが良いポメロの果肉に、海老、ハーブ、ピーナッツを合わせた爽やかな一品です。",
+          "eating_tip": "えびせんべいに乗せてお召し上がりください。甲殻類・ピーナッツのアレルギーがある方は事前にお伝えください。"
+        }
+      }
+    },
+    {
+      "id": "gom-bien-hoa",
+      "title_vi": "Gốm mỹ nghệ Biên Hòa (Men xanh đồng)",
+      "category_label": "Di sản làng nghề",
+      "icon": "🏺",
+      "accent": "#0284C7",
+      "allergens": ["Không chứa chất gây dị ứng thực phẩm (Sản phẩm thủ công mỹ nghệ)"],
+      "translations": {
+        "vi": {
+          "title": "Gốm mỹ nghệ Biên Hòa",
+          "story": "Hình thành và phát triển hơn một thế kỷ dọc sông Đồng Nai, Gốm Biên Hòa nổi tiếng với sắc men xanh đồng trổ bông độc bản cùng nét khắc chìm tinh xảo. Đây là sản phẩm giao thoa độc đáo giữa kỹ thuật gốm Chăm – Hoa – Việt và mỹ thuật Pháp đầu thế kỷ XX.",
+          "eating_tip": "Mẹo mua quà bay: Chọn bình hoặc cốc mini có dấu chứng nhận OCOP và yêu cầu bọc xốp chống sốc chuẩn xách tay."
+        },
+        "en": {
+          "title": "Bien Hoa Artisanal Ceramics",
+          "story": "Crafted for over a century along the Dong Nai River, Bien Hoa pottery is celebrated for its signature copper-green speckled glaze and incised decorative motifs blending Vietnamese, Chinese, Cham, and classical French artistry.",
+          "eating_tip": "Travel tip: Opt for compact OCOP-certified mugs or mini vases bubble-wrapped for cabin carry-on."
+        },
+        "ko": {
+          "title": "비엔호아 전통 도자기 (청동 유약)",
+          "story": "동나이강을 따라 100년 이상 이어져 온 비엔호아 도자기는 독특한 청동 녹색 유약과 섬세한 음각 문양으로 세계적인 명성을 지니고 있습니다.",
+          "eating_tip": "기내 반입 팁: OCOP 인증 미니 컵이나 소형 화병을 선택하고 에어캡 포장을 요청하세요."
+        },
+        "ja": {
+          "title": "ビエンホア伝統陶器（青銅釉）",
+          "story": "ドンナイ川沿いで1世紀以上受け継がれてきたビエンホア陶器は、独特の青銅グリーンの釉薬と精緻な彫り模様で知られています。",
+          "eating_tip": "機内持ち込みヒント：OCOP認証のミニマグや小瓶を選び、緩衝材での梱包をおすすめします。"
+        }
+      }
+    },
+    {
+      "id": "lau-kho-qua-rung",
+      "title_vi": "Lẩu lá khổ qua rừng Đồng Nai",
+      "category_label": "Ẩm thực bản địa",
+      "icon": "🍲",
+      "accent": "#0F2B5B",
+      "allergens": ["Cá / Nước mắm", "Ớt tươi (tùy khẩu vị cay)"],
+      "translations": {
+        "vi": {
+          "title": "Lẩu lá khổ qua rừng Đồng Nai",
+          "story": "Món ăn dân dã giàu dinh dưỡng đặc trưng vùng Đông Nam Bộ và quanh hồ Trị An. Lá khổ qua rừng có vị đắng dịu hậu ngọt, nấu cùng cá thác lác hoặc sườn non giúp thanh nhiệt cơ thể sau chuyến bay dài.",
+          "eating_tip": "Nên nhúng lá vừa chín tới để giữ độ giòn xanh và vị hậu ngọt tự nhiên."
+        },
+        "en": {
+          "title": "Dong Nai Wild Bitter-Melon Leaf Hotpot",
+          "story": "A nourishing local favorite around Tri An and Dong Nai. Wild bitter-melon leaves lend a gentle herbal bitterness with a sweet finish, simmered with featherback fish paste or pork ribs — ideal for refreshing after a long flight.",
+          "eating_tip": "Blanch the leaves briefly in the broth to preserve their crisp texture and subtle sweetness."
+        },
+        "ko": {
+          "title": "동나이 야생 여주잎 전골",
+          "story": "긴 비행 후 몸을 가볍게 해주는 동나이 지역 건강식입니다. 은은한 쓴맛 뒤 깔끔한 단맛이 도는 야생 여주잎을 생선 완자나 돼지갈비 육수에 살짝 데쳐 먹습니다.",
+          "eating_tip": "잎이 아삭하게 익을 정도로만 살짝 데쳐 드시는 것이 가장 좋습니다."
+        },
+        "ja": {
+          "title": "ドンナイ野生ゴーヤの葉鍋",
+          "story": "長時間のフライト後のリフレッシュに最適な郷土鍋です。ほろ苦さとほのかな甘みのある野生ゴーヤの葉を、魚のすり身や豚骨スープでさっと煮ていただきます。",
+          "eating_tip": "葉はさっと火を通すことで、シャキシャキした食感と香りを楽しめます。"
+        }
+      }
+    },
+    {
+      "id": "trai-cay-say-ocop",
+      "title_vi": "Đặc sản Mít & Trái cây sấy OCOP",
+      "category_label": "Quà tặng OCOP",
+      "icon": "🎁",
+      "accent": "#D97706",
+      "allergens": ["Không chứa gluten / Đậu phộng (kiểm tra bao bì từng cơ sở)"],
+      "translations": {
+        "vi": {
+          "title": "Trái cây sấy giòn OCOP Đồng Nai",
+          "story": "Đồng Nai được mệnh danh là “thủ phủ trái cây” Đông Nam Bộ với vùng đất đỏ bazan màu mỡ tại Long Khánh. Công nghệ sấy chân không giúp giữ trọn hương vị tự nhiên, giòn rụm và tiện bảo quản trong các chuyến bay quốc tế.",
+          "eating_tip": "Đóng gói túi zip đạt chuẩn OCOP 4 sao, hoàn toàn phù hợp mang trực tiếp lên hành lý xách tay."
+        },
+        "en": {
+          "title": "Dong Nai OCOP Crispy Dried Fruits",
+          "story": "Sourced from fertile basalt soil orchards in Long Khanh — Southern Vietnam's fruit capital. Vacuum-dried technology preserves natural aroma and crispness, making it a worry-free cabin-friendly souvenir.",
+          "eating_tip": "Sealed in OCOP 4-star resealable pouches, 100% safe for airport security carry-on."
+        },
+        "ko": {
+          "title": "동나이 OCOP 바삭한 건과일",
+          "story": "남부 과일의 본고장 롱카인 비옥한 적토에서 자란 과일을 진공 건조해 자연의 맛과 바삭함을 살린 인기 기내 기념품입니다.",
+          "eating_tip": "OCOP 4성 인증 지퍼백 포장으로 기내 수하물 휴대에 전혀 문제없습니다."
+        },
+        "ja": {
+          "title": "ドンナイOCOPドライフルーツ",
+          "story": "肥沃な赤土のロンカイン産フルーツを真空乾燥させた名産品です。自然な香りとサクサク感があり、国際線のお土産として非常に人気です。",
+          "eating_tip": "OCOP 4つ星認証のチャック袋入りで、機内持ち込みにもそのまま対応します。"
+        }
+      }
+    }
+  ]
+}
