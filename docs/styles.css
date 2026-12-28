@@ -193,7 +193,7 @@ h1, h2, h3, h4, .brand-name, .rb-time {
 /* ========== HERO ONBOARDING ========== */
 .hero {
   text-align: center;
-  max-width: 780px;
+  max-width: 860px;
   margin: 4px auto 28px;
 }
 
@@ -214,9 +214,10 @@ h1, h2, h3, h4, .brand-name, .rb-time {
 
 .hero h1 {
   margin: 0 0 14px;
-  font-size: clamp(1.65rem, 3.2vw, 2.38rem);
+  font-size: clamp(1.6rem, 3vw, 2.24rem);
   line-height: 1.24;
   font-weight: 800;
+  text-wrap: balance;
 }
 
 .gradient-text {
