@@ -1,375 +1,357 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AeroTransit DongNai AI — Khám phá Đồng Nai an toàn giờ bay</title>
-  <meta name="description" content="Biến thời gian chờ nối chuyến tại Sân bay Quốc tế Long Thành thành chuyến dạo chơi Đồng Nai an toàn tuyệt đối giờ lên máy bay." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>AeroTransit DongNai AI</title>
+  <meta name="description" content="Trợ lý hành trình quá cảnh thông minh tại Sân bay Quốc tế Long Thành, kết nối văn hóa, ẩm thực và đặc sản OCOP Đồng Nai." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Thanh điều hướng kính mờ tối giản -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand" id="brandHomeLink">
-        <div class="brand-mark" aria-hidden="true">
+  <!-- Màn hình Intro Splash ngắn gọn, chạm để bỏ qua -->
+  <div class="intro-splash" id="introSplash" role="dialog" aria-label="AeroTransit DongNai AI">
+    <div class="splash-inner">
+      <div class="splash-radar">
+        <span class="radar-ring r1"></span>
+        <span class="radar-ring r2"></span>
+        <div class="splash-logo">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
           </svg>
         </div>
-        <div class="brand-text">
-          <span class="brand-name">AeroTransit</span>
-          <span class="brand-meta">Long Thành • Đồng Nai</span>
+      </div>
+      <div class="splash-brand">AeroTransit <span>DongNai</span></div>
+      <p class="splash-sub" data-i18n="splash_sub">Trợ lý quá cảnh thông minh tại Sân bay Long Thành</p>
+    </div>
+  </div>
+
+  <!-- Header kính mờ tinh gọn -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="brandHomeLink">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>AeroTransit</strong>
+          <small>Long Thanh • Dong Nai</small>
         </div>
       </a>
 
-      <nav class="seg-nav" aria-label="Tính năng chính">
-        <button type="button" class="seg-btn active" data-tab="planner">
-          <span>🧭</span><span>Thiết kế chuyến đi</span>
+      <!-- Tab chính trên Desktop & iPad -->
+      <nav class="desk-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-pill active" data-tab="planner">
+          <span class="nav-ico">🧭</span><span data-i18n="nav_planner">Hành trình</span>
         </button>
-        <button type="button" class="seg-btn" data-tab="vision">
-          <span>📸</span><span>Dịch món ăn &amp; Văn hóa</span>
+        <button type="button" class="nav-pill" data-tab="vision">
+          <span class="nav-ico">📸</span><span data-i18n="nav_vision">Ống kính AI</span>
         </button>
-        <button type="button" class="seg-btn" data-tab="ocop">
-          <span>🎁</span><span>Quà đặc sản tại sân bay</span>
-          <span class="nav-badge hidden" id="cartBadge">0</span>
+        <button type="button" class="nav-pill" data-tab="ocop">
+          <span class="nav-ico">🎁</span><span data-i18n="nav_ocop">Quà cổng bay</span>
+          <span class="pill-count hidden" id="cartBadgeDesk">0</span>
         </button>
       </nav>
 
-      <div class="nav-right">
-        <div class="lang-pills" role="group" aria-label="Ngôn ngữ">
+      <!-- Cụm tiện ích: Ngôn ngữ, Zoom, Dark Mode -->
+      <div class="utility-group">
+        <div class="lang-box" role="group" aria-label="Ngôn ngữ">
           <button type="button" class="lang-btn active" data-lang="vi">VI</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="ko">KO</button>
           <button type="button" class="lang-btn" data-lang="ja">JA</button>
         </div>
-        <button type="button" class="ai-pill-btn" id="openApiModalBtn" title="Tùy chọn kết nối Gemini AI">
-          <span class="ai-dot" id="apiStatusDot"></span>
-          <span>✨ Cài đặt AI</span>
+
+        <div class="zoom-box" role="group" aria-label="Cỡ chữ giao diện">
+          <button type="button" class="zoom-btn" id="zoomOutBtn" title="Thu nhỏ giao diện">A-</button>
+          <span class="zoom-val" id="zoomVal">100%</span>
+          <button type="button" class="zoom-btn" id="zoomInBtn" title="Phóng to giao diện">A+</button>
+        </div>
+
+        <button type="button" class="theme-btn" id="themeToggleBtn" aria-label="Đổi giao diện sáng tối" title="Sáng / Tối">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="container page-wrap" id="top">
-    <!-- ==================== TAB 1: THIẾT KẾ CHUYẾN ĐI ==================== -->
+  <main class="container main-shell" id="top">
+    <!-- ==================== TAB 1: HÀNH TRÌNH ==================== -->
     <section id="tab-planner" class="tab-panel active">
-      <!-- Hero Onboarding: nhìn 3 giây hiểu ngay web làm gì -->
-      <div class="hero">
-        <div class="hero-eyebrow">✈️ Dành cho hành khách chờ nối chuyến tại Sân bay Quốc tế Long Thành</div>
-        <h1>Biến thời gian chờ bay thành chuyến dạo chơi Đồng Nai — <span class="gradient-text">an toàn tuyệt đối giờ lên máy bay.</span></h1>
-        <p class="hero-desc">
-          Bạn không cần tự canh giờ kẹt xe hay lo trễ chuyến. Chỉ cần chọn quỹ thời gian chờ bay, trợ lý AI sẽ tính sẵn giờ phải quay lại sân bay và gợi ý lịch trình vừa vặn nhất cho bạn.
-        </p>
-
-        <div class="steps-strip">
-          <div class="step-mini">
-            <div class="step-num">1</div>
-            <div>
-              <strong>Chọn thời gian chờ bay</strong>
-              <span>Từ 3 tiếng đến 24 tiếng</span>
-            </div>
-          </div>
-          <div class="step-mini">
-            <div class="step-num">2</div>
-            <div>
-              <strong>Lịch trình bảo đảm giờ bay</strong>
-              <span>Đã trừ thủ tục, đường đi &amp; dư 60p an toàn</span>
-            </div>
-          </div>
-          <div class="step-mini">
-            <div class="step-num">3</div>
-            <div>
-              <strong>Dịch món &amp; quà tại cổng bay</strong>
-              <span>Hỗ trợ 4 ngôn ngữ &amp; đặc sản OCOP Đồng Nai</span>
-            </div>
+      <!-- Hero Banner giàu chiều sâu thị giác -->
+      <div class="hero-stage reveal-item">
+        <div class="hero-bg-art" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-badge" data-i18n="hero_badge">✈️ Cảng HKQT Long Thành • Đồng Nai</div>
+          <h1 data-i18n="hero_title">Khám phá Đồng Nai trọn vẹn. Luôn đúng giờ lên máy bay.</h1>
+          <p data-i18n="hero_desc">Chọn thời gian chờ nối chuyến, trợ lý AI sẽ trừ sẵn thủ tục sân bay, tính đường đi an toàn và gợi ý điểm dừng đẹp nhất dành riêng cho bạn.</p>
+          <div class="hero-highlights">
+            <span data-i18n="feat_1">🛡️ Dự phòng an toàn 60 phút</span>
+            <span data-i18n="feat_2">🌐 Hỗ trợ 4 ngôn ngữ</span>
+            <span data-i18n="feat_3">🎁 Quà OCOP giao tận cổng chờ</span>
           </div>
         </div>
       </div>
 
-      <!-- Khung hỏi 3 bước tự nhiên, thoáng mắt -->
-      <div class="card planner-card">
+      <!-- Khung Thiết lập Chuyến bay gọn nhẹ -->
+      <section class="card setup-card reveal-item" aria-label="Thiết lập chuyến bay">
         <form id="planForm">
-          <!-- Câu 1 -->
-          <div class="question-block">
-            <div class="q-head">
-              <label>1. Bạn có bao nhiêu thời gian chờ giữa 2 chuyến bay?</label>
-              <span class="q-hint" id="layoverDisplay">7 giờ</span>
-            </div>
-
-            <div class="time-pills" id="timePills">
-              <button type="button" class="time-pill" data-hours="3.5" data-visa="false" data-arrival="10:30">
-                <strong>3.5 giờ</strong>
-                <span>Chờ ngắn</span>
-              </button>
-              <button type="button" class="time-pill active" data-hours="7" data-visa="true" data-arrival="09:00">
-                <strong>7 giờ</strong>
-                <span>Nửa ngày</span>
-              </button>
-              <button type="button" class="time-pill" data-hours="12" data-visa="true" data-arrival="07:30">
-                <strong>12 giờ</strong>
-                <span>Trọn ngày</span>
-              </button>
-              <button type="button" class="time-pill" data-hours="18" data-visa="true" data-arrival="06:30">
-                <strong>18 giờ</strong>
-                <span>Nghỉ dài</span>
-              </button>
-            </div>
-
-            <div class="slider-row">
-              <div class="slider-col">
-                <input type="range" id="layoverHours" min="2" max="22" step="0.5" value="7" aria-label="Tùy chỉnh số giờ chờ bay" />
-                <div class="slider-scale"><span>2h</span><span>4.5h</span><span>8h</span><span>14h</span><span>22h</span></div>
+          <div class="setup-top-row">
+            <div class="setup-block flex-grow">
+              <div class="block-head">
+                <span class="step-dot-label" data-i18n="q_time">1. Bạn chờ nối chuyến bao lâu?</span>
               </div>
-              <div class="arrival-box">
-                <label for="arrivalTime">Giờ hạ cánh</label>
+              <div class="duration-pills" id="durationPills">
+                <button type="button" class="dur-pill" data-hours="3.5" data-visa="false" data-arrival="10:30">
+                  <strong>3.5h</strong><span data-i18n="dur_short">Ngắn</span>
+                </button>
+                <button type="button" class="dur-pill active" data-hours="7" data-visa="true" data-arrival="09:00">
+                  <strong>7h</strong><span data-i18n="dur_half">Nửa ngày</span>
+                </button>
+                <button type="button" class="dur-pill" data-hours="9.5" data-visa="true" data-arrival="08:00">
+                  <strong>9.5h</strong><span data-i18n="dur_mid">Thoải mái</span>
+                </button>
+                <button type="button" class="dur-pill" data-hours="12" data-visa="true" data-arrival="07:30">
+                  <strong>12h</strong><span data-i18n="dur_full">Trọn ngày</span>
+                </button>
+                <button type="button" class="dur-pill" data-hours="18" data-visa="true" data-arrival="06:30">
+                  <strong>18h+</strong><span data-i18n="dur_long">Nghỉ dài</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="setup-mini-inputs">
+              <div class="input-group">
+                <label for="arrivalTime" data-i18n="lbl_arrival">Giờ hạ cánh</label>
                 <input type="time" id="arrivalTime" value="09:00" />
               </div>
-              <div class="arrival-box">
-                <label for="flightType">Loại chuyến</label>
+              <div class="input-group">
+                <label for="flightType" data-i18n="lbl_flight">Chặng bay</label>
                 <select id="flightType">
-                  <option value="international">Quốc tế</option>
-                  <option value="domestic">Nội địa</option>
+                  <option value="international" data-i18n="opt_int">Quốc tế</option>
+                  <option value="domestic" data-i18n="opt_dom">Nội địa</option>
                 </select>
               </div>
             </div>
           </div>
 
-          <!-- Câu 2 -->
-          <div class="question-block">
-            <div class="q-head">
-              <label>2. Tình trạng ra ngoài sân bay của bạn?</label>
+          <div class="setup-bottom-row">
+            <div class="setup-block">
+              <span class="step-dot-label" data-i18n="q_exit">2. Di chuyển ra ngoài sân bay?</span>
+              <div class="seg-toggle" role="group">
+                <button type="button" class="toggle-opt active" id="visaYesBtn" data-visa="true" data-i18n="visa_yes">✅ Ra ngoài được</button>
+                <button type="button" class="toggle-opt" id="visaNoBtn" data-visa="false" data-i18n="visa_no">🛂 Ở trong nhà ga</button>
+              </div>
             </div>
-            <div class="visa-grid">
-              <button type="button" class="choice-card active" data-visa-choice="true" id="visaYesCard">
-                <span class="choice-icon">✅</span>
-                <div>
-                  <strong>Ra ngoài sân bay được</strong>
-                  <span>Khách nội địa, miễn Visa 45 ngày hoặc có E-Visa</span>
-                </div>
-              </button>
-              <button type="button" class="choice-card" data-visa-choice="false" id="visaNoCard">
-                <span class="choice-icon">🛂</span>
-                <div>
-                  <strong>Chỉ ở trong khu nhà ga</strong>
-                  <span>Chưa có Visa nhập cảnh hoặc muốn thư giãn tại sảnh</span>
-                </div>
-              </button>
-            </div>
-            <input type="checkbox" id="visaEligible" checked hidden />
-          </div>
 
-          <!-- Câu 3 -->
-          <div class="question-block no-border">
-            <div class="q-head">
-              <label>3. Bạn muốn trải nghiệm điều gì tại Đồng Nai?</label>
-              <label class="inline-toggle">
-                <input type="checkbox" id="peakTraffic" />
-                <span>🚗 Đi vào giờ đông xe</span>
-              </label>
-            </div>
-            <div class="interest-row" id="interestChips">
-              <label class="interest-chip active">
-                <input type="checkbox" value="eco" checked />
-                <span>🌿 Thiên nhiên &amp; Sông nước</span>
-              </label>
-              <label class="interest-chip active">
-                <input type="checkbox" value="culture" checked />
-                <span>🏺 Văn hóa &amp; Làng nghề</span>
-              </label>
-              <label class="interest-chip active">
-                <input type="checkbox" value="food" checked />
-                <span>🍜 Ẩm thực địa phương</span>
-              </label>
+            <div class="setup-block flex-grow">
+              <div class="block-head">
+                <span class="step-dot-label" data-i18n="q_style">3. Trải nghiệm bạn thích</span>
+                <label class="traffic-switch">
+                  <input type="checkbox" id="peakTraffic" />
+                  <span data-i18n="lbl_peak">Giờ đông xe</span>
+                </label>
+              </div>
+              <div class="chip-row" id="interestChips">
+                <label class="chip active">
+                  <input type="checkbox" value="eco" checked />
+                  <span data-i18n="int_eco">🌿 Thiên nhiên</span>
+                </label>
+                <label class="chip active">
+                  <input type="checkbox" value="culture" checked />
+                  <span data-i18n="int_culture">🏺 Văn hóa</span>
+                </label>
+                <label class="chip active">
+                  <input type="checkbox" value="food" checked />
+                  <span data-i18n="int_food">🍜 Ẩm thực</span>
+                </label>
+              </div>
             </div>
           </div>
 
-          <button type="submit" class="cta-btn" id="generatePlanBtn">
-            ✨ Xem gợi ý hành trình phù hợp cho tôi
+          <button type="submit" class="primary-cta" id="generatePlanBtn" data-i18n="btn_plan">
+            ✨ Tạo hành trình an toàn ngay
           </button>
         </form>
-      </div>
+      </section>
 
-      <!-- Khu vực Kết quả Hành trình -->
-      <div id="resultSection" class="result-section">
-        <!-- Thẻ Kết luận An toàn -->
-        <div class="result-hero" id="resultHero">
-          <div class="result-hero-main">
-            <span class="result-pill" id="resultPill">Đủ thời gian an toàn</span>
-            <h2 id="resultHeadline">Đang tính toán lịch trình tốt nhất cho bạn...</h2>
-            <p id="resultSubtext"></p>
-            <div class="result-actions hidden" id="safeModeActionRow">
-              <button type="button" class="soft-white-btn" id="jumpToOcopBtn">
-                🎁 Xem quà đặc sản giao tận cổng bay →
+      <!-- Smart Boarding Pass: Tấm vé hành trình cao cấp -->
+      <section id="resultArea" class="result-area">
+        <div class="boarding-pass" id="boardingPass">
+          <div class="bp-main">
+            <div class="bp-top-meta">
+              <span class="bp-status" id="bpStatusPill">✓ An toàn giờ bay</span>
+              <span class="bp-route-code" id="bpRouteCode">LTIA → DONG NAI → LTIA</span>
+            </div>
+            <h2 id="bpHeadline">Đang tính toán hành trình cho bạn...</h2>
+            <p id="bpSubtext"></p>
+
+            <!-- Thanh thời gian trực quan ngay trên vé -->
+            <div class="bp-bar-wrap">
+              <div class="bp-bar" id="budgetBar"></div>
+              <div class="bp-legend" id="budgetLegend"></div>
+            </div>
+
+            <div class="bp-actions hidden" id="safeCtaWrap">
+              <button type="button" class="bp-white-btn" id="jumpToOcopBtn" data-i18n="btn_go_ocop">
+                🎁 Chọn quà đặc sản giao tận cổng →
               </button>
             </div>
           </div>
-          <div class="return-badge" id="returnBadge">
-            <span class="rb-label" id="returnBadgeLabel">Lên xe về sân bay lúc</span>
-            <strong class="rb-time" id="mustReturnClock">--:--</strong>
-            <span class="rb-sub" id="nextFlightSub">Chuyến bay: --:--</span>
+
+          <div class="bp-perf" aria-hidden="true"></div>
+
+          <div class="bp-stub">
+            <span class="stub-label" id="stubLabel">Khởi hành về LTIA</span>
+            <strong class="stub-time" id="mustReturnClock">--:--</strong>
+            <div class="stub-line">
+              <span data-i18n="lbl_arr">Hạ cánh</span>
+              <b id="arrTimeEcho">--:--</b>
+            </div>
+            <div class="stub-line">
+              <span data-i18n="lbl_next">Chuyến kế tiếp</span>
+              <b id="nextFlightClock">--:--</b>
+            </div>
           </div>
         </div>
 
-        <!-- Lời giới thiệu ấm áp từ Trợ lý AI -->
-        <div class="ai-quote-card">
-          <div class="ai-avatar" aria-hidden="true">✨</div>
-          <div>
-            <div class="ai-quote-label">Gợi ý từ Trợ lý AeroTransit AI</div>
-            <p id="aiStoryText"></p>
+        <!-- Trợ lý AI Phân tích & Hỏi đáp trực tiếp -->
+        <div class="card assistant-card">
+          <div class="assistant-head">
+            <div class="ai-orb" aria-hidden="true">✦</div>
+            <div>
+              <strong data-i18n="ai_title">Trợ lý AeroTransit AI</strong>
+              <small data-i18n="ai_sub">Tư vấn thông minh theo thời gian bay của bạn</small>
+            </div>
           </div>
+          <p class="ai-summary" id="aiStoryText"></p>
+
+          <div class="quick-ask-row" id="quickAskRow">
+            <button type="button" class="quick-q" data-q-key="q1" data-i18n="qq_1">Đi bằng xe gì tiện nhất?</button>
+            <button type="button" class="quick-q" data-q-key="q2" data-i18n="qq_2">Có món nào ít cay, dễ ăn?</button>
+            <button type="button" class="quick-q" data-q-key="q3" data-i18n="qq_3">Trời mưa thì đi đâu hợp?</button>
+          </div>
+
+          <form class="chat-input-row" id="chatForm">
+            <input type="text" id="chatInput" maxlength="260" data-i18n-placeholder="chat_ph" placeholder="Hỏi nhanh AI về đường đi, ăn uống, hành lý..." />
+            <button type="submit" class="send-btn" id="chatSendBtn" data-i18n="btn_send">Gửi</button>
+          </form>
+
+          <div class="chat-reply hidden" id="chatReplyBox"></div>
         </div>
 
-        <!-- Thẻ Điểm đến trực quan (hiện khi đủ giờ ra ngoài) -->
-        <div id="spotsBlock" class="spots-block hidden">
-          <h3 class="block-title">Điểm đến được chọn cho bạn</h3>
+        <!-- Điểm đến gợi ý với minh họa nghệ thuật -->
+        <div id="spotsSection" class="spots-section hidden">
+          <h3 class="section-heading" data-i18n="sec_spots">Điểm dừng được chọn dành cho bạn</h3>
           <div class="spots-grid" id="spotsGrid"></div>
         </div>
 
-        <!-- Lịch trình từng khung giờ (Clean Stepper) -->
+        <!-- Lịch trình chi tiết -->
         <div class="card timeline-card">
           <div class="timeline-head">
-            <h3>Lịch trình chi tiết từng khung giờ</h3>
-            <span class="safe-tag">✓ Dư 60 phút dự phòng an toàn</span>
+            <h3 data-i18n="sec_timeline">Lịch trình từng chặng</h3>
+            <span class="safe-chip" data-i18n="chip_safe">✓ Đã dự phòng 60 phút</span>
           </div>
           <div class="stepper" id="timelineList"></div>
         </div>
-      </div>
-
-      <!-- Ngăn kéo thu gọn: Góc Kỹ thuật & Số liệu cho Ban Giám khảo -->
-      <details class="judge-drawer" id="judgeDrawer">
-        <summary>
-          <span>🔬 Góc Kỹ thuật &amp; Số liệu Quản lý (Dành cho Ban Giám khảo)</span>
-          <span class="drawer-hint">Bấm để mở rộng</span>
-        </summary>
-        <div class="drawer-body">
-          <div class="drawer-grid-2">
-            <div class="sub-card">
-              <h4>Phân bổ Ngân sách Thời gian (Safe-Return Engine)</h4>
-              <p class="mono-formula" id="formulaTrace"></p>
-              <div class="budget-bar" id="budgetBar"></div>
-              <div class="budget-legend" id="budgetLegend"></div>
-            </div>
-            <div class="sub-card radar-center">
-              <h4>Bản đồ 03 Vành đai quanh Sân bay Long Thành</h4>
-              <svg id="ringRadarSvg" viewBox="0 0 280 216" class="radar-svg" aria-label="Bản đồ 3 vành đai">
-                <circle id="svgRing3" cx="140" cy="108" r="94" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="5 3" />
-                <text x="140" y="27" text-anchor="middle" class="radar-text">Vành đai 3 (45–55 km)</text>
-                <circle id="svgRing2" cx="140" cy="108" r="66" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5" />
-                <text x="140" y="55" text-anchor="middle" class="radar-text">Vành đai 2 (25–42 km)</text>
-                <circle id="svgRing1" cx="140" cy="108" r="39" fill="#E0F2FE" stroke="#38BDF8" stroke-width="1.6" />
-                <text x="140" y="81" text-anchor="middle" class="radar-text-strong">Vành đai 1</text>
-                <circle cx="140" cy="108" r="14" fill="#0F172A" stroke="#F59E0B" stroke-width="2" />
-                <text x="140" y="111" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="700">LTIA</text>
-                <g id="radarMarkers"></g>
-              </svg>
-            </div>
-          </div>
-
-          <div class="sub-card">
-            <div class="dash-head">
-              <h4>Dashboard nhu cầu khách quá cảnh &amp; OCOP Đồng Nai (Mô phỏng)</h4>
-              <span class="meta-soft" id="runtimeModeTag">Chế độ trình duyệt</span>
-            </div>
-            <div class="kpi-strip" id="kpiGrid"></div>
-            <div class="drawer-grid-2">
-              <div>
-                <div class="mini-chart-title">Phân bổ khách theo vành đai</div>
-                <div class="prog-list" id="ringSplitChart"></div>
-              </div>
-              <div>
-                <div class="mini-chart-title">Top điểm đến được quan tâm</div>
-                <div class="prog-list" id="destChart"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </details>
+      </section>
     </section>
 
-    <!-- ==================== TAB 2: DỊCH MÓN ĂN & VĂN HÓA ==================== -->
+    <!-- ==================== TAB 2: ỐNG KÍNH ẨM THỰC AI ==================== -->
     <section id="tab-vision" class="tab-panel">
-      <div class="tab-intro">
-        <span class="intro-tag">📸 Cẩm nang du khách thông minh</span>
-        <h2>Dịch món ăn &amp; Khám phá văn hóa Đồng Nai</h2>
-        <p>Gặp một món ăn lạ hay món đồ gốm thủ công? Bấm chọn mẫu bên dưới hoặc tải ảnh chụp lên để AI kể câu chuyện văn hóa bằng ngôn ngữ của bạn và nhắc các thành phần dễ gây dị ứng.</p>
+      <div class="tab-header">
+        <span class="eyebrow-chip" data-i18n="v_eyebrow">📸 Cẩm nang ẩm thực &amp; di sản</span>
+        <h2 data-i18n="v_title">Ống kính Ẩm thực &amp; Văn hóa AI</h2>
+        <p data-i18n="v_desc">Chạm chọn đặc trưng Đồng Nai hoặc chụp ảnh trực tiếp để AI kể câu chuyện nguồn gốc bằng ngôn ngữ của bạn và nhắc dị ứng thực phẩm.</p>
       </div>
 
-      <div class="vision-layout">
+      <div class="vision-grid">
         <div class="card">
-          <h3 class="card-subtitle">Thử nhanh 04 đặc trưng Đồng Nai</h3>
-          <div class="sample-cards" id="visionSampleGrid"></div>
+          <h3 class="card-h3" data-i18n="v_pick">Chọn nhanh đặc sản địa phương</h3>
+          <div class="sample-grid" id="visionSampleGrid"></div>
 
-          <div class="divider-or"><span>hoặc chụp / tải ảnh của bạn</span></div>
-          <label class="dropzone" for="visionFileInput">
+          <div class="or-line"><span data-i18n="v_or">hoặc chụp từ điện thoại</span></div>
+          <label class="camera-zone" for="visionFileInput">
             <input type="file" id="visionFileInput" accept="image/*" hidden />
-            <div class="drop-icon">📷</div>
-            <strong>Chọn ảnh món ăn, gốm hoặc bảng hiệu</strong>
-            <span>Hỗ trợ JPG, PNG, WebP</span>
+            <span class="cam-ico">📷</span>
+            <strong data-i18n="v_upload">Chụp hoặc chọn ảnh món ăn, gốm, biển hiệu</strong>
+            <small data-i18n="v_upload_sub">Tự động nhận diện và cảnh báo thành phần dị ứng</small>
           </label>
 
-          <div class="preview-box hidden" id="imagePreviewWrap">
-            <img id="imagePreview" alt="Ảnh bạn vừa tải lên" />
-            <button type="button" class="cta-btn" id="analyzeUploadBtn">✨ Khám phá ảnh này bằng AI</button>
+          <div class="upload-preview hidden" id="imagePreviewWrap">
+            <div class="scan-frame" id="scanFrame">
+              <img id="imagePreview" alt="Ảnh tải lên" />
+              <div class="scan-laser" aria-hidden="true"></div>
+            </div>
+            <button type="button" class="primary-cta" id="analyzeUploadBtn" data-i18n="v_analyze">✨ Phân tích ảnh bằng AI</button>
           </div>
         </div>
 
-        <article class="card guide-article">
-          <div class="article-top">
-            <div class="article-emoji" id="visionResIcon">🥗</div>
-            <div>
-              <span class="soft-pill" id="visionResCat">Ẩm thực đặc sản</span>
-              <h3 id="visionResTitle">Gỏi bưởi Tân Triều</h3>
+        <article class="card guide-card" id="visionResultCard">
+          <div class="guide-banner" id="guideBanner"></div>
+          <div class="guide-body">
+            <div class="guide-top">
+              <span class="soft-chip" id="visionResCat"></span>
+              <h3 id="visionResTitle"></h3>
             </div>
-          </div>
 
-          <div class="article-section">
-            <h4>Câu chuyện văn hóa &amp; nguồn gốc</h4>
-            <p id="visionResStory">Chọn một món bên trái để đọc thuyết minh đa ngôn ngữ.</p>
-          </div>
+            <div class="info-tile">
+              <h4 data-i18n="v_story_lbl">Câu chuyện văn hóa</h4>
+              <p id="visionResStory"></p>
+            </div>
 
-          <div class="article-section tip-soft">
-            <h4>Mẹo thưởng thức &amp; trải nghiệm</h4>
-            <p id="visionResTip">—</p>
-          </div>
+            <div class="info-tile tile-teal">
+              <h4 data-i18n="v_tip_lbl">Gợi ý thưởng thức</h4>
+              <p id="visionResTip"></p>
+            </div>
 
-          <div class="article-section warn-soft">
-            <h4>Lưu ý thành phần dị ứng</h4>
-            <div class="tag-row" id="visionAllergens"></div>
+            <div class="info-tile tile-amber">
+              <h4 data-i18n="v_allergy_lbl">Lưu ý thành phần dị ứng</h4>
+              <div class="tag-list" id="visionAllergens"></div>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: QUÀ ĐẶC SẢN TẠI SÂN BAY ==================== -->
+    <!-- ==================== TAB 3: QUÀ ĐẶC SẢN CỔNG BAY ==================== -->
     <section id="tab-ocop" class="tab-panel">
-      <div class="tab-intro">
-        <span class="intro-tag">🎁 In-Terminal OCOP Express</span>
-        <h2>Quà đặc sản Đồng Nai giao tận cổng chờ bay</h2>
-        <p>Tất cả sản phẩm đều đạt chuẩn OCOP 4 sao, đóng gói gọn nhẹ hợp chuẩn hành lý xách tay và giao đến tận cửa lên máy bay chỉ trong 15–25 phút.</p>
+      <div class="tab-header">
+        <span class="eyebrow-chip" data-i18n="o_eyebrow">🎁 Giao nhanh tại cổng chờ bay</span>
+        <h2 data-i18n="o_title">Đặc sản OCOP Đồng Nai chuẩn xách tay</h2>
+        <p data-i18n="o_desc">Tất cả quà tặng đều đạt chuẩn OCOP 4 sao, đóng gói an toàn qua cửa soi chiếu và giao tận cửa lên máy bay trong 15 đến 25 phút.</p>
       </div>
 
-      <div class="shop-layout">
-        <div class="shop-grid" id="ocopGrid"></div>
+      <div class="shop-grid-wrap">
+        <div class="ocop-grid" id="ocopGrid"></div>
 
-        <aside class="card bag-card">
-          <h3>Giỏ quà của bạn</h3>
-          <div class="bag-items" id="cartItems">
-            <div class="bag-empty">Bạn chưa chọn món quà nào. Hãy nhấn “+ Thêm” ở bên trái nhé.</div>
+        <aside class="card bag-panel" id="bagPanel">
+          <div class="bag-head">
+            <h3 data-i18n="o_bag">Giỏ quà của bạn</h3>
+            <span class="safe-chip" data-i18n="o_fast">15 đến 25 phút</span>
           </div>
 
-          <div class="bag-total">
-            <span>Tạm tính</span>
+          <div class="bag-list" id="cartItems"></div>
+
+          <div class="bag-sum">
+            <span data-i18n="o_total">Tạm tính</span>
             <strong id="cartTotalText">0đ</strong>
           </div>
 
           <form id="ocopOrderForm">
-            <div class="mini-grid-2">
-              <div class="field">
-                <label for="orderGate">Cổng chờ bay</label>
+            <div class="two-col">
+              <div class="input-group">
+                <label for="orderGate" data-i18n="o_gate">Cổng chờ</label>
                 <select id="orderGate">
                   <option value="A04">Gate A04</option>
                   <option value="A08" selected>Gate A08</option>
@@ -378,51 +360,72 @@
                   <option value="B10">Gate B10</option>
                 </select>
               </div>
-              <div class="field">
-                <label for="orderFlight">Chuyến bay</label>
+              <div class="input-group">
+                <label for="orderFlight" data-i18n="o_flight">Mã chuyến bay</label>
                 <input type="text" id="orderFlight" value="VN128" required />
               </div>
             </div>
-            <div class="field">
-              <label for="orderName">Tên người nhận</label>
+            <div class="input-group" style="margin-top:0.65rem">
+              <label for="orderName" data-i18n="o_name">Tên người nhận</label>
               <input type="text" id="orderName" value="Min-Ji Park" required />
             </div>
-            <button type="submit" class="cta-btn">Đặt giao tại cổng chờ (Dùng thử)</button>
+            <button type="submit" class="primary-cta" style="margin-top:0.85rem" data-i18n="o_submit">
+              Xác nhận giao tại cổng bay
+            </button>
           </form>
-
-          <div class="order-done hidden" id="orderConfirmBox"></div>
         </aside>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span><strong>AeroTransit DongNai AI</strong> — Sáng kiến của Đội <strong>AEROTRANSIT</strong></span>
-      <span>Trường Đại học Công nghệ Đồng Nai (DNTU) • Student Initiatives for Dong Nai 2026–2027</span>
-    </div>
-  </footer>
+  <!-- Thanh nổi giỏ quà trên điện thoại -->
+  <button type="button" class="mobile-cart-fab hidden" id="mobileCartFab">
+    <span id="mobileCartLabel">Giỏ quà</span>
+    <strong id="mobileCartTotal">0đ</strong>
+  </button>
 
-  <!-- Popup Cài đặt Gemini AI -->
-  <div class="modal-backdrop hidden" id="apiModal">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h3>Cài đặt trợ lý Gemini AI (Tùy chọn)</h3>
-        <button type="button" class="icon-close" id="closeApiModalBtn" aria-label="Đóng">&times;</button>
+  <!-- Thanh Bottom Tab App cho Điện thoại -->
+  <nav class="bottom-nav" aria-label="Điều hướng di động">
+    <button type="button" class="bnav-btn active" data-tab="planner">
+      <span class="bnav-ico">🧭</span>
+      <span data-i18n="m_planner">Hành trình</span>
+    </button>
+    <button type="button" class="bnav-btn" data-tab="vision">
+      <span class="bnav-ico">📸</span>
+      <span data-i18n="m_vision">Ống kính AI</span>
+    </button>
+    <button type="button" class="bnav-btn" data-tab="ocop">
+      <span class="bnav-ico">🎁</span>
+      <span data-i18n="m_ocop">Quà cổng bay</span>
+      <span class="bnav-badge hidden" id="cartBadgeMob">0</span>
+    </button>
+  </nav>
+
+  <!-- Modal Thẻ Nhận Quà OCOP (có Outro animation mượt) -->
+  <div class="modal-backdrop hidden" id="orderModal">
+    <div class="modal-pass" id="orderModalCard">
+      <button type="button" class="modal-close" id="closeOrderModalBtn" aria-label="Đóng">&times;</button>
+      <div class="pass-check">✓</div>
+      <h3 data-i18n="m_order_ok">Đặt quà thành công!</h3>
+      <p id="orderModalMsg"></p>
+      <div class="pass-code-box">
+        <div class="qr-fake" aria-hidden="true"></div>
+        <div>
+          <span data-i18n="m_order_code">Mã nhận quà tại cổng</span>
+          <strong id="orderModalCode">LTIA-0000</strong>
+          <small id="orderModalMeta"></small>
+        </div>
       </div>
-      <p class="modal-text">
-        Website đã có sẵn dữ liệu mẫu mượt mà để dùng thử ngay không cần cài đặt. Nếu bạn muốn trải nghiệm AI trả lời tự do &amp; nhận diện ảnh chụp thật, hãy dán <strong>Gemini API Key</strong> miễn phí (lấy tại <em>aistudio.google.com/apikey</em>). Khóa chỉ lưu trên trình duyệt của bạn.
-      </p>
-      <div class="field">
-        <label for="geminiKeyInput">Gemini API Key</label>
-        <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." autocomplete="off" />
-      </div>
-      <div class="modal-btns">
-        <button type="button" class="ghost-btn" id="clearApiKeyBtn">Dùng dữ liệu mẫu</button>
-        <button type="button" class="cta-btn compact-btn" id="saveApiKeyBtn">Lưu cài đặt</button>
-      </div>
+      <button type="button" class="primary-cta" id="doneOrderModalBtn" data-i18n="m_done">Hoàn tất</button>
     </div>
   </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>AeroTransit DongNai AI</strong> • Team AEROTRANSIT</span>
+      <span data-i18n="footer_school">Đại học Công nghệ Đồng Nai (DNTU)</span>
+    </div>
+  </footer>
 
   <script src="./app.js"></script>
 </body>
