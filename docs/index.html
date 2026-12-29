@@ -215,7 +215,11 @@
               <div class="input-group">
                 <label for="arrivalTime" data-i18n="lbl_arrival">Giờ bắt đầu tính (GMT+7)</label>
                 <div class="clock-inline">
-                  <input type="time" id="arrivalTime" value="09:00" disabled />
+                  <input type="hidden" id="arrivalTime" value="09:00" />
+                  <button type="button" class="time-wheel-btn num" id="arrivalTimeBtn" disabled>
+                    <span class="mini-svg" data-icon="clock"></span>
+                    <strong id="arrivalTimeDisplay">09:00</strong>
+                  </button>
                   <button type="button" class="mini-pill-btn active" id="useNowBtn" data-i18n="clk_now">Giờ thật</button>
                   <button type="button" class="mini-pill-btn" id="useCustomBtn" data-i18n="clk_custom">Tự chọn</button>
                 </div>
@@ -319,6 +323,8 @@
 
             <div class="chat-thread" id="chatThread" aria-live="polite"></div>
 
+            <div class="chat-lock-hint hidden" id="chatLockHint" data-i18n="ai_busy_hint">AI đang phản hồi, các nút gợi ý sẽ mở lại ngay sau khi trả lời xong...</div>
+
             <div class="quick-ask-list" id="quickAskRow">
               <button type="button" class="quick-q" data-i18n="qq_1">Giá vé &amp; giờ mở cửa các điểm này</button>
               <button type="button" class="quick-q" data-i18n="qq_2">Đi cùng gia đình lớn tuổi cần lưu ý gì?</button>
@@ -369,6 +375,11 @@
             <small data-i18n="v_upload_sub">AI dịch 4 ngôn ngữ, kiểm tra dị ứng và tạo thẻ gọi món</small>
           </label>
 
+          <div class="privacy-banner">
+            <span class="privacy-ico" data-icon="shield"></span>
+            <span data-i18n="v_privacy">Quyền riêng tư: Ảnh tự động xóa định vị GPS/EXIF ngay trên trình duyệt, chỉ xử lý tạm trong RAM và tự hủy ngay sau khi dịch (không lưu máy chủ).</span>
+          </div>
+
           <button type="button" class="demo-menu-btn" id="tryMenuDemoBtn">
             <span class="mini-svg" data-icon="lens"></span>
             <span data-i18n="btn_try_menu">Thử quét mẫu Thực đơn quán Đồng Nai</span>
@@ -378,6 +389,10 @@
             <div class="scan-frame" id="scanFrame">
               <img id="imagePreview" alt="Ảnh tải lên" />
               <div class="scan-laser" aria-hidden="true"></div>
+            </div>
+            <div class="upload-privacy-row">
+              <span class="privacy-meta num" id="uploadPrivacyMeta">Đã xóa GPS/EXIF trên máy</span>
+              <button type="button" class="clear-upload-btn" id="clearUploadBtn" data-i18n="btn_clear_img">Xóa ảnh tạm</button>
             </div>
             <button type="button" class="primary-cta" id="analyzeUploadBtn" data-i18n="v_analyze">Phân tích ảnh bằng AI</button>
           </div>
@@ -499,13 +514,25 @@
             <span class="safe-chip num" data-i18n="o_fast">Sẵn sàng 5 - 8p</span>
           </div>
 
+          <button type="button" class="tracker-open-btn hidden" id="openTrackerBtn">
+            <span class="mini-svg" data-icon="shield"></span>
+            <span id="openTrackerLabel">Đơn đã giữ (0) • Theo dõi</span>
+          </button>
+
           <!-- Bộ đếm ngược bảo vệ giờ lên máy bay -->
           <div class="cutoff-box" id="cutoffBox">
             <div class="cutoff-head">
-              <label for="depTimeInput" data-i18n="lbl_dep_time">Giờ cất cánh của bạn</label>
+              <label for="depTimeBtn" data-i18n="lbl_dep_time">Giờ cất cánh của bạn</label>
               <strong class="num" id="cutoffCountdown">--</strong>
             </div>
-            <input type="time" id="depTimeInput" value="22:00" />
+            <input type="hidden" id="depTimeInput" value="22:00" />
+            <button type="button" class="time-wheel-btn cutoff-wheel-btn num" id="depTimeBtn">
+              <span class="tw-left">
+                <span class="mini-svg" data-icon="clock"></span>
+                <strong id="depTimeDisplay">22:00</strong>
+              </span>
+              <small data-i18n="tap_wheel">Vuốt chọn giờ</small>
+            </button>
             <div class="cutoff-warning hidden" id="cutoffWarning" data-i18n="cutoff_warn">
               Còn dưới 45 phút trước giờ cất cánh. Hệ thống tự khóa đặt giữ để bạn ưu tiên ra cửa lên máy bay kịp giờ.
             </div>
@@ -533,11 +560,30 @@
                 <input type="text" id="orderName" value="Nguyen Minh Anh" required />
               </div>
             </div>
+            <div class="input-group" style="margin-top:0.65rem">
+              <label for="orderEmail" data-i18n="o_email_lbl">Email nhận phiếu giữ hàng (tùy chọn)</label>
+              <input type="email" id="orderEmail" data-i18n-placeholder="o_email_ph" placeholder="Email nhận phiếu giữ hàng (tùy chọn)" />
+            </div>
+            <div class="input-group" style="margin-top:0.65rem">
+              <label data-i18n="o_pay_lbl">Hình thức thanh toán</label>
+              <div class="pay-method-group" id="payMethodGroup">
+                <button type="button" class="pay-opt active" data-pay="pay_at_kiosk" data-i18n="pay_kiosk">Thanh toán khi nhận tại Ki-ốt</button>
+                <button type="button" class="pay-opt" data-pay="prepay_qr" data-i18n="pay_qr">VietQR / Thẻ quốc tế (Hoàn 100% nếu trễ)</button>
+              </div>
+              <div class="prepay-note hidden" id="prepayNote" data-i18n="pay_qr_note">
+                Giữ lệnh tạm ứng qua VietQR/Stripe: tự động hoàn tiền 100% về nguồn nếu bạn đổi cổng bay hoặc không kịp ghé quầy trước giờ đóng cửa.
+              </div>
+            </div>
             <button type="submit" class="primary-cta" id="ocopSubmitBtn" style="margin-top:0.85rem" data-i18n="o_submit">
               Giữ hàng tại quầy (Thanh toán khi nhận)
             </button>
             <p class="policy-foot" data-i18n="o_policy">Giữ miễn phí tới 35 phút trước giờ bay. Tự hủy không mất phí nếu lỡ không kịp ghé quầy.</p>
           </form>
+
+          <div class="saved-orders-box hidden" id="savedOrdersBox">
+            <h4 data-i18n="saved_orders_title">Đơn giữ gần đây của bạn</h4>
+            <div class="saved-orders-list" id="savedOrdersList"></div>
+          </div>
         </aside>
       </div>
     </section>
@@ -564,22 +610,120 @@
     </button>
   </nav>
 
+  <!-- Modal Theo dõi đơn giữ hàng kiểu Shopee (4 bước + QR + Tải PNG + Hủy miễn phí) -->
   <div class="modal-backdrop hidden" id="orderModal">
-    <div class="modal-pass" id="orderModalCard">
+    <div class="modal-pass modal-tracker" id="orderModalCard">
       <button type="button" class="modal-close" id="closeOrderModalBtn" aria-label="Đóng">&times;</button>
-      <div class="pass-check"><span class="check-svg" data-icon="check"></span></div>
-      <h3 data-i18n="m_order_ok">Đã giữ hàng tại Quầy T1!</h3>
-      <p id="orderModalMsg"></p>
-      <div class="pass-code-box">
-        <div class="qr-fake" aria-hidden="true"></div>
+      <div class="tracker-head">
+        <div class="pass-check" id="orderModalIcon"><span class="check-svg" data-icon="check"></span></div>
         <div>
+          <h3 id="orderModalTitle" data-i18n="m_order_ok">Đã giữ hàng tại Quầy T1!</h3>
+          <p id="orderModalMsg"></p>
+        </div>
+      </div>
+
+      <div class="tracker-steps" id="orderTrackerSteps"></div>
+
+      <div class="pass-code-box">
+        <div class="qr-svg-box" id="orderQrSvg" aria-hidden="true"></div>
+        <div class="pass-code-info">
           <span data-i18n="m_order_code">Mã nhận tại quầy</span>
           <strong class="num" id="orderModalCode">T1-OCOP-0000</strong>
           <small id="orderModalMeta"></small>
+          <span class="pay-badge" id="orderModalPayBadge"></span>
         </div>
       </div>
+
+      <div class="order-items-summary" id="orderModalItems"></div>
+      <div class="order-email-note hidden" id="orderModalEmailNote"></div>
       <p class="modal-policy" id="orderModalPolicy"></p>
-      <button type="button" class="primary-cta" id="doneOrderModalBtn" data-i18n="m_done">Hoàn tất</button>
+
+      <div class="modal-actions-row">
+        <button type="button" class="spot-btn-ask modal-act-btn" id="downloadPassBtn" data-i18n="btn_dl_pass">Tải Phiếu nhận hàng (.PNG)</button>
+        <button type="button" class="cancel-order-btn modal-act-btn" id="cancelOrderBtn" data-i18n="btn_cancel_order">Hủy đơn giữ miễn phí</button>
+      </div>
+      <button type="button" class="primary-cta" id="doneOrderModalBtn" style="margin-top:0.55rem" data-i18n="m_done">Hoàn tất</button>
+    </div>
+  </div>
+
+  <!-- Modal Chi tiết sản phẩm OCOP -->
+  <div class="modal-backdrop hidden" id="ocopDetailModal">
+    <div class="modal-pass modal-detail" id="ocopDetailCard">
+      <button type="button" class="modal-close" id="closeDetailModalBtn" aria-label="Đóng">&times;</button>
+      <div class="detail-photo-wrap">
+        <img id="detailImg" alt="" />
+        <span class="ocop-art-tag" id="detailBadge"></span>
+        <span class="ocop-art-rate" id="detailRate"></span>
+      </div>
+      <div class="detail-body">
+        <span class="soft-chip" id="detailOrigin"></span>
+        <h3 id="detailTitle"></h3>
+        <p class="detail-story" id="detailStory"></p>
+
+        <div class="detail-specs-grid">
+          <div class="spec-tile">
+            <small data-i18n="sp_weight">Khối lượng / Dung tích</small>
+            <strong id="specWeight"></strong>
+          </div>
+          <div class="spec-tile">
+            <small data-i18n="sp_pack">Đóng gói an ninh bay</small>
+            <strong id="specPack"></strong>
+          </div>
+          <div class="spec-tile">
+            <small data-i18n="sp_shelf">Bảo quản &amp; Hạn dùng</small>
+            <strong id="specShelf"></strong>
+          </div>
+          <div class="spec-tile">
+            <small data-i18n="sp_prod">Đơn vị sản xuất</small>
+            <strong id="specProd"></strong>
+          </div>
+        </div>
+
+        <div class="detail-buy-bar">
+          <div class="detail-price num">
+            <strong id="detailPriceVnd"></strong>
+            <small id="detailPriceUsd"></small>
+          </div>
+          <div class="qty-grp detail-qty-grp">
+            <button type="button" class="qty-btn" id="detailQtyMinus">-</button>
+            <span class="qty-val num" id="detailQtyVal">1</span>
+            <button type="button" class="qty-btn" id="detailQtyPlus">+</button>
+          </div>
+        </div>
+        <button type="button" class="primary-cta" id="detailAddBtn" data-i18n="btn_add_detail">Thêm vào đơn giữ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Con lăn chọn giờ dọc (kiểu đồng hồ Android/iOS) -->
+  <div class="modal-backdrop hidden" id="timeWheelModal">
+    <div class="modal-pass modal-wheel" id="timeWheelCard" role="dialog" aria-modal="true" aria-labelledby="timeWheelTitle">
+      <div class="wheel-head">
+        <strong id="timeWheelTitle" data-i18n="wheel_title">Chọn giờ</strong>
+        <div class="wheel-readout num" id="wheelLiveReadout">22 : 00</div>
+      </div>
+
+      <div class="wheel-stage">
+        <div class="wheel-center-band" aria-hidden="true"></div>
+        <div class="wheel-fade wheel-fade-top" aria-hidden="true"></div>
+        <div class="wheel-fade wheel-fade-bot" aria-hidden="true"></div>
+        <div class="wheel-col-wrap">
+          <div class="wheel-col num" id="wheelHourCol" aria-label="Giờ"></div>
+          <span class="wheel-unit">H</span>
+        </div>
+        <span class="wheel-sep num">:</span>
+        <div class="wheel-col-wrap">
+          <div class="wheel-col num" id="wheelMinCol" aria-label="Phút"></div>
+          <span class="wheel-unit">M</span>
+        </div>
+      </div>
+
+      <div class="wheel-presets" id="wheelPresets"></div>
+
+      <div class="wheel-actions">
+        <button type="button" class="wheel-btn-cancel" id="wheelCancelBtn" data-i18n="btn_cancel">Hủy</button>
+        <button type="button" class="wheel-btn-ok" id="wheelConfirmBtn" data-i18n="btn_set_time">Đặt giờ</button>
+      </div>
     </div>
   </div>
 

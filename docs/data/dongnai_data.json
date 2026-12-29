@@ -722,6 +722,38 @@
         "en": "Crisp sweet pomelos pre-packed for cabin carry-on at Terminal 1 kiosks.",
         "ko": "기내 반입용 상자로 T1 키오스크에 상시 비치되어 있습니다.",
         "ja": "T1キオスク常備の機内持ち込み対応ギフトボックスです。"
+      },
+      "specs": {
+        "net_weight": {
+          "vi": "Hộp 2 trái tuyển chọn (1,8 - 2,2 kg)",
+          "en": "2 selected pomelos box (1.8 - 2.2 kg)",
+          "ko": "엄선 자몽 2과 박스 (1.8 - 2.2 kg)",
+          "ja": "厳選ポメロ2玉箱 (1.8 - 2.2 kg)"
+        },
+        "security_pack": {
+          "vi": "Hộp cứng quai xách chuẩn khoang hành lý xách tay",
+          "en": "Rigid carry-on gift box cleared for cabin racks",
+          "ko": "기내 선반용 하드 캐리온 선물 박스",
+          "ja": "機内棚対応ハードギフトボックス"
+        },
+        "shelf_life": {
+          "vi": "15 - 20 ngày ở nhiệt độ mát",
+          "en": "15 - 20 days in cool storage",
+          "ko": "서늘한 곳에서 15 - 20일",
+          "ja": "冷暗所で15〜20日"
+        },
+        "producer": {
+          "vi": "HTX Nông nghiệp Dịch vụ Tân Triều, Vĩnh Cửu",
+          "en": "Tan Trieu Agricultural Cooperative, Vinh Cuu",
+          "ko": "동나이 빈꾸우 탄찌에우 농업협동조합",
+          "ja": "ドンナイ省ビンクウ タンチエウ農協"
+        },
+        "detail": {
+          "vi": "Bưởi đường lá cam trứ danh vùng Cù lao Tân Triều, vỏ mỏng xanh vàng, tép giòn ngọt thanh ít chua. Mỗi hộp đều được chọn quả vừa tầm, gắn tem truy xuất OCOP 4 sao và đóng sẵn tại Ki-ốt T1 để hành khách xách thẳng lên máy bay.",
+          "en": "Signature Tan Trieu island pomelos with thin peel and crisp, lightly sweet segments. Each 4-star OCOP gift box carries a traceability tag and is pre-packed inside Terminal 1 for smooth boarding.",
+          "ko": "탄찌에우 섬의 대표 특산품으로 얇은 껍질과 아삭하고 은은한 단맛이 특징입니다. OCOP 4성 인증 및 이력 추적 태그가 부착되어 T1 키오스크에서 바로 수령할 수 있습니다.",
+          "ja": "タンチエウ島の名産ポメロ。薄皮でシャキッとした上品な甘さが特長です。OCOP 4つ星認証タグ付きでT1キオスクからそのまま機内へ持ち込めます。"
+        }
       }
     },
     {
@@ -754,6 +786,38 @@
         "en": "Crispy skin-on cashews in a sealed travel tub ready within 5 minutes.",
         "ko": "고소한 껍질 캐슈넛 밀봉 통으로 5분 내 수령 가능합니다.",
         "ja": "密閉容器入りで5分ほどですぐに受け取れます。"
+      },
+      "specs": {
+        "net_weight": {
+          "vi": "Hộp 350g hút chân không",
+          "en": "350g vacuum-sealed tub",
+          "ko": "350g 진공 밀봉 용기",
+          "ja": "350g 真空密閉容器"
+        },
+        "security_pack": {
+          "vi": "Hộp tròn kín khí, không mùi, qua cửa soi chiếu nhanh",
+          "en": "Odor-free sealed travel tub for fast screening",
+          "ko": "무취 밀봉 여행용 통으로 보안 검색 통과 간편",
+          "ja": "無臭密閉容器で保安検査もスムーズ"
+        },
+        "shelf_life": {
+          "vi": "12 tháng kể từ ngày rang",
+          "en": "12 months from roast date",
+          "ko": "로스팅일로부터 12개월",
+          "ja": "焙煎日より12か月"
+        },
+        "producer": {
+          "vi": "Cơ sở Điều rang củi Bình Lộc, Long Khánh",
+          "en": "Binh Loc Wood-Roasted Cashew Workshop, Long Khanh",
+          "ko": "동나이 롱카인 빈록 장작 캐슈넛 공방",
+          "ja": "ロンカイン ビンロック薪焙煎カシュー工房"
+        },
+        "detail": {
+          "vi": "Hạt điều loại W240 trồng trên đất đỏ bazan Đồng Nai, rang củi cùng muối hạt vừa vị giữ lớp vỏ lụa giòn rụm và độ béo tự nhiên. Thiết kế hộp nắp thiếc gọn nhẹ, tiện làm quà tặng cho đồng nghiệp sau chuyến công tác.",
+          "en": "Grade W240 cashews grown in Dong Nai basalt soil and wood-roasted with sea salt to preserve natural crunch and aroma. Compact travel packaging makes it an effortless business-trip gift.",
+          "ko": "동나이 적토에서 자란 W240 등급 캐슈넛을 천일염과 함께 장작으로 볶아 고소함이 살아 있습니다. 깔끔한 밀봉 포장으로 선물용으로 인기가 높습니다.",
+          "ja": "ドンナイの赤土が育んだW240大粒カシューナッツを海塩と薪火で香ばしく焙煎。軽量な密閉缶入りで出張のお土産にも最適です。"
+        }
       }
     },
     {
@@ -786,6 +850,38 @@
         "en": "Traditional emerald glaze double bubble-wrapped for safe cabin travel.",
         "ko": "전통 유약 도자기를 2중 완충 포장해 안전하게 제공합니다.",
         "ja": "二重緩衝包装で安全に機内へ持ち込めます。"
+      },
+      "specs": {
+        "net_weight": {
+          "vi": "1 chén đường kính 12,5cm (~320g)",
+          "en": "1 bowl, 12.5cm diameter (~320g)",
+          "ko": "그릇 1개 지름 12.5cm (약 320g)",
+          "ja": "ボウル1個 直径12.5cm (約320g)"
+        },
+        "security_pack": {
+          "vi": "Hộp xốp chống sốc 2 lớp chuẩn bay đường dài",
+          "en": "Double foam-cushioned box for long-haul flights",
+          "ko": "장거리 비행용 2중 완충 폼 박스",
+          "ja": "長距離フライト対応の二重緩衝ボックス"
+        },
+        "shelf_life": {
+          "vi": "Sử dụng bền lâu, an toàn lò vi sóng",
+          "en": "Durable heritage ware, microwave-safe",
+          "ko": "반영구 사용 가능, 전자레인지 안전",
+          "ja": "長期使用可・電子レンジ対応"
+        },
+        "producer": {
+          "vi": "Cụm nghề Gốm truyền thống Tân Hạnh, Biên Hòa",
+          "en": "Tan Hanh Traditional Pottery Village, Bien Hoa",
+          "ko": "비엔호아 탄하인 전통 도자기 마을",
+          "ja": "ビエンホア タンハイン伝統陶器村"
+        },
+        "detail": {
+          "vi": "Sản phẩm thủ công kế thừa kỹ thuật men xanh đồng trổ bông hơn 100 năm của làng gốm Biên Hòa. Nung ở nhiệt độ cao không chì, mỗi chén đều có sắc men độc bản và hộp quà chống va đập sẵn sàng cho hành lý xách tay.",
+          "en": "Handcrafted using Bien Hoa's century-old copper-green glaze technique. Lead-free and kiln-fired at high temperature, every bowl carries a one-of-a-kind patina in a shock-safe travel gift box.",
+          "ko": "100년 전통의 비엔호아 청동 녹색 유약 기법으로 빚은 수공예품입니다. 무연 고온 소성으로 안심하고 사용할 수 있으며 충격 방지 박스에 담겨 있습니다.",
+          "ja": "100年以上の伝統を持つビエンホアの青銅グリーン釉薬で仕上げた工芸品。鉛フリーの高温焼成で、一点ごとに異なる風合いを楽しめます。"
+        }
       }
     },
     {
@@ -818,6 +914,38 @@
         "en": "Vacuum-dried orchard jackfruit in an odor-free sealed zip pouch.",
         "ko": "진공 건조해 향과 바삭함을 지킨 밀봉 지퍼백 스낵입니다.",
         "ja": "真空乾燥の無臭チャック袋入りで機内に最適です。"
+      },
+      "specs": {
+        "net_weight": {
+          "vi": "Túi zip 250g",
+          "en": "250g resealable zip pouch",
+          "ko": "250g 밀봉 지퍼백",
+          "ja": "250g チャック付き袋"
+        },
+        "security_pack": {
+          "vi": "Túi zip nhôm kín mùi, không chất lỏng, qua an ninh ngay",
+          "en": "Odor-lock foil pouch, zero liquid rules",
+          "ko": "향 차단 알루미늄 파우치, 액체 규정 무관",
+          "ja": "防臭アルミパウチ・液体制限対象外"
+        },
+        "shelf_life": {
+          "vi": "9 tháng (khóa zip sau khi mở)",
+          "en": "9 months (reseal after opening)",
+          "ko": "9개월 (개봉 후 밀봉 보관)",
+          "ja": "9か月 (開封後は密閉)"
+        },
+        "producer": {
+          "vi": "HTX Trái cây sấy Xuân Lập, Long Khánh",
+          "en": "Xuan Lap Dried Fruit Cooperative, Long Khanh",
+          "ko": "롱카인 쑤언럽 건과일 협동조합",
+          "ja": "ロンカイン スアンラップ乾燥果実農協"
+        },
+        "detail": {
+          "vi": "Chế biến từ mít nghệ chín cây Long Khánh theo công nghệ sấy chân không nhiệt độ thấp, không thêm đường hóa học hay chất bảo quản. Múi mít vàng giòn rụm, thơm dịu nhẹ không gây ám mùi trên khoang máy bay.",
+          "en": "Made from ripe Long Khanh jackfruit using low-temperature vacuum drying with zero added sugar or preservatives. Light, crunchy, and completely odor-free for enjoying in the cabin.",
+          "ko": "잘 익은 롱카인 잭프루트를 저온 진공 건조해 설탕이나 방부제 없이 바삭한 식감을 살렸습니다. 기내에서도 냄새 걱정 없이 즐기실 수 있습니다.",
+          "ja": "完熟ロンカイン産ジャックフルーツを低温真空乾燥し、無加糖・無添加で仕上げました。匂い移りもなく機内おやつにぴったりです。"
+        }
       }
     },
     {
@@ -850,6 +978,38 @@
         "en": "Light citrus wine sealed in official aviation STEBs security bags.",
         "ko": "기내 액체 규정에 맞춘 100ml 보안 밀봉 제품입니다.",
         "ja": "国際線保安基準対応のSTEBs密封100mlボトルです。"
+      },
+      "specs": {
+        "net_weight": {
+          "vi": "Chai thủy tinh 100ml (chuẩn chất lỏng xách tay)",
+          "en": "100ml glass bottle (LAG cabin compliant)",
+          "ko": "100ml 유리병 (기내 액체 규정 준수)",
+          "ja": "100mlガラス瓶 (機内液体規定対応)"
+        },
+        "security_pack": {
+          "vi": "Niêm phong túi an ninh STEBs kèm hóa đơn Ki-ốt T1",
+          "en": "Official STEBs tamper-evident bag with T1 receipt",
+          "ko": "T1 영수증 포함 공식 STEBs 보안 봉투 밀봉",
+          "ja": "T1レシート封入 STEBs保安袋で厳重密封"
+        },
+        "shelf_life": {
+          "vi": "24 tháng",
+          "en": "24 months",
+          "ko": "24개월",
+          "ja": "24か月"
+        },
+        "producer": {
+          "vi": "Làng bưởi Cù lao Tân Triều, Vĩnh Cửu",
+          "en": "Tan Trieu Pomelo Village, Vinh Cuu",
+          "ko": "빈꾸우 탄찌에우 자몽 마을",
+          "ja": "ビンクウ タンチエウ・ポメロ村"
+        },
+        "detail": {
+          "vi": "Đặc sản rượu lên men từ tép bưởi chín Tân Triều với vị thanh ngọt dịu nhẹ và hương tinh dầu vỏ bưởi tự nhiên. Phiên bản mini 100ml được niêm phong túi STEBs trực tiếp tại khu cách ly T1, phù hợp mang qua chặng nối chuyến quốc tế.",
+          "en": "Fermented naturally from ripe Tan Trieu pomelo segments with a crisp floral finish. This travel-sized 100ml edition is sealed in an aviation STEBs bag airside at Terminal 1 for transit peace of mind.",
+          "ko": "잘 익은 탄찌에우 자몽 과육을 자연 발효해 산뜻하고 부드러운 향을 담았습니다. 100ml 미니 병으로 STEBs 보안 밀봉 포장되어 국제선 환승에도 안전합니다.",
+          "ja": "完熟タンチエウ産ポメロの果肉を自然発酵させた爽やかな果実酒。100mlミニボトルをSTEBs保安袋に封入するため国際線乗り継ぎでも安心です。"
+        }
       }
     },
     {
@@ -882,6 +1042,38 @@
         "en": "Selected basalt-grown Robusta packed in travel-ready drip pouches.",
         "ko": "롱탄 인근 적토 원두를 간편한 드립백으로 담았습니다.",
         "ja": "ロンタン近郊の赤土ロブスタ豆を便利なドリップバッグに。"
+      },
+      "specs": {
+        "net_weight": {
+          "vi": "Hộp 250g (15 túi phin giấy)",
+          "en": "250g box (15 drip-filter pouches)",
+          "ko": "250g 박스 (드립백 15개입)",
+          "ja": "250g箱 (ドリップバッグ15袋)"
+        },
+        "security_pack": {
+          "vi": "Hộp giấy cứng có màng van một chiều giữ hương",
+          "en": "Rigid aroma-lock box with one-way valve sachets",
+          "ko": "아로마 보존 밸브 파우치 및 하드 박스",
+          "ja": "香り保持バルブ付き袋・ハードボックス"
+        },
+        "shelf_life": {
+          "vi": "12 tháng",
+          "en": "12 months",
+          "ko": "12개월",
+          "ja": "12か月"
+        },
+        "producer": {
+          "vi": "Tổ hợp tác Cà phê Đất Đỏ Cẩm Mỹ",
+          "en": "Cam My Red-Soil Coffee Growers Collective",
+          "ko": "동나이 껌미 적토 커피 생산자 조합",
+          "ja": "ドンナイ省カムミー赤土コーヒー組合"
+        },
+        "detail": {
+          "vi": "Tuyển chọn 100% hạt chín từ vùng đất đỏ quanh Long Thành và Cẩm Mỹ, rang mộc vừa giữ vị socola đen đậm đà đặc trưng Nam Bộ. Dạng túi phin giấy chỉ cần rót nước nóng tại phòng chờ khách sạn hoặc văn phòng.",
+          "en": "Harvested ripe from volcanic red soil near Long Thanh and Cam My, medium-roasted for rich dark-cocoa notes. Individual drip filters let travelers brew authentic Vietnamese coffee anywhere with hot water.",
+          "ko": "롱탄 인근 껌미 적토에서 수확한 완숙 원두를 다크 카카오 풍미로 로스팅했습니다. 뜨거운 물만 부으면 어디서나 정통 베트남 커피를 즐길 수 있습니다.",
+          "ja": "ロンタン近郊の赤土で完熟収穫したロブスタ豆をカカオの香ばしさが残る中深煎りに。お湯を注ぐだけでどこでも本格的な一杯を楽しめます。"
+        }
       }
     },
     {
@@ -914,6 +1106,38 @@
         "en": "Duo of 45ml forest honey jars compliant with cabin liquid rules.",
         "ko": "기내 반입 규정에 맞는 45ml 미니 병 2개 세트입니다.",
         "ja": "機内液体規定に対応した45mlミニボトル2本セットです。"
+      },
+      "specs": {
+        "net_weight": {
+          "vi": "Hộp 2 lọ x 45ml (tổng 90ml < 100ml)",
+          "en": "2 x 45ml jars (total 90ml < 100ml)",
+          "ko": "45ml x 2병 세트 (총 90ml < 100ml)",
+          "ja": "45ml×2本 (合計90ml < 100ml)"
+        },
+        "security_pack": {
+          "vi": "Niêm phong túi an ninh STEBs kèm đệm chống vỡ",
+          "en": "Cushioned box sealed inside STEBs security pouch",
+          "ko": "파손 방지 완충 및 STEBs 보안 봉투 밀봉",
+          "ja": "緩衝材入り箱をSTEBs保安袋で密封"
+        },
+        "shelf_life": {
+          "vi": "24 tháng ở nhiệt độ phòng",
+          "en": "24 months at room temperature",
+          "ko": "실온 보관 시 24개월",
+          "ja": "常温で24か月"
+        },
+        "producer": {
+          "vi": "Hộ nuôi ong rừng Mã Đà, Vĩnh Cửu",
+          "en": "Ma Da Forest Apiary, Vinh Cuu",
+          "ko": "빈꾸우 마다 숲 천연 양봉 농가",
+          "ja": "ビンクウ マーダー森の養蜂農家"
+        },
+        "detail": {
+          "vi": "Mật ong hoa rừng tự nhiên khai thác theo mùa tại vùng đệm Hồ Trị An và chiến khu Mã Đà, sánh mịn và thơm hoa cỏ thanh khiết. Tổng dung tích 90ml nằm gọn trong giới hạn chất lỏng khoang bay, cực kỳ an toàn khi mang đi nước ngoài.",
+          "en": "Seasonal wildflower honey gathered around Tri An Lake and Ma Da forest with smooth floral sweetness. With 90ml total volume inside two 45ml jars, it easily meets international cabin liquid rules.",
+          "ko": "찌안 호수와 마다 숲 인근에서 채밀한 순수 야생화 꿀로 꽃향이 은은합니다. 총 90ml 미니 병 구성으로 국제선 액체 규정을 편안하게 충족합니다.",
+          "ja": "チアン湖・マーダー森周辺の季節の百花蜜。合計90mlのミニ2本セットで国際線の液体持ち込み制限を余裕でクリアできます。"
+        }
       }
     }
   ],

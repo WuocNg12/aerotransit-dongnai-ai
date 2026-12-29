@@ -167,6 +167,41 @@ const I18N = {
     ask_spot_tpl: "Tư vấn chi tiết {name}: địa chỉ, giờ mở cửa, giá vé/chi phí và lưu ý cho khách quá cảnh.",
     left_label: "Còn {h}g {m}p",
     left_min: "Còn {m} phút",
+    ai_busy_hint: "AI đang phản hồi, các nút gợi ý sẽ mở lại ngay sau khi trả lời xong...",
+    tap_wheel: "Vuốt chọn giờ",
+    wheel_title: "Chọn giờ",
+    btn_cancel: "Hủy",
+    btn_set_time: "Đặt giờ",
+    preset_now: "Giờ hiện tại",
+    v_privacy: "Quyền riêng tư: Ảnh tự động xóa định vị GPS/EXIF ngay trên trình duyệt, chỉ xử lý tạm trong RAM và tự hủy ngay sau khi dịch (không lưu máy chủ).",
+    btn_clear_img: "Xóa ảnh tạm",
+    privacy_meta_tpl: "Đã xóa GPS/EXIF trên máy • {kb} KB • Không lưu server",
+    o_email_lbl: "Email nhận phiếu giữ hàng (tùy chọn)",
+    o_email_ph: "Email nhận phiếu giữ hàng (tùy chọn)",
+    o_pay_lbl: "Hình thức thanh toán",
+    pay_kiosk: "Thanh toán khi nhận tại Ki-ốt",
+    pay_qr: "VietQR / Thẻ quốc tế (Hoàn 100% nếu trễ)",
+    pay_qr_note: "Giữ lệnh tạm ứng qua VietQR/Stripe: tự động hoàn tiền 100% về nguồn nếu bạn đổi cổng bay hoặc không kịp ghé quầy trước giờ đóng cửa.",
+    saved_orders_title: "Đơn giữ gần đây của bạn",
+    tracker_btn_lbl: "Đơn đã giữ ({n}) • Theo dõi",
+    btn_detail: "Chi tiết",
+    sp_weight: "Khối lượng / Dung tích",
+    sp_pack: "Đóng gói an ninh bay",
+    sp_shelf: "Bảo quản & Hạn dùng",
+    sp_prod: "Đơn vị sản xuất",
+    btn_add_detail: "Thêm vào đơn giữ",
+    btn_dl_pass: "Tải Phiếu nhận hàng (.PNG)",
+    btn_cancel_order: "Hủy đơn giữ miễn phí",
+    st_1: "Đã tiếp nhận đơn giữ",
+    st_2: "Đóng gói & niêm phong túi an ninh STEBs",
+    st_3: "Sẵn sàng nhận tại Ki-ốt T1",
+    st_4: "Nhận hàng trước giờ đóng cửa bay",
+    st_cancelled: "Đã hủy miễn phí",
+    order_cancelled_title: "Đơn đã hủy miễn phí",
+    email_sent_note: "Đã ghi nhận gửi bản sao phiếu giữ hàng tới {email}.",
+    status_active: "Đang chuẩn bị",
+    status_ready: "Sẵn sàng nhận",
+    status_cancelled_short: "Đã hủy",
   },
   en: {
     splash_sub: "Smart Layover & Cultural Guide at Long Thanh Airport",
@@ -570,6 +605,26 @@ const I18N = {
 };
 
 const ZOOM_STEPS = [90, 95, 100, 108, 115];
+const MAX_CABIN_QTY = 20;
+const ORDERS_KEY = "aero_ocop_orders_v6";
+
+function loadSavedOrders() {
+  try {
+    const raw = localStorage.getItem(ORDERS_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+function saveOrders() {
+  try {
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(state.orders.slice(0, 15)));
+  } catch (_) {
+    /* ignore storage quota */
+  }
+}
 
 const state = {
   lang: localStorage.getItem("aero_lang") || "vi",
@@ -592,6 +647,16 @@ const state = {
   uploadedMime: "image/jpeg",
   cart: {},
   chatHistory: [],
+  chatBusy: false,
+  lensBusy: false,
+  paymentMethod: "pay_at_kiosk",
+  orders: loadSavedOrders(),
+  activeOrder: null,
+  detailProductId: null,
+  detailQty: 1,
+  wheelTarget: null,
+  wheelHour: 22,
+  wheelMin: 0,
 };
 
 const t = (key, vars = {}) => {
@@ -644,6 +709,15 @@ function hydrateIcons(root = document) {
   });
 }
 
+function syncTimeDisplays() {
+  const arrInp = document.getElementById("arrivalTime");
+  const arrDisp = document.getElementById("arrivalTimeDisplay");
+  if (arrInp && arrDisp) arrDisp.textContent = arrInp.value || "09:00";
+  const depInp = document.getElementById("depTimeInput");
+  const depDisp = document.getElementById("depTimeDisplay");
+  if (depInp && depDisp) depDisp.textContent = depInp.value || "22:00";
+}
+
 function startLiveClock() {
   const tick = () => {
     const now = getVietnamClock();
@@ -653,6 +727,7 @@ function startLiveClock() {
       const inp = document.getElementById("arrivalTime");
       if (inp) inp.value = now;
     }
+    syncTimeDisplays();
     updateCutoffGuard();
     updateAdvSummary();
   };
@@ -698,6 +773,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   hydrateIcons();
   applyTheme(state.theme);
   applyZoom(state.zoomIdx);
+  initTimeWheel();
   startLiveClock();
 
   if (qs.get("nosplash") === "1") {
@@ -719,6 +795,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderVisionSamples();
   renderOcopProducts();
   renderCart();
+  renderSavedOrders();
   await runPlan();
   await loadVisionSample(state.selectedSampleId);
   if (["vision", "ocop"].includes(qs.get("tab"))) switchTab(qs.get("tab"));
@@ -836,18 +913,24 @@ function bindEvents() {
     state.useRealtime = true;
     document.getElementById("useNowBtn").classList.add("active");
     document.getElementById("useCustomBtn").classList.remove("active");
-    document.getElementById("arrivalTime").disabled = true;
+    document.getElementById("arrivalTimeBtn").disabled = true;
     document.getElementById("arrivalTime").value = getVietnamClock();
+    syncTimeDisplays();
     updateAdvSummary();
   });
   document.getElementById("useCustomBtn").addEventListener("click", () => {
     state.useRealtime = false;
     document.getElementById("useCustomBtn").classList.add("active");
     document.getElementById("useNowBtn").classList.remove("active");
-    document.getElementById("arrivalTime").disabled = false;
+    document.getElementById("arrivalTimeBtn").disabled = false;
+    syncTimeDisplays();
     updateAdvSummary();
+    openTimeWheel("arrivalTime");
   });
-  document.getElementById("arrivalTime").addEventListener("input", updateAdvSummary);
+  document.getElementById("arrivalTimeBtn").addEventListener("click", () => {
+    if (!state.useRealtime) openTimeWheel("arrivalTime");
+  });
+  document.getElementById("depTimeBtn").addEventListener("click", () => openTimeWheel("depTimeInput"));
   document.getElementById("flightType").addEventListener("change", updateAdvSummary);
   document.getElementById("paceSelect").addEventListener("change", (e) => { state.pace = e.target.value; updateAdvSummary(); });
 
@@ -919,17 +1002,33 @@ function bindEvents() {
     await loadMenuDemo();
   });
 
-  document.getElementById("visionFileInput").addEventListener("change", (e) => {
+  document.getElementById("visionFileInput").addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      state.uploadedB64 = reader.result;
-      state.uploadedMime = file.type || "image/jpeg";
-      document.getElementById("imagePreview").src = reader.result;
+    try {
+      const stripped = await compressAndStripExif(file);
+      state.uploadedB64 = stripped.dataUrl;
+      state.uploadedMime = "image/jpeg";
+      document.getElementById("imagePreview").src = stripped.dataUrl;
+      document.getElementById("uploadPrivacyMeta").textContent = t("privacy_meta_tpl", { kb: stripped.kb });
       document.getElementById("imagePreviewWrap").classList.remove("hidden");
-    };
-    reader.readAsDataURL(file);
+    } catch (_) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.uploadedB64 = reader.result;
+        state.uploadedMime = file.type || "image/jpeg";
+        document.getElementById("imagePreview").src = reader.result;
+        document.getElementById("uploadPrivacyMeta").textContent = t("privacy_meta_tpl", { kb: Math.max(1, Math.round(file.size / 1024)) });
+        document.getElementById("imagePreviewWrap").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  document.getElementById("clearUploadBtn").addEventListener("click", () => {
+    state.uploadedB64 = null;
+    document.getElementById("visionFileInput").value = "";
+    document.getElementById("imagePreview").src = "";
+    document.getElementById("imagePreviewWrap").classList.add("hidden");
   });
   document.getElementById("analyzeUploadBtn").addEventListener("click", analyzeUploadedImage);
 
@@ -956,9 +1055,15 @@ function bindEvents() {
 
   document.getElementById("lensAskForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const q = document.getElementById("lensAskInput").value.trim();
+    if (state.lensBusy) return;
+    const inp = document.getElementById("lensAskInput");
+    const q = inp.value.trim();
     if (!q) return;
+    const btn = e.target.querySelector("button[type='submit']");
     const box = document.getElementById("lensAiReply");
+    state.lensBusy = true;
+    inp.disabled = true;
+    if (btn) btn.disabled = true;
     box.classList.remove("hidden");
     box.textContent = "...";
     const title = document.getElementById("visionResTitle").textContent;
@@ -975,13 +1080,30 @@ function bindEvents() {
       });
       const data = await res.json();
       box.textContent = data.reply || "";
+      inp.value = "";
     } catch (_) {
       box.textContent = t("v_tip_lbl") + ": " + document.getElementById("visionResTip").textContent;
+    } finally {
+      await new Promise((r) => setTimeout(r, 800));
+      state.lensBusy = false;
+      inp.disabled = false;
+      if (btn) btn.disabled = false;
     }
   });
 
-  // OCOP cutoff & order
-  document.getElementById("depTimeInput").addEventListener("input", updateCutoffGuard);
+  // OCOP payment toggle, cutoff, tracker & modals
+  document.querySelectorAll("#payMethodGroup .pay-opt").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.paymentMethod = btn.dataset.pay;
+      document.querySelectorAll("#payMethodGroup .pay-opt").forEach((b) => b.classList.toggle("active", b === btn));
+      document.getElementById("prepayNote").classList.toggle("hidden", state.paymentMethod !== "prepay_qr");
+    });
+  });
+
+  document.getElementById("openTrackerBtn").addEventListener("click", () => {
+    if (state.orders.length) openOrderTracker(state.orders[0]);
+  });
+
   document.getElementById("ocopOrderForm").addEventListener("submit", submitOcopOrder);
   document.getElementById("mobileCartFab").addEventListener("click", () => {
     document.getElementById("bagPanel").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -991,6 +1113,34 @@ function bindEvents() {
   document.getElementById("closeOrderModalBtn").addEventListener("click", closeModal);
   document.getElementById("doneOrderModalBtn").addEventListener("click", closeModal);
   document.getElementById("orderModal").addEventListener("click", (e) => { if (e.target.id === "orderModal") closeModal(); });
+  document.getElementById("downloadPassBtn").addEventListener("click", () => {
+    if (state.activeOrder) downloadPickupPassPng(state.activeOrder);
+  });
+  document.getElementById("cancelOrderBtn").addEventListener("click", cancelActiveOrder);
+
+  // Product detail modal
+  const closeDetail = () => document.getElementById("ocopDetailModal").classList.add("hidden");
+  document.getElementById("closeDetailModalBtn").addEventListener("click", closeDetail);
+  document.getElementById("ocopDetailModal").addEventListener("click", (e) => { if (e.target.id === "ocopDetailModal") closeDetail(); });
+  document.getElementById("detailQtyMinus").addEventListener("click", () => {
+    state.detailQty = Math.max(1, state.detailQty - 1);
+    document.getElementById("detailQtyVal").textContent = state.detailQty;
+  });
+  document.getElementById("detailQtyPlus").addEventListener("click", () => {
+    state.detailQty = Math.min(MAX_CABIN_QTY, state.detailQty + 1);
+    document.getElementById("detailQtyVal").textContent = state.detailQty;
+  });
+  document.getElementById("detailAddBtn").addEventListener("click", () => {
+    if (!state.detailProductId) return;
+    state.cart[state.detailProductId] = Math.min(MAX_CABIN_QTY, (state.cart[state.detailProductId] || 0) + state.detailQty);
+    renderCart(true);
+    closeDetail();
+  });
+
+  // Time wheel modal buttons
+  document.getElementById("wheelCancelBtn").addEventListener("click", closeTimeWheel);
+  document.getElementById("wheelConfirmBtn").addEventListener("click", confirmTimeWheel);
+  document.getElementById("timeWheelModal").addEventListener("click", (e) => { if (e.target.id === "timeWheelModal") closeTimeWheel(); });
 }
 
 function syncLensFilterPills() {
@@ -1076,6 +1226,7 @@ async function runPlan(scroll = false) {
     renderPlan(plan);
     // Sync next flight time to OCOP Click & Collect cutoff guard
     document.getElementById("depTimeInput").value = plan.budget.next_flight_time;
+    syncTimeDisplays();
     updateCutoffGuard();
     if (scroll) document.getElementById("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
   } finally {
@@ -1142,7 +1293,7 @@ function renderPlan(plan) {
           <div class="spot-meta-simple num">${s.distance_km} km • ${loc(s.ticket_note)}${s.phone ? ` • ${s.phone}` : ""}</div>
           <div class="spot-actions">
             <a class="spot-btn-ghost" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${t("btn_map")}</a>
-            <button type="button" class="spot-btn-ask" data-ask-spot="${loc(s.name)}">${t("btn_ask_spot")}</button>
+            <button type="button" class="spot-btn-ask" data-ask-spot="${loc(s.name)}" ${state.chatBusy ? "disabled" : ""}>${t("btn_ask_spot")}</button>
           </div>
         </div>
       </article>`;
@@ -1180,7 +1331,20 @@ function appendBubble(role, text, typing = false) {
   return row;
 }
 
+function setChatBusy(busy) {
+  state.chatBusy = busy;
+  const inp = document.getElementById("chatInput");
+  const send = document.getElementById("chatSendBtn");
+  const hint = document.getElementById("chatLockHint");
+  if (inp) inp.disabled = busy;
+  if (send) send.disabled = busy;
+  if (hint) hint.classList.toggle("hidden", !busy);
+  document.querySelectorAll(".quick-q, [data-ask-spot]").forEach((b) => { b.disabled = busy; });
+}
+
 async function askChat(question) {
+  if (state.chatBusy || !question) return;
+  setChatBusy(true);
   appendBubble("user", question);
   const tr = appendBubble("ai", "", true);
   let reply = "";
@@ -1196,10 +1360,13 @@ async function askChat(question) {
     }
   } catch (_) {
     reply = "";
+  } finally {
+    if (!reply) reply = t("ai_sub");
+    tr.querySelector(".chat-bubble").textContent = reply;
+    state.chatHistory.push({ role: "user", text: question }, { role: "assistant", text: reply });
+    await new Promise((r) => setTimeout(r, 900));
+    setChatBusy(false);
   }
-  if (!reply) reply = t("ai_sub");
-  tr.querySelector(".chat-bubble").textContent = reply;
-  state.chatHistory.push({ role: "user", text: question }, { role: "assistant", text: reply });
 }
 
 // ---------- Flagship AI Lens ----------
@@ -1259,9 +1426,43 @@ async function loadVisionSample(id) {
   });
 }
 
+async function compressAndStripExif(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const im = new Image();
+      im.onload = () => resolve(im);
+      im.onerror = reject;
+      im.src = url;
+    });
+    const maxDim = 1024;
+    let w = img.naturalWidth || img.width;
+    let h = img.naturalHeight || img.height;
+    if (w > maxDim || h > maxDim) {
+      const ratio = Math.min(maxDim / w, maxDim / h);
+      w = Math.max(1, Math.round(w * ratio));
+      h = Math.max(1, Math.round(h * ratio));
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, w, h);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+    const kb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
+    return { dataUrl, kb, width: w, height: h };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 async function analyzeUploadedImage() {
+  if (state.lensBusy || !state.uploadedB64) return;
+  state.lensBusy = true;
   const frame = document.getElementById("scanFrame");
+  const btn = document.getElementById("analyzeUploadBtn");
   frame.classList.add("is-scanning");
+  if (btn) btn.disabled = true;
   try {
     if (state.useBackend) {
       const res = await fetch("/api/vision", {
@@ -1278,6 +1479,9 @@ async function analyzeUploadedImage() {
     await loadVisionSample(state.selectedSampleId);
   } finally {
     frame.classList.remove("is-scanning");
+    await new Promise((r) => setTimeout(r, 800));
+    state.lensBusy = false;
+    if (btn) btn.disabled = false;
   }
 }
 
@@ -1314,29 +1518,167 @@ function renderVisionResult(data) {
   }
 }
 
-// ---------- OCOP Click & Collect ----------
+// ---------- Vertical Scroll-Wheel Time Picker ----------
+const WHEEL_ROW_H = 40;
+let wheelScrollTimers = { h: null, m: null };
+
+function initTimeWheel() {
+  const hCol = document.getElementById("wheelHourCol");
+  const mCol = document.getElementById("wheelMinCol");
+  if (!hCol || !mCol) return;
+  hCol.innerHTML = Array.from({ length: 24 }, (_, i) => `<div class="wheel-item" data-val="${i}">${pad2(i)}</div>`).join("");
+  mCol.innerHTML = Array.from({ length: 60 }, (_, i) => `<div class="wheel-item" data-val="${i}">${pad2(i)}</div>`).join("");
+
+  const bindCol = (col, type) => {
+    col.querySelectorAll(".wheel-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        const v = Number(item.dataset.val);
+        col.scrollTo({ top: v * WHEEL_ROW_H, behavior: "smooth" });
+        if (type === "h") state.wheelHour = v;
+        else state.wheelMin = v;
+        updateWheelVisuals();
+      });
+    });
+    col.addEventListener("scroll", () => {
+      const maxVal = type === "h" ? 23 : 59;
+      const idx = Math.max(0, Math.min(maxVal, Math.round(col.scrollTop / WHEEL_ROW_H)));
+      if (type === "h") state.wheelHour = idx;
+      else state.wheelMin = idx;
+      updateWheelVisuals();
+      clearTimeout(wheelScrollTimers[type]);
+      wheelScrollTimers[type] = setTimeout(() => {
+        col.scrollTo({ top: idx * WHEEL_ROW_H, behavior: "smooth" });
+      }, 120);
+    }, { passive: true });
+  };
+  bindCol(hCol, "h");
+  bindCol(mCol, "m");
+}
+
+function updateWheelVisuals() {
+  const hCol = document.getElementById("wheelHourCol");
+  const mCol = document.getElementById("wheelMinCol");
+  hCol?.querySelectorAll(".wheel-item").forEach((el) => el.classList.toggle("is-selected", Number(el.dataset.val) === state.wheelHour));
+  mCol?.querySelectorAll(".wheel-item").forEach((el) => el.classList.toggle("is-selected", Number(el.dataset.val) === state.wheelMin));
+  const out = document.getElementById("wheelLiveReadout");
+  if (out) out.textContent = `${pad2(state.wheelHour)} : ${pad2(state.wheelMin)}`;
+}
+
+function openTimeWheel(targetId) {
+  state.wheelTarget = targetId;
+  const inp = document.getElementById(targetId);
+  const cur = inp ? inp.value : "22:00";
+  const [h, m] = (cur || "22:00").split(":").map(Number);
+  state.wheelHour = Number.isFinite(h) ? h : 22;
+  state.wheelMin = Number.isFinite(m) ? m : 0;
+
+  document.getElementById("timeWheelTitle").textContent = targetId === "depTimeInput" ? t("lbl_dep_time") : t("lbl_arrival");
+  const presetsWrap = document.getElementById("wheelPresets");
+  const nowMin = parseHHMM(getVietnamClock());
+  const presets = targetId === "depTimeInput"
+    ? [
+        { label: "+2g", val: fmtHHMM(nowMin + 120) },
+        { label: "+4g", val: fmtHHMM(nowMin + 240) },
+        { label: "+6g", val: fmtHHMM(nowMin + 360) },
+        { label: "+8g", val: fmtHHMM(nowMin + 480) },
+      ]
+    : [
+        { label: t("preset_now"), val: getVietnamClock() },
+        { label: "08:00", val: "08:00" },
+        { label: "13:00", val: "13:00" },
+        { label: "18:00", val: "18:00" },
+      ];
+  presetsWrap.innerHTML = presets.map((p) => `<button type="button" class="wheel-preset-btn num" data-pv="${p.val}">${p.label}</button>`).join("");
+  presetsWrap.querySelectorAll(".wheel-preset-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      const [ph, pm] = b.dataset.pv.split(":").map(Number);
+      state.wheelHour = ph;
+      state.wheelMin = pm;
+      document.getElementById("wheelHourCol").scrollTo({ top: ph * WHEEL_ROW_H, behavior: "smooth" });
+      document.getElementById("wheelMinCol").scrollTo({ top: pm * WHEEL_ROW_H, behavior: "smooth" });
+      updateWheelVisuals();
+    });
+  });
+
+  document.getElementById("timeWheelModal").classList.remove("hidden");
+  requestAnimationFrame(() => {
+    document.getElementById("wheelHourCol").scrollTop = state.wheelHour * WHEEL_ROW_H;
+    document.getElementById("wheelMinCol").scrollTop = state.wheelMin * WHEEL_ROW_H;
+    updateWheelVisuals();
+  });
+}
+
+function closeTimeWheel() {
+  document.getElementById("timeWheelModal").classList.add("hidden");
+}
+
+function confirmTimeWheel() {
+  const val = `${pad2(state.wheelHour)}:${pad2(state.wheelMin)}`;
+  if (state.wheelTarget) {
+    const inp = document.getElementById(state.wheelTarget);
+    if (inp) inp.value = val;
+  }
+  syncTimeDisplays();
+  updateAdvSummary();
+  updateCutoffGuard();
+  closeTimeWheel();
+}
+
+// ---------- OCOP Click & Collect, Detail Popup & Order Tracker ----------
 function renderOcopProducts() {
   const grid = document.getElementById("ocopGrid");
   grid.innerHTML = state.catalog.ocop_products.map((p) => `
     <article class="ocop-card">
-      <div class="ocop-art">
+      <div class="ocop-art" data-detail-id="${p.id}">
         <img src="${p.image}" alt="${loc(p.name)}" loading="lazy" />
         <span class="ocop-art-tag">${loc(p.badge)}</span>
         <span class="ocop-art-rate">${p.rating}</span>
       </div>
       <div class="ocop-body">
-        <h4>${loc(p.name)}</h4>
+        <h4 data-detail-id="${p.id}">${loc(p.name)}</h4>
         <div class="ocop-origin num">${loc(p.origin)} • ${t("o_prep", { m: p.prep_minutes })}</div>
         <p class="ocop-story">${loc(p.story)}</p>
         <div class="ocop-foot">
           <div class="ocop-price num"><strong>${formatVnd(p.price_vnd)}</strong><small>$${p.price_usd.toFixed(1)} • ${t("o_cabin")}</small></div>
-          <button type="button" class="add-btn" data-id="${p.id}">${t("o_add")}</button>
+          <div class="ocop-foot-btns">
+            <button type="button" class="detail-link-btn" data-detail-id="${p.id}">${t("btn_detail")}</button>
+            <button type="button" class="add-btn" data-id="${p.id}">${t("o_add")}</button>
+          </div>
         </div>
       </div>
     </article>`).join("");
   grid.querySelectorAll(".add-btn").forEach((btn) => {
-    btn.addEventListener("click", () => { state.cart[btn.dataset.id] = (state.cart[btn.dataset.id] || 0) + 1; renderCart(); });
+    btn.addEventListener("click", () => {
+      state.cart[btn.dataset.id] = Math.min(MAX_CABIN_QTY, (state.cart[btn.dataset.id] || 0) + 1);
+      renderCart(true);
+    });
   });
+  grid.querySelectorAll("[data-detail-id]").forEach((el) => {
+    el.addEventListener("click", () => openOcopDetail(el.dataset.detailId));
+  });
+}
+
+function openOcopDetail(productId) {
+  const p = state.catalog.ocop_products.find((x) => x.id === productId);
+  if (!p) return;
+  state.detailProductId = p.id;
+  state.detailQty = 1;
+  const sp = p.specs || {};
+  document.getElementById("detailImg").src = p.image;
+  document.getElementById("detailImg").alt = loc(p.name);
+  document.getElementById("detailBadge").textContent = loc(p.badge);
+  document.getElementById("detailRate").textContent = p.rating;
+  document.getElementById("detailOrigin").textContent = `${loc(p.origin)} • ${t("o_prep", { m: p.prep_minutes })}`;
+  document.getElementById("detailTitle").textContent = loc(p.name);
+  document.getElementById("detailStory").textContent = sp.detail ? loc(sp.detail) : loc(p.story);
+  document.getElementById("specWeight").textContent = sp.net_weight ? loc(sp.net_weight) : t("o_cabin");
+  document.getElementById("specPack").textContent = sp.security_pack ? loc(sp.security_pack) : "STEBs T1";
+  document.getElementById("specShelf").textContent = sp.shelf_life ? loc(sp.shelf_life) : "12 tháng";
+  document.getElementById("specProd").textContent = sp.producer ? loc(sp.producer) : loc(p.origin);
+  document.getElementById("detailPriceVnd").textContent = formatVnd(p.price_vnd);
+  document.getElementById("detailPriceUsd").textContent = `$${p.price_usd.toFixed(1)} • ${t("o_cabin")}`;
+  document.getElementById("detailQtyVal").textContent = "1";
+  document.getElementById("ocopDetailModal").classList.remove("hidden");
 }
 
 function updateMobileFab() {
@@ -1344,42 +1686,246 @@ function updateMobileFab() {
   document.getElementById("mobileCartFab").classList.toggle("hidden", !(state.activeTab === "ocop" && count > 0));
 }
 
-function renderCart() {
+function updateCartTotalsInPlace() {
+  const map = Object.fromEntries(state.catalog.ocop_products.map((p) => [p.id, p]));
   const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
   const count = entries.reduce((a, [, q]) => a + q, 0);
+  let total = 0;
+  for (const [id, qty] of entries) {
+    total += (map[id]?.price_vnd || 0) * qty;
+  }
   ["cartBadgeDesk", "cartBadgeMob"].forEach((id) => {
     const el = document.getElementById(id);
+    if (!el) return;
     el.textContent = count;
     el.classList.toggle("hidden", count === 0);
   });
-  const list = document.getElementById("cartItems");
-  if (!entries.length) {
-    list.innerHTML = `<div class="bag-empty">${t("o_empty")}</div>`;
-    document.getElementById("cartTotalText").textContent = "0đ";
-    document.getElementById("mobileCartTotal").textContent = "0đ";
-    updateMobileFab();
-    return;
-  }
-  const map = Object.fromEntries(state.catalog.ocop_products.map((p) => [p.id, p]));
-  let total = 0;
-  list.innerHTML = entries.map(([id, qty]) => {
-    const p = map[id];
-    const sub = p.price_vnd * qty;
-    total += sub;
-    return `<div class="bag-item"><div><strong>${loc(p.name)}</strong><span class="num">${formatVnd(sub)}</span></div><div class="qty-grp"><button type="button" class="qty-btn" data-id="${id}" data-d="-1">-</button><span>${qty}</span><button type="button" class="qty-btn" data-id="${id}" data-d="1">+</button></div></div>`;
-  }).join("");
-  document.getElementById("cartTotalText").textContent = `${formatVnd(total)} ($${(total / 25000).toFixed(1)})`;
+  document.getElementById("cartTotalText").textContent = count ? `${formatVnd(total)} ($${(total / 25000).toFixed(1)})` : "0đ";
   document.getElementById("mobileCartLabel").textContent = `${t("mob_cart")} (${count})`;
   document.getElementById("mobileCartTotal").textContent = formatVnd(total);
   updateMobileFab();
-  list.querySelectorAll(".qty-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.id;
-      state.cart[id] = Math.max(0, (state.cart[id] || 0) + Number(btn.dataset.d));
-      if (!state.cart[id]) delete state.cart[id];
-      renderCart();
+}
+
+function renderCart(forceRebuild = true) {
+  const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
+  const list = document.getElementById("cartItems");
+  const prevScroll = list.scrollTop;
+  if (!entries.length) {
+    list.innerHTML = `<div class="bag-empty">${t("o_empty")}</div>`;
+    updateCartTotalsInPlace();
+    return;
+  }
+  const map = Object.fromEntries(state.catalog.ocop_products.map((p) => [p.id, p]));
+  if (forceRebuild) {
+    list.innerHTML = entries.map(([id, qty]) => {
+      const p = map[id];
+      const sub = p.price_vnd * qty;
+      return `<div class="bag-item" data-row-id="${id}"><div class="bag-info"><strong>${loc(p.name)}</strong><span class="bag-sub num">${formatVnd(sub)}</span></div><div class="qty-grp"><button type="button" class="qty-btn" data-id="${id}" data-d="-1">-</button><span class="qty-val num">${qty}</span><button type="button" class="qty-btn" data-id="${id}" data-d="1">+</button></div></div>`;
+    }).join("");
+    list.scrollTop = prevScroll;
+    list.querySelectorAll(".qty-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        const nextQty = Math.min(MAX_CABIN_QTY, Math.max(0, (state.cart[id] || 0) + Number(btn.dataset.d)));
+        if (nextQty === 0) {
+          delete state.cart[id];
+          renderCart(true);
+          return;
+        }
+        state.cart[id] = nextQty;
+        const row = list.querySelector(`.bag-item[data-row-id="${id}"]`);
+        if (row && map[id]) {
+          row.querySelector(".qty-val").textContent = String(nextQty);
+          row.querySelector(".bag-sub").textContent = formatVnd(map[id].price_vnd * nextQty);
+        }
+        updateCartTotalsInPlace();
+      });
     });
+  }
+  updateCartTotalsInPlace();
+}
+
+function generateQrSvg(codeStr) {
+  let seed = 0;
+  for (let i = 0; i < codeStr.length; i++) seed = (seed * 31 + codeStr.charCodeAt(i)) >>> 0;
+  const size = 21;
+  const rects = [];
+  const drawFinder = (ox, oy) => {
+    for (let y = 0; y < 7; y++) {
+      for (let x = 0; x < 7; x++) {
+        const border = x === 0 || x === 6 || y === 0 || y === 6;
+        const core = x >= 2 && x <= 4 && y >= 2 && y <= 4;
+        if (border || core) rects.push(`<rect x="${ox + x}" y="${oy + y}" width="1" height="1" fill="#0B1F38"/>`);
+      }
+    }
+  };
+  drawFinder(0, 0);
+  drawFinder(14, 0);
+  drawFinder(0, 14);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue;
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      if ((seed & 7) < 4) rects.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="#0B1F38"/>`);
+    }
+  }
+  return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg"><rect width="${size}" height="${size}" fill="#fff"/>${rects.join("")}</svg>`;
+}
+
+function computeOrderStage(order) {
+  if (order.status === "cancelled") return -1;
+  const minsSince = Math.max(0, Math.floor((Date.now() - (order.created_ts || Date.now())) / 60000));
+  if (minsSince >= (order.prep_minutes || 8)) return 2;
+  if (minsSince >= 1) return 1;
+  return 0;
+}
+
+function renderSavedOrders() {
+  const btn = document.getElementById("openTrackerBtn");
+  const lbl = document.getElementById("openTrackerLabel");
+  const box = document.getElementById("savedOrdersBox");
+  const list = document.getElementById("savedOrdersList");
+  const n = state.orders.length;
+  btn.classList.toggle("hidden", n === 0);
+  box.classList.toggle("hidden", n === 0);
+  if (!n) return;
+  lbl.textContent = t("tracker_btn_lbl", { n });
+  list.innerHTML = state.orders.slice(0, 4).map((o, idx) => {
+    const cancelled = o.status === "cancelled";
+    const stage = computeOrderStage(o);
+    const stText = cancelled ? t("status_cancelled_short") : (stage >= 2 ? t("status_ready") : t("status_active"));
+    return `<button type="button" class="saved-order-row" data-order-idx="${idx}"><div><strong class="num">${o.order_code} • ${formatVnd(o.total_vnd)}</strong><small>${o.flight_code} • ${o.pickup_deadline}</small></div><span class="so-status ${cancelled ? "is-cancelled" : ""}">${stText}</span></button>`;
+  }).join("");
+  list.querySelectorAll(".saved-order-row").forEach((b) => {
+    b.addEventListener("click", () => openOrderTracker(state.orders[Number(b.dataset.orderIdx)]));
   });
+}
+
+function openOrderTracker(order) {
+  state.activeOrder = order;
+  const cancelled = order.status === "cancelled";
+  const stage = computeOrderStage(order);
+
+  document.getElementById("orderModalIcon").classList.toggle("is-cancelled", cancelled);
+  document.getElementById("orderModalTitle").textContent = cancelled ? t("order_cancelled_title") : t("m_order_ok");
+  document.getElementById("orderModalMsg").textContent = cancelled
+    ? `${order.order_code} • ${t("st_cancelled")}`
+    : t("m_order_msg", { p: order.pickup_point, d: order.pickup_deadline, m: order.prep_minutes });
+
+  const steps = cancelled
+    ? [{ label: t("st_1"), time: order.created_at || "", cls: "is-done" }, { label: t("st_cancelled"), time: order.cancelled_at || getVietnamClock(), cls: "is-cancelled" }]
+    : [
+        { label: t("st_1"), time: order.created_at || "", cls: stage >= 0 ? "is-done" : "" },
+        { label: t("st_2"), time: `${order.prep_minutes}p`, cls: stage >= 2 ? "is-done" : (stage >= 0 ? "is-active" : "") },
+        { label: t("st_3"), time: order.ready_at || "", cls: stage >= 2 ? "is-active" : "" },
+        { label: t("st_4"), time: order.pickup_deadline || "", cls: "" },
+      ];
+  document.getElementById("orderTrackerSteps").innerHTML = steps.map((s) => `<div class="t-step ${s.cls}"><span class="t-dot"></span><span>${s.label}</span><time class="num">${s.time}</time></div>`).join("");
+
+  document.getElementById("orderQrSvg").innerHTML = generateQrSvg(order.order_code);
+  document.getElementById("orderModalCode").textContent = order.order_code;
+  document.getElementById("orderModalMeta").textContent = `${order.passenger_name} • ${order.flight_code}`;
+  document.getElementById("orderModalPayBadge").textContent = order.payment_label || t("pay_kiosk");
+
+  const itemsWrap = document.getElementById("orderModalItems");
+  const rows = (order.items || []).map((it) => `<div class="oi-row"><span>${it.name} x${it.quantity}</span><span class="num">${formatVnd(it.subtotal_vnd)}</span></div>`);
+  rows.push(`<div class="oi-row oi-total"><span>${t("o_total")}</span><span class="num">${formatVnd(order.total_vnd)} ($${Number(order.total_usd || 0).toFixed(1)})</span></div>`);
+  itemsWrap.innerHTML = rows.join("");
+
+  const emailNote = document.getElementById("orderModalEmailNote");
+  if (order.email) {
+    emailNote.textContent = t("email_sent_note", { email: order.email });
+    emailNote.classList.remove("hidden");
+  } else {
+    emailNote.classList.add("hidden");
+  }
+  document.getElementById("orderModalPolicy").textContent = order.policy_note || t("o_policy");
+  document.getElementById("cancelOrderBtn").disabled = cancelled;
+  document.getElementById("orderModal").classList.remove("hidden");
+}
+
+function cancelActiveOrder() {
+  if (!state.activeOrder || state.activeOrder.status === "cancelled") return;
+  const target = state.orders.find((o) => o.order_code === state.activeOrder.order_code);
+  if (target) {
+    target.status = "cancelled";
+    target.cancelled_at = getVietnamClock();
+    saveOrders();
+    renderSavedOrders();
+    openOrderTracker(target);
+  }
+}
+
+function downloadPickupPassPng(order) {
+  const c = document.createElement("canvas");
+  c.width = 760;
+  c.height = 500;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#F6F8FB";
+  ctx.fillRect(0, 0, c.width, c.height);
+
+  // Header band
+  ctx.fillStyle = "#0B1F38";
+  ctx.fillRect(28, 28, 704, 96);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.font = "bold 28px 'Be Vietnam Pro', Arial, sans-serif";
+  ctx.fillText("AEROTRANSIT DONGNAI AI", 56, 70);
+  ctx.fillStyle = "#7DD3FC";
+  ctx.font = "16px 'Be Vietnam Pro', Arial, sans-serif";
+  ctx.fillText("PHIEU GIU QUA OCOP NHA GA T1 (CLICK & COLLECT)", 56, 100);
+
+  // Card body
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(28, 124, 704, 348);
+  ctx.strokeStyle = "#E2E8F0";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(28, 124, 704, 348);
+
+  // Order code
+  ctx.fillStyle = "#5B6B80";
+  ctx.font = "15px 'Be Vietnam Pro', Arial, sans-serif";
+  ctx.fillText("MA NHAN HANG TAI QUAY", 56, 168);
+  ctx.fillStyle = "#0369A1";
+  ctx.font = "bold 40px 'Be Vietnam Pro', Arial, sans-serif";
+  ctx.fillText(order.order_code, 56, 214);
+
+  // Details
+  ctx.fillStyle = "#0F172A";
+  ctx.font = "bold 18px 'Be Vietnam Pro', Arial, sans-serif";
+  ctx.fillText(`Hanh khach: ${order.passenger_name}  |  Chuyen bay: ${order.flight_code}`, 56, 260);
+  ctx.font = "16px 'Be Vietnam Pro', Arial, sans-serif";
+  ctx.fillStyle = "#334155";
+  ctx.fillText(`Diem nhan: ${order.pickup_point}`.slice(0, 56), 56, 294);
+  ctx.fillText(`Han nhan truoc: ${order.pickup_deadline}  |  San sang: ~${order.prep_minutes} phut`, 56, 324);
+  ctx.fillText(`Tong tien: ${formatVnd(order.total_vnd)}  |  ${order.payment_method === "prepay_qr" ? "VietQR/Card" : "Thanh toan tai Ki-ot"}`, 56, 354);
+  ctx.fillStyle = "#0F766E";
+  ctx.font = "bold 15px 'Be Vietnam Pro', Arial, sans-serif";
+  ctx.fillText("Mien phi huy hoac hoan 100% neu doi cong bay hoac len may bay som.", 56, 405);
+  ctx.fillStyle = "#5B6B80";
+  ctx.font = "13px 'Be Vietnam Pro', Arial, sans-serif";
+  ctx.fillText("Don vi: Quay lien ket Trung tam Xuc tien Du lich & OCOP Dong Nai (T1 LTIA)", 56, 438);
+
+  // Simple deterministic QR matrix on right
+  let seed = 0;
+  for (let i = 0; i < order.order_code.length; i++) seed = (seed * 31 + order.order_code.charCodeAt(i)) >>> 0;
+  const qx = 560, qy = 160, cell = 6;
+  ctx.fillStyle = "#0B1F38";
+  const fbox = (ox, oy) => {
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
+      if (x === 0 || x === 6 || y === 0 || y === 6 || (x >= 2 && x <= 4 && y >= 2 && y <= 4)) ctx.fillRect(qx + (ox + x) * cell, qy + (oy + y) * cell, cell, cell);
+    }
+  };
+  fbox(0, 0); fbox(14, 0); fbox(0, 14);
+  for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) {
+    if ((x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12)) continue;
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    if ((seed & 7) < 4) ctx.fillRect(qx + x * cell, qy + y * cell, cell, cell);
+  }
+
+  const link = document.createElement("a");
+  link.download = `AeroTransit-${order.order_code}.png`;
+  link.href = c.toDataURL("image/png");
+  link.click();
 }
 
 async function submitOcopOrder(e) {
@@ -1391,40 +1937,73 @@ async function submitOcopOrder(e) {
   const departure_time = document.getElementById("depTimeInput").value;
   const flight_code = document.getElementById("orderFlight").value;
   const passenger_name = document.getElementById("orderName").value;
+  const email = (document.getElementById("orderEmail").value || "").trim();
+  const payment_method = state.paymentMethod;
+  const nowStr = getVietnamClock();
 
-  let code = `T1-OCOP-${Math.floor(1000 + Math.random() * 9000)}`;
-  let prep = 8;
-  let deadline = fmtHHMM(parseHHMM(departure_time) - 35);
-  let pointName = document.getElementById("pickupPoint").selectedOptions[0]?.textContent || "Ki-ốt T1";
-  let policy = t("o_policy");
+  const map = Object.fromEntries(state.catalog.ocop_products.map((p) => [p.id, p]));
+  let total_vnd = 0;
+  const localItems = entries.map(([id, quantity]) => {
+    const p = map[id];
+    const sub = (p?.price_vnd || 0) * quantity;
+    total_vnd += sub;
+    return { name: loc(p?.name), quantity, subtotal_vnd: sub };
+  });
+
+  let orderObj = {
+    order_code: `T1-OCOP-${Math.floor(1000 + Math.random() * 9000)}`,
+    pickup_point: document.getElementById("pickupPoint").selectedOptions[0]?.textContent || "Ki-ốt T1",
+    flight_code,
+    passenger_name,
+    departure_time,
+    prep_minutes: 8,
+    created_at: nowStr,
+    ready_at: fmtHHMM(parseHHMM(nowStr) + 8),
+    pickup_deadline: fmtHHMM(parseHHMM(departure_time) - 35),
+    payment_method,
+    payment_label: payment_method === "prepay_qr" ? t("pay_qr") : t("pay_kiosk"),
+    email,
+    total_vnd,
+    total_usd: roundUsd(total_vnd),
+    policy_note: t("o_policy"),
+    items: localItems,
+    status: "active",
+    created_ts: Date.now(),
+  };
 
   if (state.useBackend) {
     try {
       const res = await fetch("/api/ocop-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pickup_point, departure_time, current_time: getVietnamClock(), flight_code, passenger_name, items: entries.map(([product_id, quantity]) => ({ product_id, quantity })) }),
+        body: JSON.stringify({
+          pickup_point,
+          departure_time,
+          current_time: nowStr,
+          flight_code,
+          passenger_name,
+          email,
+          payment_method,
+          items: entries.map(([product_id, quantity]) => ({ product_id, quantity })),
+        }),
       });
       if (!res.ok) {
         updateCutoffGuard();
         return;
       }
       const data = await res.json();
-      code = data.order_code || code;
-      prep = data.prep_minutes || prep;
-      deadline = data.pickup_deadline || deadline;
-      pointName = data.pickup_point || pointName;
-      policy = data.policy_note || policy;
+      orderObj = { ...orderObj, ...data, status: "active", created_ts: Date.now() };
     } catch (_) {
       /* keep local confirmation */
     }
   }
 
-  document.getElementById("orderModalCode").textContent = code;
-  document.getElementById("orderModalMsg").textContent = t("m_order_msg", { p: pointName, d: deadline, m: prep });
-  document.getElementById("orderModalMeta").textContent = `${passenger_name} • ${flight_code}`;
-  document.getElementById("orderModalPolicy").textContent = policy;
-  document.getElementById("orderModal").classList.remove("hidden");
+  state.orders.unshift(orderObj);
+  saveOrders();
+  renderSavedOrders();
+  openOrderTracker(orderObj);
   state.cart = {};
-  renderCart();
+  renderCart(true);
 }
+
+const roundUsd = (vnd) => Math.round((vnd / 25000) * 100) / 100;

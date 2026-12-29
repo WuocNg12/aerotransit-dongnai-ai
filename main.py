@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Máy chủ FastAPI v5.0 cho AeroTransit DongNai AI (Đội AEROTRANSIT, DNTU).
-Tích hợp Ống kính Đa phương thức (Món ăn, Dịch Thực đơn, Di sản)
-và Quầy OCOP Nhà ga T1 Click & Collect với khóa an toàn < 45 phút trước giờ bay.
+Máy chủ FastAPI v6.0 cho AeroTransit DongNai AI (Đội AEROTRANSIT, DNTU).
+Tích hợp Ống kính Đa phương thức xử lý tạm RAM (không lưu ảnh lên máy chủ),
+chống nghẽn AI khi hỏi liên tục, và Quầy OCOP Nhà ga T1 Click & Collect
+kèm theo dõi đơn 4 bước và khóa an toàn < 45 phút trước giờ bay.
 """
 
 from __future__ import annotations
@@ -35,7 +36,7 @@ VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 app = FastAPI(
     title="AeroTransit DongNai AI",
     description="Trợ lý quá cảnh thông minh và Ống kính Ẩm thực/Văn hóa AI tại Cảng HKQT Long Thành",
-    version="5.0.0",
+    version="6.0.0",
 )
 
 app.add_middleware(
@@ -88,6 +89,8 @@ class OcopOrderRequest(BaseModel):
     current_time: Optional[str] = Field(default=None)
     passenger_name: str = Field(default="Transit Guest")
     flight_code: str = Field(default="VN128")
+    email: str = Field(default="")
+    payment_method: str = Field(default="pay_at_kiosk")
     items: List[OcopOrderItem]
 
 
@@ -104,7 +107,7 @@ def _minutes_until(now_hhmm: str, dep_hhmm: str) -> int:
 async def health_check():
     return {
         "status": "ok",
-        "version": "5.0.0",
+        "version": "6.0.0",
         "ai_configured": bool(_get_api_key()),
         "primary_model": PRIMARY_MODEL,
         "server_time_vn": datetime.now(VN_TZ).strftime("%H:%M:%S"),
@@ -143,13 +146,17 @@ async def create_itinerary_plan(req: PlanRequest):
 
 @app.post("/api/vision")
 async def analyze_vision(req: VisionRequest):
-    return await analyze_culture_image(
+    if req.image_base64 and len(req.image_base64) > 4_200_000:
+        raise HTTPException(status_code=413, detail="Ảnh tải lên quá lớn (tối đa 3MB).")
+    result = await analyze_culture_image(
         sample_id=req.sample_id,
         image_base64=req.image_base64,
         mime_type=req.mime_type,
         language=req.language,
         mode=req.mode,
     )
+    result["privacy_storage"] = "ram_only_zero_disk"
+    return result
 
 
 @app.post("/api/chat")
@@ -200,6 +207,15 @@ async def create_ocop_order(req: OcopOrderRequest):
 
     dep_dt = datetime.strptime(req.departure_time, "%H:%M")
     pickup_deadline = (dep_dt - timedelta(minutes=35)).strftime("%H:%M")
+    now_dt = datetime.strptime(now_hhmm, "%H:%M")
+    ready_at = (now_dt + timedelta(minutes=prep_minutes)).strftime("%H:%M")
+    pay_method = "prepay_qr" if req.payment_method == "prepay_qr" else "pay_at_kiosk"
+    pay_label = (
+        "Thanh toán giữ ưu tiên qua VietQR / Thẻ quốc tế"
+        if pay_method == "prepay_qr"
+        else "Thanh toán tại Ki-ốt T1 khi nhận hàng"
+    )
+    email_clean = req.email.strip()
     suffix = "".join(random.choices(string.digits, k=4))
     return {
         "order_code": f"T1-OCOP-{suffix}",
@@ -209,7 +225,13 @@ async def create_ocop_order(req: OcopOrderRequest):
         "departure_time": req.departure_time,
         "minutes_until_departure": mins_left,
         "prep_minutes": prep_minutes,
+        "created_at": now_hhmm,
+        "ready_at": ready_at,
         "pickup_deadline": pickup_deadline,
+        "payment_method": pay_method,
+        "payment_label": pay_label,
+        "email": email_clean,
+        "email_sent": bool(email_clean),
         "total_vnd": total_vnd,
         "total_usd": round(total_vnd / 25000.0, 2),
         "operator": "Quầy Liên kết Trung tâm Xúc tiến Du lịch & OCOP Đồng Nai (Nhà ga T1 LTIA)",

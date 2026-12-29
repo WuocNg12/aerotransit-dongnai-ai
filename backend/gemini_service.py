@@ -7,10 +7,13 @@ và Trợ lý Concierge đa lượt gắn liền dữ liệu thực tế Đồng
 
 from __future__ import annotations
 
+import asyncio
+import hashlib
 import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -26,6 +29,9 @@ MODEL_CASCADE = [
     "gemini-4-helium",
 ]
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+CACHE_TTL_SEC = 300.0
+CACHE_MAX_SIZE = 128
+_TEXT_CACHE: Dict[str, Tuple[float, str, str]] = {}
 
 
 def _clean_text(text: str) -> str:
@@ -103,8 +109,17 @@ async def _call_gemini(
     if not key:
         return None, None
 
+    is_text_only = all("inline_data" not in p for p in parts)
+    cache_key = ""
+    if is_text_only:
+        raw_key = json.dumps(parts, sort_keys=True, ensure_ascii=False)
+        cache_key = hashlib.sha256(raw_key.encode("utf-8")).hexdigest()
+        hit = _TEXT_CACHE.get(cache_key)
+        if hit and (time.monotonic() - hit[0]) < CACHE_TTL_SEC:
+            return hit[1], hit[2]
+
     headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
-    timeout = httpx.Timeout(6.5, connect=2.5)
+    timeout = httpx.Timeout(10.5, connect=3.0)
     client_kwargs: Dict[str, Any] = {"timeout": timeout}
     if sys.platform == "win32":
         client_kwargs["transport"] = httpx.AsyncHTTPTransport(local_address="0.0.0.0")
@@ -119,18 +134,33 @@ async def _call_gemini(
                     "maxOutputTokens": max_tokens,
                 },
             }
-            try:
-                resp = await client.post(
-                    f"{GEMINI_BASE}/{model_name}:generateContent",
-                    headers=headers,
-                    json=payload,
-                )
-                if resp.status_code == 200:
-                    text = _extract_final_text(resp.json())
-                    if text:
-                        return _clean_text(text), model_name
-            except Exception:
-                continue
+            max_attempts = 3 if model_name == "gemini-3.1-flash-lite" else 1
+            for attempt in range(max_attempts):
+                try:
+                    resp = await client.post(
+                        f"{GEMINI_BASE}/{model_name}:generateContent",
+                        headers=headers,
+                        json=payload,
+                    )
+                    if resp.status_code == 200:
+                        text = _extract_final_text(resp.json())
+                        if text:
+                            cleaned = _clean_text(text)
+                            if is_text_only and cache_key:
+                                if len(_TEXT_CACHE) >= CACHE_MAX_SIZE:
+                                    oldest_key = min(_TEXT_CACHE, key=lambda k: _TEXT_CACHE[k][0])
+                                    _TEXT_CACHE.pop(oldest_key, None)
+                                _TEXT_CACHE[cache_key] = (time.monotonic(), cleaned, model_name)
+                            return cleaned, model_name
+                    if resp.status_code in (429, 503) and attempt < max_attempts - 1:
+                        await asyncio.sleep(1.0 + attempt * 0.6)
+                        continue
+                    break
+                except Exception:
+                    if attempt < max_attempts - 1:
+                        await asyncio.sleep(0.8 + attempt * 0.5)
+                        continue
+                    break
     return None, None
 
 
@@ -305,6 +335,59 @@ async def analyze_culture_image(
 
 
 def _offline_chat_reply(question: str, language: str) -> str:
+    q = (question or "").lower()
+    cat = load_catalog()
+    rain_spots = [
+        _localize(s["name"], language)
+        for s in cat.get("destinations", [])
+        if s.get("rain_safe")
+    ][:3]
+    rain_txt = ", ".join(rain_spots) if rain_spots else "Long Thành Quán, Gốm Biên Hòa"
+
+    if any(k in q for k in ("mưa", "rain", "비", "雨")):
+        return {
+            "vi": f"Nếu trời mưa, bạn nên ưu tiên điểm có mái che như {rain_txt}, hoặc nán lại Nhà ga T1 dùng Ống kính AI và Quầy OCOP.",
+            "en": f"In rainy weather, choose covered spots like {rain_txt}, or stay inside Terminal 1 with AI Lens and the OCOP kiosk.",
+            "ko": f"비가 올 때는 {rain_txt} 같은 실내·지붕 있는 장소나 T1 터미널 내 OCOP 키오스크를 추천합니다.",
+            "ja": f"雨天時は{rain_txt}など屋根のあるスポットやT1内のAIレンズ・OCOPキオスクがおすすめです。",
+        }.get(language, f"Nếu trời mưa, hãy chọn {rain_txt}.")
+
+    if any(k in q for k in ("hành lý", "luggage", "valy", "수하물", "荷物")):
+        return {
+            "vi": "Quầy gửi hành lý lớn hoạt động tại Sảnh đến Quốc tế Tầng 1 (Nhà ga T1 LTIA). Bạn nên gửi gọn vali rồi di chuyển theo trục QL51 để nhẹ nhàng hơn.",
+            "en": "Left-luggage counters operate at International Arrival Hall Level 1 (Terminal 1). Storing heavy bags lets you travel smoothly along Highway 51.",
+            "ko": "대형 수하물 보관소는 T1 1층 국제선 도착 로비에 있습니다. 짐을 맡기고 가볍게 이동하세요.",
+            "ja": "大型手荷物預かり所はT1 1階国際線到着ロビーにあります。荷物を預けると快適に移動できます。",
+        }.get(language, "Quầy gửi hành lý nằm ở Sảnh đến Quốc tế Tầng 1 Nhà ga T1.")
+
+    if any(k in q for k in ("taxi", "xe", "grab", "택시", "タクシー")):
+        return {
+            "vi": "Bạn có thể đón taxi điện hoặc xe công nghệ ngay sảnh T1 chạy dọc QL51. Chi phí khứ hồi tham khảo từ 300.000đ cho Vành đai 1 quanh Long Thành.",
+            "en": "Electric taxis and ride-hailing cars wait outside Terminal 1 along Highway 51. Round-trip fares to Ring 1 around Long Thanh start around 300,000 VND.",
+            "ko": "T1 출구에서 전기 택시 및 호출 차량을 바로 이용할 수 있습니다. 롱탄 인근 왕복은 약 300,000 VND 수준입니다.",
+            "ja": "T1出口から電気タクシーや配車アプリを利用できます。ロンタン近郊の往復目安は約300,000 VNDです。",
+        }.get(language, "Taxi điện và xe công nghệ hoạt động ngay sảnh T1 theo trục QL51.")
+
+    if any(k in q for k in ("lớn tuổi", "gia đình", "trẻ", "senior", "family", "가족", "家族")):
+        return {
+            "vi": "Đi cùng người lớn tuổi hoặc trẻ nhỏ, hãy chọn nhịp độ Thong thả (+15 phút dự phòng) trong mục Tùy chỉnh chi tiết, ưu tiên quán ăn có mái che gần sân bay và đặt trước gà hấp bưởi hoặc món ít cay.",
+            "en": "For seniors or children, pick Relaxed pace (+15m buffer) in Customize details, prioritize nearby covered eateries, and choose mild dishes such as pomelo-steamed chicken.",
+            "ko": "어르신이나 아이와 동행 시 상세 설정에서 여유로운 일정(+15분)을 선택하고 가까운 실내 식당과 순한 메뉴를 추천합니다.",
+            "ja": "ご年配の方やお子様連れは詳細設定でゆったりペース(+15分)を選び、空港近くの屋根付き食堂や辛さのない料理がおすすめです。",
+        }.get(language, "Nên chọn nhịp độ Thong thả (+15 phút dự phòng) và điểm có mái che gần sân bay.")
+
+    if any(k in q for k in ("giá", "mở cửa", "price", "hours", "요금", "料金")):
+        sample_lines = "; ".join(
+            f"{_localize(s['name'], language)} ({s['open_time']}-{s['close_time']}, ~{s['estimated_cost_vnd']:,}đ)"
+            for s in cat.get("destinations", [])[:3]
+        )
+        return {
+            "vi": f"Mức giá và giờ mở cửa tham khảo: {sample_lines}. Bạn có thể bấm nút Hỏi AI trên từng thẻ điểm đến để xem thông tin chính xác nhất.",
+            "en": f"Reference hours and budgets: {sample_lines}. Tap Ask AI on any stop card for full details.",
+            "ko": f"참고 요금 및 운영시간: {sample_lines}. 각 명소의 AI 질문 버튼으로 자세히 확인하세요.",
+            "ja": f"目安料金と営業時間: {sample_lines}。各スポットのAI質問ボタンで詳細を確認できます。",
+        }.get(language, f"Tham khảo: {sample_lines}.")
+
     return {
         "vi": "Bạn có thể hỏi chi tiết giá vé, giờ mở cửa, địa chỉ, gửi hành lý tại sảnh T1 hoặc cách gọi món ít cay/không đậu phộng.",
         "en": "Feel free to ask about ticket prices, opening hours, luggage counters at T1, or mild/peanut-free ordering phrases.",
