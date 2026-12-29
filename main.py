@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-Máy chủ FastAPI cho AeroTransit DongNai AI (Đội AEROTRANSIT, DNTU).
-Tích hợp Gemini 4 Neon (mức suy luận thấp) qua biến môi trường GEMINI_API_KEY trong file .env.
+Máy chủ FastAPI v4.0 cho AeroTransit DongNai AI (Đội AEROTRANSIT, DNTU).
+Tích hợp Gemini 4 Neon (thinkingLevel: low), đồng hồ thực tế GMT+7 và AI Concierge đa lượt.
 """
 
 from __future__ import annotations
 
 import random
 import string
+from datetime import datetime
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
+from zoneinfo import ZoneInfo
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -27,11 +29,12 @@ from backend.gemini_service import (
 
 BASE_DIR = Path(__file__).resolve().parent
 DOCS_DIR = BASE_DIR / "docs"
+VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 
 app = FastAPI(
     title="AeroTransit DongNai AI",
     description="Trợ lý hành trình quá cảnh thông minh cho Cảng HKQT Long Thành",
-    version="3.0.0",
+    version="4.0.0",
 )
 
 app.add_middleware(
@@ -43,12 +46,13 @@ app.add_middleware(
 
 
 class PlanRequest(BaseModel):
-    layover_hours: float = Field(default=7.0, ge=1.0, le=24.0)
+    layover_hours: float = Field(default=8.0, ge=1.0, le=24.0)
     flight_type: str = Field(default="international")
     visa_eligible: bool = Field(default=True)
     peak_traffic: bool = Field(default=False)
-    arrival_time: str = Field(default="09:00")
-    interests: List[str] = Field(default_factory=lambda: ["eco", "culture", "food"])
+    arrival_time: str = Field(default="now")
+    pace: str = Field(default="balanced")
+    interests: List[str] = Field(default_factory=lambda: ["eco", "food", "culture"])
     language: str = Field(default="vi")
 
 
@@ -60,10 +64,15 @@ class VisionRequest(BaseModel):
 
 
 class ChatRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=400)
+    question: str = Field(min_length=1, max_length=500)
     language: str = Field(default="vi")
-    layover_hours: float = Field(default=7.0)
+    layover_hours: float = Field(default=8.0)
     visa_eligible: bool = Field(default=True)
+    current_time: Optional[str] = Field(default=None)
+    pace: str = Field(default="balanced")
+    interests: List[str] = Field(default_factory=list)
+    plan_context: Optional[Dict[str, Any]] = Field(default=None)
+    history: List[Dict[str, str]] = Field(default_factory=list)
 
 
 class OcopOrderItem(BaseModel):
@@ -82,8 +91,10 @@ class OcopOrderRequest(BaseModel):
 async def health_check():
     return {
         "status": "ok",
+        "version": "4.0.0",
         "ai_configured": bool(_get_api_key()),
         "primary_model": PRIMARY_MODEL,
+        "server_time_vn": datetime.now(VN_TZ).strftime("%H:%M:%S"),
     }
 
 
@@ -103,8 +114,14 @@ async def create_itinerary_plan(req: PlanRequest):
         interests=req.interests,
         buffer_minutes=60,
         language=req.language,
+        pace=req.pace,
     )
-    story, model_used = await generate_ai_storytelling(plan=plan, language=req.language)
+    story, model_used = await generate_ai_storytelling(
+        plan=plan,
+        language=req.language,
+        pace=req.pace,
+        interests=req.interests,
+    )
     plan["ai_story"] = story
     plan["ai_live"] = bool(model_used)
     plan["ai_model"] = model_used
@@ -123,11 +140,17 @@ async def analyze_vision(req: VisionRequest):
 
 @app.post("/api/chat")
 async def chat_with_assistant(req: ChatRequest):
+    now_str = req.current_time or datetime.now(VN_TZ).strftime("%H:%M")
     reply, model_used = await ask_travel_assistant(
         question=req.question,
         language=req.language,
         layover_hours=req.layover_hours,
         visa_eligible=req.visa_eligible,
+        current_time=now_str,
+        pace=req.pace,
+        interests=req.interests,
+        plan_context=req.plan_context,
+        history=req.history,
     )
     return {"reply": reply, "ai_live": bool(model_used), "ai_model": model_used}
 

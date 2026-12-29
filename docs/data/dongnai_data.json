@@ -1,84 +1,325 @@
 {
   "meta": {
     "airport": "Long Thanh International Airport (LTIA)",
-    "airport_short": "LTIA"
+    "airport_short": "LTIA",
+    "timezone": "Asia/Ho_Chi_Minh"
   },
   "destinations": [
     {
-      "id": "lt-food-hub",
+      "id": "lt-cuong-de",
       "ring": 1,
-      "distance_km": 14,
-      "travel_minutes_oneway": 22,
-      "visit_duration_minutes": 60,
-      "category": "food",
-      "art_theme": "culinary",
-      "estimated_cost_vnd": 180000,
+      "distance_km": 10,
+      "travel_minutes_oneway": 16,
+      "visit_duration_minutes": 70,
+      "tags": ["food", "night", "family"],
+      "icon_key": "dining",
+      "image": "./images/de-tuoi-long-thanh.jpg",
+      "open_time": "11:00",
+      "close_time": "01:00",
+      "closes_next_day": true,
+      "is_24h": false,
+      "estimated_cost_vnd": 220000,
+      "phone": "0838 856 789",
+      "rain_safe": true,
+      "address": {
+        "vi": "Giao đường N23 & N47, KDC Lộc An, Long Thành, Đồng Nai",
+        "en": "N23 & N47 intersection, Loc An Residential Area, Long Thanh",
+        "ko": "동나이 롱탄 록안 주거지 N23·N47 교차로",
+        "ja": "ドンナイ省ロンタン、ロックアン住宅地 N23・N47交差点"
+      },
+      "ticket_note": {
+        "vi": "Gọi món theo phần ~220.000đ/người",
+        "en": "A la carte ~220,000 VND/person",
+        "ko": "단품 주문 1인 약 220,000 VND",
+        "ja": "単品注文 1名約220,000 VND"
+      },
       "name": {
-        "vi": "Phố Ẩm thực địa phương Long Thành",
-        "en": "Long Thanh Local Culinary Quarter",
-        "ko": "롱탄 로컬 미식 거리",
-        "ja": "ロンタングルメ通り"
+        "vi": "Đặc sản Dê tươi Cường Dê",
+        "en": "Cuong De Fresh Goat Specialty",
+        "ko": "꾸엉제 신선 염소 요리 전문점",
+        "ja": "クオンゼー ヤギ料理専門店"
       },
       "highlights": {
-        "vi": "Hương vị miền Đông gần sân bay nhất với bánh hỏi nóng, bò tươi và sữa tươi bản địa thanh mát.",
-        "en": "Closest local taste to the airport featuring steamed rice vermicelli, fresh beef, and local dairy.",
-        "ko": "공항에서 가장 가까운 현지 맛집 거리로 반호이, 신선한 소고기, 로컬 우유를 즐겨보세요.",
-        "ja": "空港に最も近いグルメエリア。蒸し米麺や地元牛肉、フレッシュミルクが楽しめます。"
+        "vi": "Quán ngon gần sân bay nhất mở xuyên đêm tới 1h sáng với lẩu dê, dê hấp gừng sả và dê nướng thơm lừng.",
+        "en": "Closest dining stop open until 1 AM, famed for herbal goat hotpot, lemongrass steamed goat, and grilled skewers.",
+        "ko": "새벽 1시까지 운영하는 공항 인근 맛집으로 약재 염소 전골과 구이가 인기입니다.",
+        "ja": "深夜1時まで営業する空港最寄りの名店。漢方ヤギ鍋や香ばしい焼きヤギが好評です。"
+      }
+    },
+    {
+      "id": "lt-quan",
+      "ring": 1,
+      "distance_km": 11,
+      "travel_minutes_oneway": 18,
+      "visit_duration_minutes": 55,
+      "tags": ["food", "family", "cafe"],
+      "icon_key": "dining",
+      "image": "./images/goi-buoi-tan-trieu.jpg",
+      "open_time": "06:00",
+      "close_time": "22:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 150000,
+      "phone": "",
+      "rain_safe": true,
+      "address": {
+        "vi": "133 Phạm Văn Đồng, thị trấn Long Thành, Đồng Nai",
+        "en": "133 Pham Van Dong, Long Thanh Town, Dong Nai",
+        "ko": "동나이 롱탄 팜반동 133",
+        "ja": "ドンナイ省ロンタン ファンヴァンドン通り133"
+      },
+      "ticket_note": {
+        "vi": "Cơm món gia đình ~150.000đ/người",
+        "en": "Family-style dishes ~150,000 VND/person",
+        "ko": "가정식 식사 1인 약 150,000 VND",
+        "ja": "家庭料理 1名約150,000 VND"
+      },
+      "name": {
+        "vi": "Long Thành Quán",
+        "en": "Long Thanh Quan Local Eatery",
+        "ko": "롱탄 꽌 로컬 식당",
+        "ja": "ロンタンクアン食堂"
+      },
+      "highlights": {
+        "vi": "Phục vụ liên tục từ sáng sớm 6h đến 22h tối, dễ ăn cho cả gia đình, người lớn tuổi và khách cần bữa nhanh.",
+        "en": "All-day kitchen from 6 AM to 10 PM serving gentle regional dishes ideal for families and quick transit meals.",
+        "ko": "오전 6시부터 밤 10시까지 운영하며 가족 단위와 어르신이 편히 즐기기 좋습니다.",
+        "ja": "朝6時から夜22時まで営業。ご家族やご年配の方にも食べやすい優しい味わいです。"
+      }
+    },
+    {
+      "id": "lt-hem-khoi",
+      "ring": 1,
+      "distance_km": 12,
+      "travel_minutes_oneway": 20,
+      "visit_duration_minutes": 65,
+      "tags": ["food", "cafe", "night", "family"],
+      "icon_key": "cafe",
+      "image": "./images/lau-kho-qua-rung.jpg",
+      "open_time": "10:00",
+      "close_time": "23:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 200000,
+      "phone": "",
+      "rain_safe": true,
+      "address": {
+        "vi": "Hẻm 280 Lê Duẩn, Long Thành, Đồng Nai",
+        "en": "Alley 280 Le Duan, Long Thanh, Dong Nai",
+        "ko": "동나이 롱탄 레두안 골목 280",
+        "ja": "ドンナイ省ロンタン レズアン通り280路地"
+      },
+      "ticket_note": {
+        "vi": "Lẩu & món nướng sân vườn ~200.000đ/người",
+        "en": "Garden hotpot & grill ~200,000 VND/person",
+        "ko": "가든 전골·구이 1인 약 200,000 VND",
+        "ja": "ガーデン鍋・グリル 1名約200,000 VND"
+      },
+      "name": {
+        "vi": "Hẻm Khói Garden Long Thành",
+        "en": "Hem Khoi Garden Restaurant",
+        "ko": "헴코이 가든 롱탄",
+        "ja": "ヘムコイガーデン ロンタン"
+      },
+      "highlights": {
+        "vi": "Không gian sân vườn xanh mát có mái che, thực đơn lẩu nóng và món Việt hợp nghỉ trưa hoặc tụ họp chiều tối.",
+        "en": "Airy covered tropical garden eatery serving hotpots and Vietnamese plates from midday through late evening.",
+        "ko": "탁 트인 실내외 정원 공간으로 점심 휴식과 저녁 모임 모두에 잘 어울립니다.",
+        "ja": "開放感ある屋根付き庭園空間で、ランチ休憩から夕食までゆったり過ごせます。"
+      }
+    },
+    {
+      "id": "lt-bo-nuong",
+      "ring": 1,
+      "distance_km": 12,
+      "travel_minutes_oneway": 20,
+      "visit_duration_minutes": 60,
+      "tags": ["food", "night"],
+      "icon_key": "night",
+      "image": "./images/de-tuoi-long-thanh.jpg",
+      "open_time": "16:00",
+      "close_time": "23:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 180000,
+      "phone": "",
+      "rain_safe": true,
+      "address": {
+        "vi": "16 Lý Tự Trọng, Long Thành, Đồng Nai",
+        "en": "16 Ly Tu Trong, Long Thanh, Dong Nai",
+        "ko": "동나이 롱탄 리뜨쫑 16",
+        "ja": "ドンナイ省ロンタン リートゥチョン通り16"
+      },
+      "ticket_note": {
+        "vi": "Đồ nướng buổi tối ~180.000đ/người (4.9/5 sao)",
+        "en": "Evening grill ~180,000 VND/person (rated 4.9/5)",
+        "ko": "저녁 구이 1인 약 180,000 VND (평점 4.9/5)",
+        "ja": "夜のグリル 1名約180,000 VND (評価4.9/5)"
+      },
+      "name": {
+        "vi": "Bơ Nướng Long Thành",
+        "en": "Bo Nuong Butter Grill",
+        "ko": "버능 롱탄 버터 그릴",
+        "ja": "ボーヌオン バターグリル"
+      },
+      "highlights": {
+        "vi": "Điểm ăn chiều tối được đánh giá 4.9/5 sao, lý tưởng cho khách quá cảnh đáp chuyến chiều hoặc tối.",
+        "en": "Highly rated (4.9/5) evening grill spot perfect for afternoon and sunset arrivals looking for bold local flavor.",
+        "ko": "평점 4.9/5의 인기 저녁 구이 맛집으로 오후·저녁 도착 환승객에게 추천합니다.",
+        "ja": "4.9/5の高評価を集める夕暮れ以降の人気店。午後〜夜到着の乗り継ぎに最適です。"
       }
     },
     {
       "id": "son-tien",
       "ring": 1,
       "distance_km": 18,
-      "travel_minutes_oneway": 28,
-      "visit_duration_minutes": 105,
-      "category": "eco",
-      "art_theme": "park",
-      "estimated_cost_vnd": 450000,
+      "travel_minutes_oneway": 26,
+      "visit_duration_minutes": 110,
+      "tags": ["eco", "water", "family"],
+      "icon_key": "water",
+      "image": "./images/son-tien-bo-cap-vang.jpg",
+      "open_time": "08:00",
+      "close_time": "17:30",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 390000,
+      "phone": "1900 633087",
+      "rain_safe": false,
+      "address": {
+        "vi": "QL51, Khu phố 4, phường Long Hưng, Đồng Nai",
+        "en": "Highway 51, Ward 4, Long Hung, Dong Nai",
+        "ko": "동나이 롱흥 51번 국도",
+        "ja": "ドンナイ省ロンフン 国道51号線"
+      },
+      "ticket_note": {
+        "vi": "Amazing World 390k | The Amazing Bay 490k NL / 270k TE",
+        "en": "Amazing World 390k | Water Park 490k adult / 270k child",
+        "ko": "놀이기구 390k | 워터파크 성인 490k / 어린이 270k",
+        "ja": "遊園地 390k | ウォーターパーク 大人490k / 子供270k"
+      },
       "name": {
-        "vi": "Khu du lịch sinh thái Sơn Tiên",
-        "en": "Son Tien Eco-Resort & Water Park",
-        "ko": "손티엔 생태 리조트 & 워터파크",
-        "ja": "ソンティエン・エコリゾート"
+        "vi": "Khu du lịch đô thị Sơn Tiên",
+        "en": "Son Tien Amazing Bay & Resort",
+        "ko": "손티엔 어메이징 베이 리조트",
+        "ja": "ソンティエン・アメイジングベイ"
       },
       "highlights": {
-        "vi": "Tổ hợp sinh thái và giải trí ven trục QL51, thuận tiện di chuyển thẳng từ sân bay Long Thành.",
-        "en": "Expansive green resort and leisure complex directly connected along Highway 51 from the airport.",
-        "ko": "공항에서 51번 국도로 바로 이어지는 대규모 생태 휴양 및 레저 단지입니다.",
-        "ja": "空港から国道51号線で直結する、広大な緑とレジャーの複合リゾートです。"
+        "vi": "Tổ hợp công viên nước The Amazing Bay và khu vui chơi hiện đại nằm ngay trục QL51 thẳng từ sân bay.",
+        "en": "Massive modern waterpark and themed resort sitting directly on Highway 51 north of Long Thanh Airport.",
+        "ko": "공항에서 51번 국도로 바로 이어지는 대규모 워터파크 및 테마 리조트입니다.",
+        "ja": "空港から国道51号線で直結する大型ウォーターパーク＆テーマリゾートです。"
       }
     },
     {
-      "id": "long-hung-river",
+      "id": "bo-cap-vang",
       "ring": 1,
-      "distance_km": 20,
+      "distance_km": 22,
       "travel_minutes_oneway": 32,
-      "visit_duration_minutes": 70,
-      "category": "eco",
-      "art_theme": "river",
-      "estimated_cost_vnd": 150000,
+      "visit_duration_minutes": 95,
+      "tags": ["eco", "water", "family"],
+      "icon_key": "water",
+      "image": "./images/son-tien-bo-cap-vang.jpg",
+      "open_time": "00:00",
+      "close_time": "23:59",
+      "closes_next_day": false,
+      "is_24h": true,
+      "estimated_cost_vnd": 180000,
+      "phone": "0868 151 221",
+      "rain_safe": false,
+      "address": {
+        "vi": "Số 203, Ấp 3, xã Đại Phước, Nhơn Trạch, Đồng Nai",
+        "en": "203 Hamlet 3, Dai Phuoc, Nhon Trach, Dong Nai",
+        "ko": "동나이 년짝 다이프억 203",
+        "ja": "ドンナイ省ニョンチャック ダイフオック203"
+      },
+      "ticket_note": {
+        "vi": "Vé cổng 80k NL / 40k TE (mở 24h, cuối tuần 90k)",
+        "en": "Entry 80k adult / 40k child (open 24h; weekend 90k)",
+        "ko": "입장료 성인 80k / 어린이 40k (연중 24시간)",
+        "ja": "入場 大人80k / 子供40k (24時間営業)"
+      },
       "name": {
-        "vi": "Bến thuyền ven sông Long Hưng",
-        "en": "Long Hung Riverside Promenade",
-        "ko": "롱흥 강변 산책로",
-        "ja": "ロンフン川沿いプロムナード"
+        "vi": "Khu du lịch sinh thái Bò Cạp Vàng",
+        "en": "Bo Cap Vang Eco-Water Park",
+        "ko": "보깝방 생태 수변 공원",
+        "ja": "ボーカップヴァン水上生態公園"
       },
       "highlights": {
-        "vi": "Không gian thoáng gió bên sông Đồng Nai, lý tưởng nhâm nhi cà phê và ngắm hoàng hôn yên bình.",
-        "en": "Breezy waterfront promenade on the Dong Nai River, ideal for coffee breaks and calm sunset views.",
-        "ko": "시원한 강바람이 부는 동나이강 수변 공간으로 커피와 노을 감상에 완벽합니다.",
-        "ja": "ドンナイ川の穏やかな風を感じる水辺で、コーヒーや夕景を満喫できます。"
+        "vi": "Không gian sông nước xanh mát mở 24h, trải nghiệm chèo SUP, tắm sông, dã ngoại và BBQ ven bờ.",
+        "en": "Open 24h riverside eco-lagoon offering SUP paddling, river swimming, breezy hammocks, and casual BBQ.",
+        "ko": "24시간 개방되는 강변 휴양지로 SUP, 물놀이, 피크닉과 바비큐를 즐길 수 있습니다.",
+        "ja": "24時間利用可能な水辺リゾート。SUPや川遊び、のんびり休憩が楽しめます。"
+      }
+    },
+    {
+      "id": "vuon-xoai",
+      "ring": 1,
+      "distance_km": 24,
+      "travel_minutes_oneway": 34,
+      "visit_duration_minutes": 90,
+      "tags": ["eco", "cafe", "family", "food"],
+      "icon_key": "eco",
+      "image": "./images/vuon-xoai-tri-an.jpg",
+      "open_time": "00:00",
+      "close_time": "23:59",
+      "closes_next_day": false,
+      "is_24h": true,
+      "estimated_cost_vnd": 160000,
+      "phone": "",
+      "rain_safe": false,
+      "address": {
+        "vi": "476 Đinh Quang Ân, phường Phước Tân, Đồng Nai",
+        "en": "476 Dinh Quang An, Phuoc Tan, Dong Nai",
+        "ko": "동나이 프억딴 딘꽝안 476",
+        "ja": "ドンナイ省フオックタン ディンクアンアン476"
+      },
+      "ticket_note": {
+        "vi": "Vé cổng 40k NL / 30k TE (cuối tuần 50k)",
+        "en": "Entry 40k adult / 30k child (weekend 50k)",
+        "ko": "입장료 성인 40k / 어린이 30k (주말 50k)",
+        "ja": "入場 大人40k / 子供30k (週末50k)"
+      },
+      "name": {
+        "vi": "Khu du lịch sinh thái Vườn Xoài",
+        "en": "Vuon Xoai Eco-Garden & Dining",
+        "ko": "브언쏘아이 생태 정원",
+        "ja": "ヴオンソアイ生態庭園"
+      },
+      "highlights": {
+        "vi": "Khu vườn cây xanh rợp bóng mở 24h gần trục Long Thành, có vườn thú bán hoang dã và nhà hàng sinh thái.",
+        "en": "Shady mango-grove park open 24h near Long Thanh featuring gentle walking paths, wildlife park, and dining.",
+        "ko": "울창한 망고 숲과 산책로, 반야생 동물원, 레스토랑이 어우러진 휴식 명소입니다.",
+        "ja": "木陰の散歩道と自然動物園、レストランが揃う24時間開放の緑豊かな公園です。"
       }
     },
     {
       "id": "giang-dien",
       "ring": 2,
-      "distance_km": 28,
-      "travel_minutes_oneway": 42,
+      "distance_km": 26,
+      "travel_minutes_oneway": 38,
       "visit_duration_minutes": 95,
-      "category": "eco",
-      "art_theme": "waterfall",
-      "estimated_cost_vnd": 250000,
+      "tags": ["eco", "water", "family"],
+      "icon_key": "eco",
+      "image": "./images/buu-long-giang-dien.jpg",
+      "open_time": "07:00",
+      "close_time": "17:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 140000,
+      "phone": "",
+      "rain_safe": false,
+      "address": {
+        "vi": "104/4 Ấp Hòa Bình, xã Giang Điền, Trảng Bom, Đồng Nai",
+        "en": "104/4 Hoa Binh Hamlet, Giang Dien, Trang Bom, Dong Nai",
+        "ko": "동나이 짱봄 장디엔 104/4",
+        "ja": "ドンナイ省チャンボム ザンディエン104/4"
+      },
+      "ticket_note": {
+        "vi": "Vé 100k - 140k NL | 60k - 80k TE",
+        "en": "Tickets 100k - 140k adult | 60k - 80k child",
+        "ko": "입장료 성인 100k~140k | 어린이 60k~80k",
+        "ja": "入場 大人100k〜140k | 子供60k〜80k"
+      },
       "name": {
         "vi": "Thác Giang Điền xanh mát",
         "en": "Giang Dien Waterfall Park",
@@ -86,43 +327,81 @@
         "ja": "ザンディエン滝公園"
       },
       "highlights": {
-        "vi": "Dòng thác tự nhiên giữa vườn cây rộng lớn, mang lại cảm giác thư thái tức thì giữa hai chặng bay.",
-        "en": "Natural cascades tucked inside lush gardens, offering a refreshing reset between flights.",
-        "ko": "울창한 정원 속 자연 폭포로 환승 시간 동안 상쾌한 휴식을 선사합니다.",
-        "ja": "豊かな緑に囲まれた天然の滝で、乗り継ぎの合間にリフレッシュできます。"
+        "vi": "Quần thể thác nước tự nhiên giữa khuôn viên cây xanh rộng lớn, phù hợp chụp ảnh, đạp xe và thư giãn.",
+        "en": "Natural cascading waterfalls surrounded by green lawns, ideal for photography, easy walks, and lakeside rests.",
+        "ko": "넓은 녹지 속 자연 폭포로 산책과 사진 촬영, 휴식에 안성맞춤입니다.",
+        "ja": "緑あふれる広大な敷地に天然の滝が流れ、散策や写真撮影にぴったりです。"
       }
     },
     {
-      "id": "cu-lao-pho",
+      "id": "chua-ong",
       "ring": 2,
       "distance_km": 34,
-      "travel_minutes_oneway": 50,
-      "visit_duration_minutes": 70,
-      "category": "culture",
-      "art_theme": "temple",
-      "estimated_cost_vnd": 120000,
+      "travel_minutes_oneway": 48,
+      "visit_duration_minutes": 65,
+      "tags": ["culture", "family", "cafe"],
+      "icon_key": "culture",
+      "image": "./images/chua-ong-tran-bien.jpg",
+      "open_time": "06:00",
+      "close_time": "17:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 60000,
+      "phone": "",
+      "rain_safe": true,
+      "address": {
+        "vi": "Đường Nguyễn Văn Trị, xã Hiệp Hòa (Cù lao Phố), Biên Hòa",
+        "en": "Nguyen Van Tri St, Hiep Hoa (Cu Lao Pho), Bien Hoa",
+        "ko": "동나이 비엔호아 히엡호아 응우옌반찌 거리",
+        "ja": "ドンナイ省ビエンホア ヒエップホア地区"
+      },
+      "ticket_note": {
+        "vi": "Tham quan miễn phí (gần nhiều quán cà phê bờ sông)",
+        "en": "Free admission (surrounded by riverside cafes)",
+        "ko": "무료 관람 (인근 강변 카페 다수)",
+        "ja": "見学無料 (周辺に川辺カフェ多数)"
+      },
       "name": {
-        "vi": "Cù lao Phố cổ kính",
-        "en": "Cu Lao Pho Heritage Island",
-        "ko": "꾸라오포 역사 섬",
-        "ja": "クーラオフォー歴史の島"
+        "vi": "Chùa Ông (Thất Phủ Cổ Miếu)",
+        "en": "Chua Ong Historic Temple",
+        "ko": "쭈아옹 고대 사원",
+        "ja": "チュオンオン古廟 (七府古廟)"
       },
       "highlights": {
-        "vi": "Dấu ấn thương cảng hơn 300 năm với đình chùa thanh tịnh và câu chuyện giao thương trên sông.",
-        "en": "Over 300 years of river-port heritage featuring tranquil temples and riverside stories.",
-        "ko": "300년 이상의 강변 무역 역사와 고즈넉한 사찰이 어우러진 유서 깊은 섬입니다.",
-        "ja": "300年以上の水運の歴史と静かな寺院が息づく、川沿いの文化スポットです。"
+        "vi": "Ngôi cổ miếu hơn 300 năm trên Cù lao Phố bên sông Đồng Nai, không gian thanh tịnh và nhiều góc kiến trúc cổ.",
+        "en": "Over 300-year-old riverside sanctuary featuring classic curved tiled roofs and calm family cafes nearby.",
+        "ko": "300년 이상의 역사를 간직한 고풍스러운 사원으로 인근 강변 산책이 평화롭습니다.",
+        "ja": "300年以上の歴史ある川辺の古廟。荘厳な建築と穏やかな周辺カフェが魅力です。"
       }
     },
     {
       "id": "bien-hoa-pottery",
       "ring": 2,
       "distance_km": 35,
-      "travel_minutes_oneway": 52,
-      "visit_duration_minutes": 80,
-      "category": "culture",
-      "art_theme": "pottery",
-      "estimated_cost_vnd": 220000,
+      "travel_minutes_oneway": 50,
+      "visit_duration_minutes": 75,
+      "tags": ["craft", "culture", "souvenir", "family"],
+      "icon_key": "craft",
+      "image": "./images/gom-bien-hoa.jpg",
+      "open_time": "07:30",
+      "close_time": "17:30",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 200000,
+      "phone": "",
+      "rain_safe": true,
+      "address": {
+        "vi": "Làng nghề Gốm mỹ nghệ Biên Hòa, Đồng Nai",
+        "en": "Bien Hoa Artisanal Pottery Quarter, Dong Nai",
+        "ko": "동나이 비엔호아 전통 도자기 마을",
+        "ja": "ドンナイ省ビエンホア陶芸村"
+      },
+      "ticket_note": {
+        "vi": "Tham quan miễn phí, mua quà gốm từ ~150.000đ",
+        "en": "Free tour; artisan gifts from ~150,000 VND",
+        "ko": "견학 무료, 도자기 기념품 약 150,000 VND~",
+        "ja": "見学無料、陶器お土産 約150,000 VND〜"
+      },
       "name": {
         "vi": "Làng Gốm mỹ nghệ Biên Hòa",
         "en": "Bien Hoa Pottery Village",
@@ -130,21 +409,40 @@
         "ja": "ビエンホア陶芸村"
       },
       "highlights": {
-        "vi": "Khám phá dòng men xanh đồng trổ bông trứ danh, thử nặn gốm thủ công và chọn quà độc bản.",
-        "en": "Explore famed copper-green ceramics, try hands-on wheel throwing, and bring home artisan craft.",
-        "ko": "유명한 청동 녹색 유약 도자기를 감상하고 직접 도자기 체험을 해보세요.",
-        "ja": "名高い青銅釉の陶器を見学し、手びねり体験や限定お土産選びが楽しめます。"
+        "vi": "Khám phá dòng men xanh đồng trổ bông hơn 100 năm tuổi, không gian có mái che đi đẹp kể cả ngày mưa.",
+        "en": "Century-old emerald copper-glazed ceramics inside covered workshops ideal in both sun and rain.",
+        "ko": "100년 전통의 청동 녹색 유약 도자기 공방으로 비 오는 날에도 쾌적합니다.",
+        "ja": "100年続く青銅釉の陶器工房。屋根付きのため雨の日でも安心して見学できます。"
       }
     },
     {
       "id": "tran-bien-temple",
       "ring": 2,
       "distance_km": 36,
-      "travel_minutes_oneway": 54,
-      "visit_duration_minutes": 65,
-      "category": "culture",
-      "art_theme": "temple",
-      "estimated_cost_vnd": 80000,
+      "travel_minutes_oneway": 52,
+      "visit_duration_minutes": 60,
+      "tags": ["culture", "family", "eco"],
+      "icon_key": "culture",
+      "image": "./images/chua-ong-tran-bien.jpg",
+      "open_time": "07:00",
+      "close_time": "17:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 50000,
+      "phone": "",
+      "rain_safe": false,
+      "address": {
+        "vi": "Phường Bửu Long, TP. Biên Hòa, Đồng Nai",
+        "en": "Buu Long Ward, Bien Hoa, Dong Nai",
+        "ko": "동나이 비엔호아 부우롱",
+        "ja": "ドンナイ省ビエンホア ブーロン地区"
+      },
+      "ticket_note": {
+        "vi": "Tham quan miễn phí",
+        "en": "Free admission",
+        "ko": "입장 무료",
+        "ja": "見学無料"
+      },
       "name": {
         "vi": "Văn miếu Trấn Biên",
         "en": "Tran Bien Temple of Literature",
@@ -152,65 +450,122 @@
         "ja": "チャンビエン文廟"
       },
       "highlights": {
-        "vi": "Văn miếu đầu tiên của Nam Bộ (năm 1715), không gian kiến trúc truyền thống trang nghiêm và thanh bình.",
-        "en": "Southern Vietnam's first Temple of Literature (est. 1715) with serene classical courtyards.",
-        "ko": "1715년에 세워진 남부 최초의 문묘로 고전적인 건축미와 평온한 정원이 돋보입니다.",
-        "ja": "1715年建立の南部最古の文廟。荘厳な伝統建築と落ち着いた庭園が広がります。"
+        "vi": "Văn miếu đầu tiên của vùng Nam Bộ (năm 1715), sân rộng bằng phẳng rất hợp đi cùng ông bà và gia đình.",
+        "en": "Southern Vietnam's first Temple of Literature (1715) with flat serene courtyards friendly for all ages.",
+        "ko": "1715년 건립된 남부 최초의 문묘로 평탄하고 조용해 어르신과 함께하기 좋습니다.",
+        "ja": "1715年建立の南部最古の文廟。平坦で穏やかな境内は全世代におすすめです。"
       }
     },
     {
-      "id": "bien-hoa-cuisine",
+      "id": "cao-minh",
       "ring": 2,
-      "distance_km": 37,
-      "travel_minutes_oneway": 55,
-      "visit_duration_minutes": 75,
-      "category": "food",
-      "art_theme": "culinary",
-      "estimated_cost_vnd": 260000,
+      "distance_km": 38,
+      "travel_minutes_oneway": 54,
+      "visit_duration_minutes": 85,
+      "tags": ["eco", "cafe", "family"],
+      "icon_key": "cafe",
+      "image": "./images/vuon-xoai-tri-an.jpg",
+      "open_time": "07:00",
+      "close_time": "17:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 120000,
+      "phone": "0983 639 205",
+      "rain_safe": false,
+      "address": {
+        "vi": "547 Tổ 2, Ấp 2, xã Tân An, Vĩnh Cửu, Đồng Nai",
+        "en": "547 Hamlet 2, Tan An, Vinh Cuu, Dong Nai",
+        "ko": "동나이 빈꾸우 딴안 547",
+        "ja": "ドンナイ省ビンクウ タンアン547"
+      },
+      "ticket_note": {
+        "vi": "Vé tham quan 15k - 50k/người",
+        "en": "Entry 15k - 50k VND/person",
+        "ko": "입장료 15k~50k VND",
+        "ja": "入場 15k〜50k VND"
+      },
       "name": {
-        "vi": "Phố ẩm thực ven sông Biên Hòa",
-        "en": "Bien Hoa Riverside Food Street",
-        "ko": "비엔호아 강변 먹거리 거리",
-        "ja": "ビエンホア川沿い屋台街"
+        "vi": "Khu du lịch sinh thái Cao Minh",
+        "en": "Cao Minh Eco-Park",
+        "ko": "까오민 생태 공원",
+        "ja": "カオミン生態公園"
       },
       "highlights": {
-        "vi": "Thưởng thức lẩu lá khổ qua rừng, chả lụi nóng giòn và đặc sản miền sông nước buổi chiều tối.",
-        "en": "Taste wild bitter-melon hotpot, crispy grilled rolls, and regional evening plates by the river.",
-        "ko": "야생 여주잎 전골과 바삭한 구이 롤 등 동나이 저녁 별미를 강가에서 즐겨보세요.",
-        "ja": "野生ゴーヤの葉鍋や香ばしい焼き春巻きなど、川辺のローカルディナーを堪能できます。"
+        "vi": "Khu vườn xanh mát với cầu gỗ, hồ nhỏ và quán cà phê sân vườn yên bình, chi phí tham quan rất nhẹ.",
+        "en": "Tranquil countryside park with timber bridges, garden lawns, and budget-friendly lakeside cafes.",
+        "ko": "나무 다리와 넓은 잔디, 아늑한 가든 카페가 있는 가성비 좋은 힐링 명소입니다.",
+        "ja": "木の橋と緑の庭園、手頃なカフェが魅力の落ち着いた穴場スポットです。"
       }
     },
     {
       "id": "buu-long-park",
       "ring": 2,
       "distance_km": 39,
-      "travel_minutes_oneway": 58,
-      "visit_duration_minutes": 90,
-      "category": "eco",
-      "art_theme": "lake",
-      "estimated_cost_vnd": 200000,
+      "travel_minutes_oneway": 56,
+      "visit_duration_minutes": 95,
+      "tags": ["eco", "family", "cafe"],
+      "icon_key": "eco",
+      "image": "./images/buu-long-giang-dien.jpg",
+      "open_time": "07:00",
+      "close_time": "17:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 150000,
+      "phone": "0251 8850 023",
+      "rain_safe": false,
+      "address": {
+        "vi": "Huỳnh Văn Nghệ, khu phố Bửu Long, Trấn Biên, Đồng Nai",
+        "en": "Huynh Van Nghe St, Buu Long, Tran Bien, Dong Nai",
+        "ko": "동나이 쩐비엔 부우롱 후인반응에 거리",
+        "ja": "ドンナイ省ブーロン フインヴァンゲー通り"
+      },
+      "ticket_note": {
+        "vi": "Vé 120k NL | 60k TE (dưới 1m miễn phí)",
+        "en": "Tickets 120k adult | 60k child (free under 1m)",
+        "ko": "입장료 성인 120k | 어린이 60k (1m 미만 무료)",
+        "ja": "入場 大人120k | 子供60k (1m未満無料)"
+      },
       "name": {
-        "vi": "Khu du lịch hồ Long Ẩn (Bửu Long)",
+        "vi": "Khu du lịch Bửu Long (Hồ Long Ẩn)",
         "en": "Buu Long Scenic Lake Park",
         "ko": "부우롱 호수 공원",
         "ja": "ブーロン湖公園"
       },
       "highlights": {
-        "vi": "Mặt hồ phẳng lặng ôm quanh núi đá vôi, góc ảnh biểu tượng của vùng Đông Nam Bộ.",
-        "en": "Calm turquoise lake framed by limestone cliffs, a signature scenic landmark near Bien Hoa.",
-        "ko": "석회암 절벽과 잔잔한 호수가 어우러진 동남부 대표 풍경 명소입니다.",
-        "ja": "石灰岩の岩山と穏やかな湖が織りなす、ドンナイを代表する景勝地です。"
+        "vi": "Biểu tượng non nước Đồng Nai với mặt hồ xanh ôm quanh vách đá, cầu treo và góc chụp ảnh rất đẹp.",
+        "en": "Signature emerald lake framed by dramatic limestone cliffs, walking bridges, and scenic picnic decks.",
+        "ko": "석회암 절벽과 에메랄드빛 호수가 어우러진 동나이 대표 절경 명소입니다.",
+        "ja": "石灰岩の岩山と翡翠色の湖が美しい、ドンナイを象徴する景勝地です。"
       }
     },
     {
       "id": "tan-trieu-pomelo",
       "ring": 2,
       "distance_km": 42,
-      "travel_minutes_oneway": 62,
-      "visit_duration_minutes": 90,
-      "category": "food",
-      "art_theme": "pomelo",
-      "estimated_cost_vnd": 300000,
+      "travel_minutes_oneway": 60,
+      "visit_duration_minutes": 85,
+      "tags": ["food", "souvenir", "eco", "family"],
+      "icon_key": "gift",
+      "image": "./images/buoi-tan-trieu.jpg",
+      "open_time": "07:30",
+      "close_time": "19:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 250000,
+      "phone": "",
+      "rain_safe": true,
+      "address": {
+        "vi": "Cù lao Tân Triều, xã Tân Bình, Vĩnh Cửu, Đồng Nai",
+        "en": "Tan Trieu Island, Tan Binh, Vinh Cuu, Dong Nai",
+        "ko": "동나이 빈꾸우 딴찌에우 자몽 마을",
+        "ja": "ドンナイ省ビンクウ タンチエウ村"
+      },
+      "ticket_note": {
+        "vi": "Ăn uống vườn bưởi ~250.000đ/người, có bán bưởi quà",
+        "en": "Orchard lunch ~250,000 VND/person; fresh gift boxes",
+        "ko": "과수원 식사 1인 약 250,000 VND, 선물 구매 가능",
+        "ja": "果樹園ランチ 約250,000 VND、お土産購入可"
+      },
       "name": {
         "vi": "Làng bưởi Tân Triều",
         "en": "Tan Trieu Pomelo Village",
@@ -218,21 +573,40 @@
         "ja": "タンチエウ・ポメロ村"
       },
       "highlights": {
-        "vi": "Dạo bước dưới vườn bưởi đường lá cam trĩu quả, thưởng thức gỏi bưởi và gà hấp bưởi trứ danh.",
-        "en": "Walk lush pomelo orchards and savor iconic pomelo salad with pomelo-steamed chicken.",
-        "ko": "푸른 자몽 과수원을 거닐며 명물 자몽 샐러드와 자몽 찜닭을 맛볼 수 있습니다.",
-        "ja": "青々とした果樹園を歩きながら、名物のポメロサラダや蒸し鶏を味わえます。"
+        "vi": "Dạo dưới vườn bưởi đường lá cam trĩu quả, thưởng thức gỏi bưởi tôm thịt và chọn quà đặc sản chính gốc.",
+        "en": "Stroll lush riverside pomelo orchards, taste iconic pomelo salad, and pick authentic gift boxes.",
+        "ko": "강변 자몽 과수원을 거닐며 명물 자몽 샐러드와 정품 선물을 즐길 수 있습니다.",
+        "ja": "果樹園を歩きながら名物のポメロサラダと本場のギフト選びが楽しめます。"
       }
     },
     {
       "id": "tri-an-lake",
       "ring": 3,
       "distance_km": 50,
-      "travel_minutes_oneway": 78,
-      "visit_duration_minutes": 170,
-      "category": "eco",
-      "art_theme": "lake",
-      "estimated_cost_vnd": 650000,
+      "travel_minutes_oneway": 75,
+      "visit_duration_minutes": 150,
+      "tags": ["eco", "water", "cafe"],
+      "icon_key": "eco",
+      "image": "./images/vuon-xoai-tri-an.jpg",
+      "open_time": "05:30",
+      "close_time": "18:30",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 350000,
+      "phone": "",
+      "rain_safe": false,
+      "address": {
+        "vi": "Hồ Trị An, huyện Vĩnh Cửu, Đồng Nai",
+        "en": "Tri An Lake, Vinh Cuu, Dong Nai",
+        "ko": "동나이 빈꾸우 찌안 호수",
+        "ja": "ドンナイ省ビンクウ チアン湖"
+      },
+      "ticket_note": {
+        "vi": "Ngắm cảnh miễn phí; SUP & cà phê ~200k - 350k",
+        "en": "Free shoreline views; SUP & cafe ~200k - 350k VND",
+        "ko": "호수 산책 무료, SUP·카페 약 200k~350k VND",
+        "ja": "湖畔見学無料、SUP・カフェ 約200k〜350k VND"
+      },
       "name": {
         "vi": "Hồ Trị An nghỉ dưỡng sinh thái",
         "en": "Tri An Lake Eco-Retreat",
@@ -240,43 +614,63 @@
         "ja": "チアン湖エコリゾート"
       },
       "highlights": {
-        "vi": "Không gian hồ nước mênh mông đón gió mát, chèo SUP và ngắm bình minh cho khách nối chuyến dài.",
-        "en": "Expansive tranquil reservoir ideal for long stopovers with lakeside lounging and paddleboarding.",
-        "ko": "넓은 호수에서 패들보드와 여유로운 호숫가 휴식을 즐길 수 있는 장기 환승 코스입니다.",
-        "ja": "広大な湖でSUPや湖畔のリラックスを満喫できる、長期乗り継ぎ向けスポットです。"
+        "vi": "Mặt hồ rộng lớn đón gió mát và hoàng hôn cực đẹp, phù hợp hành khách nối chuyến dài từ 11 giờ trở lên.",
+        "en": "Expansive tranquil reservoir ideal for long stopovers over 11 hours with breezy cafes and sunset views.",
+        "ko": "11시간 이상 장기 환승객에게 추천하는 탁 트인 호수와 노을 명소입니다.",
+        "ja": "11時間以上の長期乗り継ぎに最適な、広大な湖と夕景のリフレッシュ拠点です。"
       }
     },
     {
-      "id": "ma-da-forest",
+      "id": "nui-chua-chan",
       "ring": 3,
-      "distance_km": 54,
-      "travel_minutes_oneway": 85,
-      "visit_duration_minutes": 145,
-      "category": "eco",
-      "art_theme": "waterfall",
-      "estimated_cost_vnd": 400000,
+      "distance_km": 58,
+      "travel_minutes_oneway": 82,
+      "visit_duration_minutes": 140,
+      "tags": ["eco", "culture"],
+      "icon_key": "compass",
+      "image": "./images/vuon-xoai-tri-an.jpg",
+      "open_time": "06:00",
+      "close_time": "17:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "estimated_cost_vnd": 250000,
+      "phone": "",
+      "rain_safe": false,
+      "address": {
+        "vi": "Huyện Xuân Lộc, tỉnh Đồng Nai",
+        "en": "Xuan Loc District, Dong Nai",
+        "ko": "동나이 쑤언록 쭈아짠 산",
+        "ja": "ドンナイ省スアンロック チュアチャン山"
+      },
+      "ticket_note": {
+        "vi": "Cáp treo khứ hồi ~180k NL / 100k TE",
+        "en": "Roundtrip cable car ~180k adult / 100k child",
+        "ko": "케이블카 왕복 성인 180k / 어린이 100k",
+        "ja": "ロープウェイ往復 大人180k / 子供100k"
+      },
       "name": {
-        "vi": "Khu Bảo tồn Thiên nhiên Mã Đà",
-        "en": "Ma Da Nature Reserve",
-        "ko": "마다 자연보호구역",
-        "ja": "マダ自然保護区"
+        "vi": "Núi Chứa Chan (Chùa Gia Lào)",
+        "en": "Chua Chan Mountain & Cable Car",
+        "ko": "쭈아짠 산 & 케이블카",
+        "ja": "チュアチャン山＆ロープウェイ"
       },
       "highlights": {
-        "vi": "Tuyến rừng xanh nguyên sinh giàu sinh thái, phù hợp du khách yêu khám phá thiên nhiên sâu lắng.",
-        "en": "Protected rainforest sanctuary offering serene guided eco-trails for nature-focused stopovers.",
-        "ko": "생태계가 잘 보전된 열대우림 트레일을 걸을 수 있는 힐링 자연 코스입니다.",
-        "ja": "豊かな熱帯林のトレイルを静かに歩ける、自然派におすすめの保護区です。"
+        "vi": "Ngọn núi cao thứ hai Nam Bộ có cáp treo đi Chùa Bửu Quang, dưới chân núi nổi tiếng gà nướng cơm lam.",
+        "en": "Southern Vietnam's second highest peak with scenic cable car access to Gia Lao Pagoda and local roast chicken.",
+        "ko": "남부에서 두 번째로 높은 산으로 케이블카를 타고 사찰과 절경을 즐길 수 있습니다.",
+        "ja": "南部第2位の高峰。ロープウェイで山寺参拝と絶景、名物焼き鶏が楽しめます。"
       }
     }
   ],
   "ocop_products": [
     {
       "id": "ocop-buoi-tan-trieu",
-      "art_theme": "pomelo",
+      "icon_key": "gift",
+      "image": "./images/buoi-tan-trieu.jpg",
       "price_vnd": 195000,
       "price_usd": 7.8,
       "delivery_minutes": 25,
-      "rating": "OCOP 4★",
+      "rating": "OCOP 4",
       "name": {
         "vi": "Hộp quà Bưởi Tân Triều chọn lọc",
         "en": "Tan Trieu Pomelo Gift Box",
@@ -303,12 +697,46 @@
       }
     },
     {
+      "id": "ocop-hat-dieu",
+      "icon_key": "souvenir",
+      "image": "./images/hat-dieu-rang-muoi.jpg",
+      "price_vnd": 175000,
+      "price_usd": 7.0,
+      "delivery_minutes": 15,
+      "rating": "OCOP 4",
+      "name": {
+        "vi": "Hạt điều rang muối vỏ lụa (350g)",
+        "en": "Roasted Salted Cashews (350g)",
+        "ko": "구운 소금 캐슈넛 선물통 (350g)",
+        "ja": "塩ローストカシューナッツ (350g)"
+      },
+      "badge": {
+        "vi": "Quà biếu gọn nhẹ",
+        "en": "Travel Favorite",
+        "ko": "추천 기념품",
+        "ja": "定番お土産"
+      },
+      "origin": {
+        "vi": "Đồng Nai",
+        "en": "Dong Nai",
+        "ko": "동나이",
+        "ja": "ドンナイ省"
+      },
+      "story": {
+        "vi": "Hạt điều giòn bùi rang muối vừa miệng, hộp kín dễ mang đi xa và qua cửa an ninh nhanh gọn.",
+        "en": "Rich, lightly salted skin-on cashews sealed cleanly for effortless carry-on travel.",
+        "ko": "고소하고 담백한 껍질 캐슈넛으로 휴대가 간편해 선물용으로 인기입니다.",
+        "ja": "香ばしい薄皮付きカシューナッツ。密閉ボックス入りで機内持ち込みも簡単です。"
+      }
+    },
+    {
       "id": "ocop-gom-bien-hoa",
-      "art_theme": "pottery",
+      "icon_key": "craft",
+      "image": "./images/gom-bien-hoa.jpg",
       "price_vnd": 260000,
       "price_usd": 10.4,
       "delivery_minutes": 20,
-      "rating": "OCOP 4★",
+      "rating": "OCOP 4",
       "name": {
         "vi": "Bộ cốc Gốm Biên Hòa men xanh đồng",
         "en": "Bien Hoa Glazed Ceramic Mug",
@@ -336,11 +764,12 @@
     },
     {
       "id": "ocop-mit-say",
-      "art_theme": "culinary",
+      "icon_key": "dining",
+      "image": "./images/trai-cay-say-ocop.jpg",
       "price_vnd": 135000,
       "price_usd": 5.4,
       "delivery_minutes": 15,
-      "rating": "OCOP 4★",
+      "rating": "OCOP 4",
       "name": {
         "vi": "Trái cây sấy giòn Long Khánh",
         "en": "Long Khanh Crispy Dried Fruits",
@@ -368,11 +797,12 @@
     },
     {
       "id": "ocop-ruou-buoi",
-      "art_theme": "park",
+      "icon_key": "shield",
+      "image": "./images/trai-cay-say-ocop.jpg",
       "price_vnd": 165000,
       "price_usd": 6.6,
       "delivery_minutes": 25,
-      "rating": "OCOP 4★",
+      "rating": "OCOP 4",
       "name": {
         "vi": "Rượu bưởi Tân Triều (chai 100ml)",
         "en": "Tan Trieu Pomelo Wine (100ml)",
@@ -400,11 +830,12 @@
     },
     {
       "id": "ocop-ca-phe",
-      "art_theme": "temple",
+      "icon_key": "cafe",
+      "image": "./images/ca-phe-mat-ong-ocop.jpg",
       "price_vnd": 150000,
       "price_usd": 6.0,
       "delivery_minutes": 15,
-      "rating": "OCOP 4★",
+      "rating": "OCOP 4",
       "name": {
         "vi": "Cà phê rang mộc Đất Đỏ (250g)",
         "en": "Red-Soil Drip Coffee (250g)",
@@ -432,15 +863,16 @@
     },
     {
       "id": "ocop-mat-ong",
-      "art_theme": "lake",
+      "icon_key": "eco",
+      "image": "./images/ca-phe-mat-ong-ocop.jpg",
       "price_vnd": 180000,
       "price_usd": 7.2,
       "delivery_minutes": 20,
-      "rating": "OCOP 4★",
+      "rating": "OCOP 4",
       "name": {
         "vi": "Mật ong rừng Trị An (2 lọ 45ml)",
         "en": "Tri An Wildflower Honey Duo",
-        "ko": "찌안 야생 숲 꿀 듀오 (45ml×2)",
+        "ko": "찌안 야생 숲 꿀 듀오 (45ml x 2)",
         "ja": "チアン天然森の蜂蜜セット"
       },
       "badge": {
@@ -465,9 +897,54 @@
   ],
   "culture_lens_samples": [
     {
+      "id": "goi-ca-bien-hoa",
+      "icon_key": "dining",
+      "image": "./images/goi-ca-bien-hoa.jpg",
+      "title_short": {
+        "vi": "Gỏi cá Biên Hòa",
+        "en": "Bien Hoa Fish Salad",
+        "ko": "비엔호아 생선 샐러드",
+        "ja": "ビエンホア魚サラダ"
+      },
+      "category_label": {
+        "vi": "Đặc sản trứ danh",
+        "en": "Regional Icon",
+        "ko": "대표 향토 별미",
+        "ja": "名物郷土料理"
+      },
+      "allergens": {
+        "vi": ["Cá nước ngọt", "Đậu phộng rang", "Ớt / Sả"],
+        "en": ["Freshwater fish", "Roasted peanuts", "Chili / Lemongrass"],
+        "ko": ["민물 생선", "구운 땅콩", "고추 / 레몬그라스"],
+        "ja": ["川魚", "ピーナッツ", "唐辛子 / レモングラス"]
+      },
+      "translations": {
+        "vi": {
+          "title": "Gỏi cá Biên Hòa",
+          "story": "Món ăn đặc trưng vùng sông Đồng Nai với cá tươi thái mỏng trộn thính rang thơm, ăn kèm bánh tráng, rau rừng tươi và nước chấm đậm đà.",
+          "eating_tip": "Cuốn rau thơm cùng bánh tráng và chấm vừa tay để cảm nhận vị ngọt cá hòa quyện vị bùi của đậu phộng."
+        },
+        "en": {
+          "title": "Bien Hoa River Fish Salad",
+          "story": "A beloved Dong Nai signature combining thinly sliced freshwater fish, toasted rice powder, wild herbs, crispy rice paper, and savory dipping sauce.",
+          "eating_tip": "Roll fish with fresh herbs in rice paper and dip lightly. Ask for less chili if you prefer mild heat."
+        },
+        "ko": {
+          "title": "비엔호아 강 생선 샐러드",
+          "story": "신선한 민물 생선을 얇게 썰어 볶은 쌀가루, 야생 허브, 라이스페이퍼, 진한 소스와 함께 즐기는 동나이 대표 요리입니다.",
+          "eating_tip": "허브와 함께 싸서 소스에 살짝 찍어 드세요. 매운맛 조절이 필요하면 미리 말씀해 주세요."
+        },
+        "ja": {
+          "title": "ビエンホア川魚サラダ",
+          "story": "新鮮な川魚の薄切りに香ばしい煎り米粉を合わせ、生野菜やライスペーパー、濃厚なタレでいただく名物料理です。",
+          "eating_tip": "ハーブと一緒に巻いてタレを軽くつけてどうぞ。辛さ控えめの注文も可能です。"
+        }
+      }
+    },
+    {
       "id": "goi-buoi",
-      "art_theme": "pomelo",
-      "icon": "🥗",
+      "icon_key": "gift",
+      "image": "./images/goi-buoi-tan-trieu.jpg",
       "title_short": {
         "vi": "Gỏi bưởi Tân Triều",
         "en": "Pomelo Salad",
@@ -510,54 +987,54 @@
       }
     },
     {
-      "id": "gom-bien-hoa",
-      "art_theme": "pottery",
-      "icon": "🏺",
+      "id": "de-tuoi-long-thanh",
+      "icon_key": "night",
+      "image": "./images/de-tuoi-long-thanh.jpg",
       "title_short": {
-        "vi": "Gốm Biên Hòa",
-        "en": "Bien Hoa Pottery",
-        "ko": "비엔호아 도자기",
-        "ja": "ビエンホア陶器"
+        "vi": "Dê tươi Long Thành",
+        "en": "Long Thanh Goat Dish",
+        "ko": "롱탄 염소 요리",
+        "ja": "ロンタン ヤギ料理"
       },
       "category_label": {
-        "vi": "Di sản làng nghề",
-        "en": "Heritage Craft",
-        "ko": "전통 공예 유산",
-        "ja": "伝統工芸遺産"
+        "vi": "Món ngon gần sân bay",
+        "en": "Near-Airport Favorite",
+        "ko": "공항 인근 별미",
+        "ja": "空港周辺グルメ"
       },
       "allergens": {
-        "vi": ["Không có chất gây dị ứng thực phẩm"],
-        "en": ["No food allergens (handcrafted ceramic)"],
-        "ko": ["식품 알레르기 성분 없음 (수공예 도자기)"],
-        "ja": ["食物アレルゲンなし (伝統工芸品)"]
+        "vi": ["Đậu nành / Chao chấm", "Sả gừng / Ớt tươi"],
+        "en": ["Soy / Fermented tofu dip", "Lemongrass & chili"],
+        "ko": ["대두 / 발효 두부 소스", "레몬그라스 / 고추"],
+        "ja": ["大豆 / 腐乳タレ", "レモングラス / 唐辛子"]
       },
       "translations": {
         "vi": {
-          "title": "Gốm mỹ nghệ Biên Hòa",
-          "story": "Trải qua hơn một thế kỷ dọc sông Đồng Nai, Gốm Biên Hòa nổi tiếng với sắc men xanh đồng trổ bông độc bản và đường nét khắc chìm giao thoa nghệ thuật Việt, Hoa, Chăm.",
-          "eating_tip": "Nên chọn cốc hoặc bình mini có dấu OCOP và bọc chống sốc để mang gọn trong hành lý xách tay."
+          "title": "Đặc sản Dê tươi Long Thành",
+          "story": "Phong vị ẩm thực nổi tiếng ngay khu vực Lộc An gần sân bay Long Thành với lẩu dê thuốc bắc, dê hấp gừng sả và dê nướng than hoa nóng hổi.",
+          "eating_tip": "Món hấp gừng sả rất dễ ăn và hợp người lớn tuổi; mở cửa tới 1h sáng thuận tiện cho chuyến bay đêm."
         },
         "en": {
-          "title": "Bien Hoa Artisanal Pottery",
-          "story": "Crafted for over a century along the Dong Nai River, famed for its emerald copper-green speckled glaze and fine incised motifs uniting diverse heritage styles.",
-          "eating_tip": "Pick compact OCOP-certified mugs or mini vases bubble-wrapped safely for carry-on luggage."
+          "title": "Long Thanh Fresh Goat Specialty",
+          "story": "A beloved local dinner tradition just 10 km from the airport, offering fragrant herbal hotpot, lemongrass-steamed cuts, and charcoal grills until 1 AM.",
+          "eating_tip": "Steamed goat with ginger and lemongrass is mild and gentle, while hotpot shines for small groups."
         },
         "ko": {
-          "title": "비엔호아 전통 도자기",
-          "story": "동나이강을 따라 100년 넘게 이어진 비엔호아 도자기는 특유의 청동 녹색 유약과 섬세한 음각 문양으로 사랑받습니다.",
-          "eating_tip": "기내용으로는 OCOP 인증 미니 컵이나 소형 화병에 완충 포장을 요청하세요."
+          "title": "롱탄 신선 염소 요리",
+          "story": "공항에서 약 10km 거리의 인기 로컬 메뉴로 약재 전골, 레몬그라스 찜, 숯불 구이를 새벽 1시까지 즐길 수 있습니다.",
+          "eating_tip": "생강·레몬그라스 찜은 담백해 어르신도 편하게 드시기 좋습니다."
         },
         "ja": {
-          "title": "ビエンホア伝統陶器",
-          "story": "ドンナイ川沿いで100年以上受け継がれてきた、青銅グリーンの釉薬と精緻な彫り模様が特徴の芸術陶器です。",
-          "eating_tip": "機内持ち込みには緩衝材で包まれたOCOP認証のミニマグや小瓶がおすすめです。"
+          "title": "ロンタン名物ヤギ料理",
+          "story": "空港から約10km、深夜1時まで楽しめる地元人気料理。漢方鍋、レモングラス蒸し、炭火焼きが揃います。",
+          "eating_tip": "生姜とレモングラス蒸しはあっさりしていて幅広い世代におすすめです。"
         }
       }
     },
     {
       "id": "lau-kho-qua-rung",
-      "art_theme": "waterfall",
-      "icon": "🍲",
+      "icon_key": "eco",
+      "image": "./images/lau-kho-qua-rung.jpg",
       "title_short": {
         "vi": "Lẩu lá khổ qua rừng",
         "en": "Herbal Leaf Hotpot",
@@ -600,47 +1077,92 @@
       }
     },
     {
-      "id": "trai-cay-say-ocop",
-      "art_theme": "culinary",
-      "icon": "🎁",
+      "id": "gom-bien-hoa",
+      "icon_key": "craft",
+      "image": "./images/gom-bien-hoa.jpg",
       "title_short": {
-        "vi": "Trái cây sấy OCOP",
-        "en": "OCOP Dried Fruits",
-        "ko": "OCOP 건과일",
-        "ja": "OCOPドライフルーツ"
+        "vi": "Gốm Biên Hòa",
+        "en": "Bien Hoa Pottery",
+        "ko": "비엔호아 도자기",
+        "ja": "ビエンホア陶器"
       },
       "category_label": {
-        "vi": "Quà tặng xách tay",
-        "en": "Travel Souvenir",
-        "ko": "기내 추천 선물",
-        "ja": "機内向けお土産"
+        "vi": "Di sản làng nghề",
+        "en": "Heritage Craft",
+        "ko": "전통 공예 유산",
+        "ja": "伝統工芸遺産"
       },
       "allergens": {
-        "vi": ["Không chứa gluten hoặc đậu phộng"],
-        "en": ["Gluten-free & peanut-free"],
-        "ko": ["글루텐 및 땅콩 무첨가"],
-        "ja": ["グルテン・ピーナッツ不使用"]
+        "vi": ["Không có chất gây dị ứng thực phẩm"],
+        "en": ["No food allergens (handcrafted ceramic)"],
+        "ko": ["식품 알레르기 성분 없음 (수공예 도자기)"],
+        "ja": ["食物アレルゲンなし (伝統工芸品)"]
       },
       "translations": {
         "vi": {
-          "title": "Trái cây sấy giòn OCOP Đồng Nai",
-          "story": "Lựa chọn quà tặng gọn nhẹ từ vùng đất đỏ Long Khánh. Công nghệ sấy chân không giữ nguyên hương thơm tự nhiên, độ giòn rụm và bảo quản lâu trong hành trình quốc tế.",
-          "eating_tip": "Đóng túi zip kín khí chuẩn OCOP 4 sao, qua cửa an ninh hàng không dễ dàng."
+          "title": "Gốm mỹ nghệ Biên Hòa",
+          "story": "Trải qua hơn một thế kỷ dọc sông Đồng Nai, Gốm Biên Hòa nổi tiếng với sắc men xanh đồng trổ bông độc bản và đường nét khắc chìm giao thoa nghệ thuật Việt, Hoa, Chăm.",
+          "eating_tip": "Nên chọn cốc hoặc bình mini có dấu OCOP và bọc chống sốc để mang gọn trong hành lý xách tay."
         },
         "en": {
-          "title": "Dong Nai OCOP Dried Fruits",
-          "story": "Lightweight gourmet snacks crafted from Long Khanh orchards. Vacuum drying retains pure fruit sweetness and crispness for smooth international flights.",
-          "eating_tip": "Sealed in OCOP 4-star zip pouches, 100% cabin carry-on friendly."
+          "title": "Bien Hoa Artisanal Pottery",
+          "story": "Crafted for over a century along the Dong Nai River, famed for its emerald copper-green speckled glaze and fine incised motifs uniting diverse heritage styles.",
+          "eating_tip": "Pick compact OCOP-certified mugs or mini vases bubble-wrapped safely for carry-on luggage."
         },
         "ko": {
-          "title": "동나이 OCOP 바삭한 건과일",
-          "story": "롱카인 과수원에서 수확한 과일을 진공 건조해 자연의 맛을 살린 인기 기념품입니다.",
-          "eating_tip": "OCOP 4성 인증 지퍼백 포장으로 기내 반입이 매우 편리합니다."
+          "title": "비엔호아 전통 도자기",
+          "story": "동나이강을 따라 100년 넘게 이어진 비엔호아 도자기는 특유의 청동 녹색 유약과 섬세한 음각 문양으로 사랑받습니다.",
+          "eating_tip": "기내용으로는 OCOP 인증 미니 컵이나 소형 화병에 완충 포장을 요청하세요."
         },
         "ja": {
-          "title": "ドンナイOCOPドライフルーツ",
-          "story": "ロンカイン産の果実を真空乾燥させた軽やかなお土産です。自然な甘みと香ばしさが続きます。",
-          "eating_tip": "OCOP 4つ星チャック袋入りで保安検査もスムーズに通過できます。"
+          "title": "ビエンホア伝統陶器",
+          "story": "ドンナイ川沿いで100年以上受け継がれてきた、青銅グリーンの釉薬と精緻な彫り模様が特徴の芸術陶器です。",
+          "eating_tip": "機内持ち込みには緩衝材で包まれたOCOP認証のミニマグや小瓶がおすすめです。"
+        }
+      }
+    },
+    {
+      "id": "trai-cay-long-khanh",
+      "icon_key": "souvenir",
+      "image": "./images/trai-cay-long-khanh.jpg",
+      "title_short": {
+        "vi": "Trái cây vườn Đồng Nai",
+        "en": "Local Orchard Fruits",
+        "ko": "동나이 과수원 과일",
+        "ja": "ドンナイ産フルーツ"
+      },
+      "category_label": {
+        "vi": "Nông sản theo mùa",
+        "en": "Seasonal Produce",
+        "ko": "제철 특산 과일",
+        "ja": "季節の特産果実"
+      },
+      "allergens": {
+        "vi": ["Lưu ý mùi sầu riêng khi lên khoang bay"],
+        "en": ["Check airline rules for fresh durian odor"],
+        "ko": ["기내 생 두리안 반입 규정 확인 필요"],
+        "ja": ["生ドリアンの機内持ち込み制限に注意"]
+      },
+      "translations": {
+        "vi": {
+          "title": "Trái cây vườn Long Khánh & Đồng Nai",
+          "story": "Vùng đất đỏ bazan nổi tiếng với mít ngọt, chôm chôm, sầu riêng và măng cụt theo mùa, hương vị đậm đà hơn hẳn nhiều vùng trồng khác.",
+          "eating_tip": "Nên thưởng thức trái cây tươi ngay tại chỗ; khi mang lên máy bay hãy chọn dòng sấy giòn đóng túi kín khí OCOP."
+        },
+        "en": {
+          "title": "Long Khanh & Dong Nai Orchard Fruits",
+          "story": "Fertile basalt soil produces rich seasonal jackfruit, rambutan, durian, and mangosteen prized across Southern Vietnam.",
+          "eating_tip": "Enjoy fresh durian at the garden and pick sealed vacuum-dried fruit packs for cabin flights."
+        },
+        "ko": {
+          "title": "롱카인·동나이 제철 과일",
+          "story": "비옥한 적토에서 자란 잭프루트, 람부탄, 두리안, 망고스틴은 진한 단맛으로 유명합니다.",
+          "eating_tip": "신선 과일은 현지에서 즐기고, 기내에는 밀봉된 건과일 선물을 추천합니다."
+        },
+        "ja": {
+          "title": "ロンカイン・ドンナイ果樹園",
+          "story": "赤土が育むジャックフルーツ、ランブータン、ドリアン、マンゴスチンは濃厚な甘さが自慢です。",
+          "eating_tip": "生果物は現地で味わい、飛行機には密閉ドライフルーツをお土産にどうぞ。"
         }
       }
     }
