@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import sys
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 
@@ -17,8 +19,20 @@ from backend.engine import _localize, load_catalog
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 PRIMARY_MODEL = "gemini-4-neon"
-FALLBACK_MODEL = "gemini-2.5-flash"
+MODEL_CASCADE = [
+    "gemini-4-neon",
+    "gemini-3.1-flash-lite",
+    "gemini-4-helium",
+]
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
+
+
+def _clean_no_emdash(text: str) -> str:
+    """Loại bỏ ký tự em-dash để đảm bảo văn phong nhất quán."""
+    cleaned = text.replace("\u2014", ", ").replace(" -- ", ", ")
+    cleaned = re.sub(r"\s+,", ",", cleaned)
+    cleaned = re.sub(r",\s*,+", ", ", cleaned)
+    return cleaned.strip()
 
 
 def _load_dotenv_once() -> None:
@@ -61,42 +75,43 @@ def _extract_final_text(data: Dict[str, Any]) -> str:
     return "\n".join(texts).strip()
 
 
-async def _call_gemini(parts: List[Dict[str, Any]], max_tokens: int = 420) -> Optional[str]:
-    """Gọi gemini-4-neon (thinkingLevel: low); tự chuyển fallback sang gemini-2.5-flash nếu cần."""
+async def _call_gemini(
+    parts: List[Dict[str, Any]], max_tokens: int = 700
+) -> Tuple[Optional[str], Optional[str]]:
+    """Gọi chuỗi mô hình Gemini (thinkingLevel: low): ưu tiên gemini-4-neon, tự chuyển dự phòng khi cần."""
     key = _get_api_key()
     if not key:
-        return None
+        return None, None
 
     headers = {"x-goog-api-key": key, "Content-Type": "application/json"}
-    attempts = [
-        (PRIMARY_MODEL, {
-            "contents": [{"parts": parts}],
-            "generationConfig": {
-                "thinkingConfig": {"thinkingLevel": "low"},
-                "temperature": 0.4,
-                "maxOutputTokens": max_tokens,
-            },
-        }),
-        (FALLBACK_MODEL, {
-            "contents": [{"parts": parts}],
-            "generationConfig": {
-                "temperature": 0.4,
-                "maxOutputTokens": max_tokens,
-            },
-        }),
-    ]
+    timeout = httpx.Timeout(6.0, connect=2.5)
+    client_kwargs: Dict[str, Any] = {"timeout": timeout}
+    if sys.platform == "win32":
+        client_kwargs["transport"] = httpx.AsyncHTTPTransport(local_address="0.0.0.0")
 
-    async with httpx.AsyncClient(timeout=18.0) as client:
-        for model_name, payload in attempts:
+    async with httpx.AsyncClient(**client_kwargs) as client:
+        for model_name in MODEL_CASCADE:
+            payload = {
+                "contents": [{"parts": parts}],
+                "generationConfig": {
+                    "thinkingConfig": {"thinkingLevel": "low"},
+                    "temperature": 0.4,
+                    "maxOutputTokens": max_tokens,
+                },
+            }
             try:
-                resp = await client.post(f"{GEMINI_BASE}/{model_name}:generateContent", headers=headers, json=payload)
+                resp = await client.post(
+                    f"{GEMINI_BASE}/{model_name}:generateContent",
+                    headers=headers,
+                    json=payload,
+                )
                 if resp.status_code == 200:
                     text = _extract_final_text(resp.json())
                     if text:
-                        return text.replace("\u2014", ",")
+                        return _clean_no_emdash(text), model_name
             except Exception:
                 continue
-    return None
+    return None, None
 
 
 def _offline_story(plan: Dict[str, Any], language: str) -> str:
@@ -122,7 +137,9 @@ def _offline_story(plan: Dict[str, Any], language: str) -> str:
     return copy.get(language, copy["vi"])
 
 
-async def generate_ai_storytelling(plan: Dict[str, Any], language: str = "vi") -> str:
+async def generate_ai_storytelling(
+    plan: Dict[str, Any], language: str = "vi"
+) -> Tuple[str, Optional[str]]:
     lang_names = {"vi": "Vietnamese", "en": "English", "ko": "Korean", "ja": "Japanese"}
     spots_info = [
         {"name": _localize(s["name"], language), "distance_km": s["distance_km"]}
@@ -137,8 +154,10 @@ async def generate_ai_storytelling(plan: Dict[str, Any], language: str = "vi") -
         f"Must depart back to airport: {plan['budget']['must_return_depart_time']}\n"
         f"Verified stops: {json.dumps(spots_info, ensure_ascii=False)}"
     )
-    ai_text = await _call_gemini([{"text": prompt}], max_tokens=240)
-    return ai_text or _offline_story(plan, language)
+    ai_text, model_used = await _call_gemini([{"text": prompt}], max_tokens=600)
+    if ai_text:
+        return ai_text, model_used
+    return _offline_story(plan, language), None
 
 
 async def analyze_culture_image(
@@ -173,20 +192,22 @@ async def analyze_culture_image(
             f"{lang_names.get(lang, 'Vietnamese')} with keys: "
             f'"title", "category_label", "story" (2 crisp sentences), "eating_tip" (1 short tip), "allergens" (string array).'
         )
-        raw = await _call_gemini(
+        raw, model_used = await _call_gemini(
             [{"text": prompt}, {"inline_data": {"mime_type": mime_type, "data": clean_b64}}],
-            max_tokens=480,
+            max_tokens=1024,
         )
         if raw:
             try:
                 parsed = json.loads(raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip())
                 return {
                     "icon": "📷",
-                    "title": str(parsed.get("title", "")).replace("\u2014", ","),
-                    "category_label": str(parsed.get("category_label", "")).replace("\u2014", ","),
-                    "story": str(parsed.get("story", "")).replace("\u2014", ","),
-                    "eating_tip": str(parsed.get("eating_tip", "")).replace("\u2014", ","),
-                    "allergens": [str(a).replace("\u2014", ",") for a in (parsed.get("allergens") or [])],
+                    "title": _clean_no_emdash(str(parsed.get("title", ""))),
+                    "category_label": _clean_no_emdash(str(parsed.get("category_label", ""))),
+                    "story": _clean_no_emdash(str(parsed.get("story", ""))),
+                    "eating_tip": _clean_no_emdash(str(parsed.get("eating_tip", ""))),
+                    "allergens": [_clean_no_emdash(str(a)) for a in (parsed.get("allergens") or [])],
+                    "ai_live": bool(model_used),
+                    "ai_model": model_used,
                 }
             except Exception:
                 pass
@@ -245,7 +266,7 @@ async def ask_travel_assistant(
     language: str = "vi",
     layover_hours: float = 7.0,
     visa_eligible: bool = True,
-) -> str:
+) -> Tuple[str, Optional[str]]:
     lang_names = {"vi": "Vietnamese", "en": "English", "ko": "Korean", "ja": "Japanese"}
     prompt = (
         f"You are AeroTransit DongNai AI helping a transit passenger at Long Thanh Airport, Dong Nai, Vietnam. "
@@ -253,5 +274,7 @@ async def ask_travel_assistant(
         f"Answer concisely in 2 to 3 friendly sentences in {lang_names.get(language, 'Vietnamese')}. "
         f"Never use the em-dash character.\nQuestion: {question}"
     )
-    ai_text = await _call_gemini([{"text": prompt}], max_tokens=260)
-    return ai_text or _offline_chat_reply(question, language)
+    ai_text, model_used = await _call_gemini([{"text": prompt}], max_tokens=700)
+    if ai_text:
+        return ai_text, model_used
+    return _offline_chat_reply(question, language), None

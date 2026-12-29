@@ -18,6 +18,8 @@ from pydantic import BaseModel, Field
 
 from backend.engine import calculate_time_budget, load_catalog
 from backend.gemini_service import (
+    PRIMARY_MODEL,
+    _get_api_key,
     analyze_culture_image,
     ask_travel_assistant,
     generate_ai_storytelling,
@@ -76,6 +78,15 @@ class OcopOrderRequest(BaseModel):
     items: List[OcopOrderItem]
 
 
+@app.get("/api/health")
+async def health_check():
+    return {
+        "status": "ok",
+        "ai_configured": bool(_get_api_key()),
+        "primary_model": PRIMARY_MODEL,
+    }
+
+
 @app.get("/api/catalog")
 async def get_catalog():
     return load_catalog()
@@ -93,7 +104,10 @@ async def create_itinerary_plan(req: PlanRequest):
         buffer_minutes=60,
         language=req.language,
     )
-    plan["ai_story"] = await generate_ai_storytelling(plan=plan, language=req.language)
+    story, model_used = await generate_ai_storytelling(plan=plan, language=req.language)
+    plan["ai_story"] = story
+    plan["ai_live"] = bool(model_used)
+    plan["ai_model"] = model_used
     return plan
 
 
@@ -109,13 +123,13 @@ async def analyze_vision(req: VisionRequest):
 
 @app.post("/api/chat")
 async def chat_with_assistant(req: ChatRequest):
-    reply = await ask_travel_assistant(
+    reply, model_used = await ask_travel_assistant(
         question=req.question,
         language=req.language,
         layover_hours=req.layover_hours,
         visa_eligible=req.visa_eligible,
     )
-    return {"reply": reply}
+    return {"reply": reply, "ai_live": bool(model_used), "ai_model": model_used}
 
 
 @app.post("/api/ocop-order")

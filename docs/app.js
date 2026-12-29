@@ -486,11 +486,12 @@ function initIntroSplash() {
 }
 
 async function initDataSource() {
-  const isLocal = ["127.0.0.1", "localhost"].includes(location.hostname);
-  if (isLocal) {
+  const isStaticGithubPages = location.hostname.endsWith("github.io");
+  if (!isStaticGithubPages) {
     try {
       const res = await fetch("/api/catalog", { cache: "no-store" });
-      if (res.ok) {
+      const ctype = res.headers.get("content-type") || "";
+      if (res.ok && ctype.includes("application/json")) {
         state.catalog = await res.json();
         state.useBackend = true;
         return;
@@ -878,12 +879,18 @@ async function runPlan(scroll = false) {
   try {
     let plan;
     if (state.useBackend) {
-      const res = await fetch("/api/plan", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      plan = await res.json();
+      try {
+        const res = await fetch("/api/plan", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error("plan_err");
+        plan = await res.json();
+      } catch (_) {
+        plan = computePlanClient(payload);
+        plan.ai_story = offlineStory(plan);
+      }
     } else {
       plan = computePlanClient(payload);
       plan.ai_story = offlineStory(plan);
@@ -1056,17 +1063,22 @@ async function analyzeUploadedImage() {
   frame.classList.add("is-scanning");
   try {
     if (state.useBackend) {
-      const res = await fetch("/api/vision", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          image_base64: state.uploadedB64,
-          mime_type: state.uploadedMime,
-          language: state.lang,
-        }),
-      });
-      const data = await res.json();
-      renderVisionResult({ art_theme: "pottery", ...data });
+      try {
+        const res = await fetch("/api/vision", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            image_base64: state.uploadedB64,
+            mime_type: state.uploadedMime,
+            language: state.lang,
+          }),
+        });
+        if (!res.ok) throw new Error("vision_err");
+        const data = await res.json();
+        renderVisionResult({ art_theme: "pottery", ...data });
+      } catch (_) {
+        await loadVisionSample(state.selectedSampleId);
+      }
     } else {
       await new Promise((r) => setTimeout(r, 900));
       await loadVisionSample(state.selectedSampleId);
