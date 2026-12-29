@@ -296,11 +296,28 @@
         </div>
       </section>
 
-      <!-- Khung thiết lập tinh gọn (Progressive Disclosure) -->
+      <!-- Khung thiết lập trung tâm nổi bật (Aviation Command Deck) -->
       <section class="card setup-card">
+        <div class="setup-deck-head">
+          <div class="setup-deck-brand">
+            <div class="setup-deck-ico" aria-hidden="true"><span data-icon="compass"></span></div>
+            <div>
+              <h2 data-i18n="deck_title">Thiết lập nhanh lịch trình nối chuyến</h2>
+              <p data-i18n="deck_sub">Chọn thời gian chờ và đúng chủ đề bạn muốn trải nghiệm</p>
+            </div>
+          </div>
+          <span class="deck-live-badge">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="deck_badge">Chuẩn giờ mở cửa thực tế</span>
+          </span>
+        </div>
+
         <form id="planForm">
           <div class="setup-row-clean">
-            <label class="field-heading" data-i18n="q_time">Thời gian chờ nối chuyến</label>
+            <label class="field-heading">
+              <span class="step-num num">01</span>
+              <span data-i18n="q_time">Thời gian chờ nối chuyến</span>
+            </label>
             <div class="duration-pills" id="durationPills">
               <button type="button" class="dur-pill" data-hours="3.5" data-visa="false">
                 <strong class="num">3.5h</strong>
@@ -326,7 +343,10 @@
           </div>
 
           <div class="setup-row-clean">
-            <label class="field-heading" data-i18n="q_start_preset">Khung giờ bắt đầu</label>
+            <label class="field-heading">
+              <span class="step-num num">02</span>
+              <span data-i18n="q_start_preset">Khung giờ bắt đầu</span>
+            </label>
             <div class="quick-clock-row" id="quickClockRow">
               <button type="button" class="qc-pill active" data-clock-preset="now">
                 <span class="live-dot" aria-hidden="true"></span>
@@ -344,108 +364,62 @@
 
           <div class="setup-row-clean">
             <div class="field-heading-row">
-              <label class="field-heading" data-i18n="q_style">Trải nghiệm bạn thích</label>
-              <div class="interest-quick-actions">
-                <button type="button" class="iq-link" id="selectDefaultInterestsBtn" data-i18n="iq_default">Gợi ý tiêu biểu</button>
-                <button type="button" class="iq-link" id="clearInterestsBtn" data-i18n="iq_clear">Bỏ chọn hết</button>
-              </div>
+              <label class="field-heading">
+                <span class="step-num num">03</span>
+                <span data-i18n="q_style">Trải nghiệm bạn thích</span>
+              </label>
+              <button type="button" class="iq-link" id="toggleInterestsBtn" data-i18n="iq_clear">Bỏ chọn hết</button>
             </div>
             <div class="interest-grid" id="interestChips">
               <label class="interest-tile active">
                 <input type="checkbox" value="eco" checked />
                 <span class="tile-ico" data-icon="eco"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_eco">Thác &amp; Sinh thái</strong>
-                  <small data-i18n="int_eco_sub">Đá Hàn, Giang Điền, Bửu Long</small>
-                </span>
+                <span class="tile-label" data-i18n="int_eco">Thác &amp; Hồ sinh thái</span>
               </label>
               <label class="interest-tile">
                 <input type="checkbox" value="orchard" />
                 <span class="tile-ico" data-icon="orchard"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_orchard">Vườn trái cây</strong>
-                  <small data-i18n="int_orchard_sub">Long Khánh, Làng bưởi Tân Triều</small>
-                </span>
+                <span class="tile-label" data-i18n="int_orchard">Vườn trái cây</span>
               </label>
               <label class="interest-tile active">
                 <input type="checkbox" value="culture" checked />
                 <span class="tile-ico" data-icon="culture"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_culture">Di tích &amp; Văn miếu</strong>
-                  <small data-i18n="int_culture_sub">Văn miếu Trấn Biên, Chùa Ông</small>
-                </span>
+                <span class="tile-label" data-i18n="int_culture">Di tích &amp; Văn miếu</span>
               </label>
               <label class="interest-tile">
                 <input type="checkbox" value="craft" />
                 <span class="tile-ico" data-icon="craft"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_craft">Làng nghề Gốm sứ</strong>
-                  <small data-i18n="int_craft_sub">Xưởng gốm Biên Hòa, có mái che</small>
-                </span>
+                <span class="tile-label" data-i18n="int_craft">Làng gốm Biên Hòa</span>
               </label>
               <label class="interest-tile active">
                 <input type="checkbox" value="food" checked />
                 <span class="tile-ico" data-icon="dining"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_food">Đặc sản &amp; Quán ngon</strong>
-                  <small data-i18n="int_food_sub">Dê Long Thành, gỏi bưởi, lẩu</small>
-                </span>
+                <span class="tile-label" data-i18n="int_food">Đặc sản &amp; Lẩu ngon</span>
               </label>
               <label class="interest-tile">
                 <input type="checkbox" value="streetfood" />
                 <span class="tile-ico" data-icon="streetfood"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_streetfood">Ăn vặt &amp; Đường phố</strong>
-                  <small data-i18n="int_streetfood_sub">Chả lụi Biên Hòa, Sữa bò QL51</small>
-                </span>
+                <span class="tile-label" data-i18n="int_streetfood">Chả lụi &amp; Ăn vặt</span>
               </label>
               <label class="interest-tile">
                 <input type="checkbox" value="water" />
                 <span class="tile-ico" data-icon="water"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_water">Hồ &amp; Tắm suối</strong>
-                  <small data-i18n="int_water_sub">Suối Mơ, Hồ Trị An, Bò Cạp Vàng</small>
-                </span>
+                <span class="tile-label" data-i18n="int_water">Tắm suối &amp; Công viên nước</span>
               </label>
               <label class="interest-tile">
                 <input type="checkbox" value="spiritual" />
                 <span class="tile-ico" data-icon="spiritual"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_spiritual">Tâm linh &amp; Ngắm cảnh</strong>
-                  <small data-i18n="int_spiritual_sub">Núi Chứa Chan, Chùa Gia Lào</small>
-                </span>
+                <span class="tile-label" data-i18n="int_spiritual">Núi &amp; Chùa cổ</span>
               </label>
               <label class="interest-tile">
                 <input type="checkbox" value="cafe" />
                 <span class="tile-ico" data-icon="cafe"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_cafe">Cà phê &amp; Check-in</strong>
-                  <small data-i18n="int_cafe_sub">Cao Minh, Hẻm Khói, view hồ</small>
-                </span>
-              </label>
-              <label class="interest-tile">
-                <input type="checkbox" value="night" />
-                <span class="tile-ico" data-icon="night"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_night">Đi khuya &amp; Mở đêm</strong>
-                  <small data-i18n="int_night_sub">Cường Dê tới 1h, Bò Sữa 24/24</small>
-                </span>
+                <span class="tile-label" data-i18n="int_cafe">Cà phê sân vườn</span>
               </label>
               <label class="interest-tile">
                 <input type="checkbox" value="souvenir" />
                 <span class="tile-ico" data-icon="souvenir"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_souvenir">Mua quà OCOP</strong>
-                  <small data-i18n="int_souvenir_sub">Bánh sữa, bưởi, gốm mini</small>
-                </span>
-              </label>
-              <label class="interest-tile">
-                <input type="checkbox" value="family" />
-                <span class="tile-ico" data-icon="family"></span>
-                <span class="tile-copy">
-                  <strong data-i18n="int_family">Hợp gia đình &amp; Trẻ em</strong>
-                  <small data-i18n="int_family_sub">Đường phẳng, ít leo, an toàn</small>
-                </span>
+                <span class="tile-label" data-i18n="int_souvenir">Sữa bò &amp; Quà đặc sản</span>
               </label>
             </div>
           </div>
@@ -596,13 +570,26 @@
         </aside>
       </section>
 
-      <!-- Danh bạ khám phá 21 điểm đến & đặc sản TP. Đồng Nai (luôn hiển thị, dễ xem giá vé/giờ mở cửa) -->
+      <!-- Danh bạ khám phá 21 điểm đến & đặc sản TP. Đồng Nai (thu gọn mặc định, bấm mới thả ra) -->
       <section class="explore-catalog-section" id="exploreAllSection">
-        <div class="explore-head">
-          <div>
-            <h2 data-i18n="ex_title">Khám phá địa điểm &amp; ẩm thực TP. Đồng Nai</h2>
-            <p data-i18n="ex_desc">Tổng hợp đầy đủ thông tin giá vé, giờ mở cửa, địa chỉ và hình ảnh thật rõ nét.</p>
+        <button type="button" class="explore-toggle-card" id="exploreToggleBtn" aria-expanded="false" aria-controls="exploreCollapsibleBody">
+          <div class="explore-toggle-left">
+            <span class="explore-toggle-ico" aria-hidden="true"><span data-icon="compass"></span></span>
+            <div class="explore-toggle-copy">
+              <strong data-i18n="ex_title">Khám phá địa điểm &amp; ẩm thực TP. Đồng Nai</strong>
+              <span data-i18n="ex_toggle_sub">Xem trọn bộ 21 điểm đến, đặc sản, giá vé và giờ mở cửa</span>
+            </div>
           </div>
+          <div class="explore-toggle-right">
+            <span class="explore-count-pill num" data-i18n="ex_count_pill">21 điểm đến</span>
+            <span class="explore-action-pill">
+              <span id="exploreToggleLabel" data-i18n="ex_open_btn">Xem danh sách</span>
+              <span class="explore-chevron" aria-hidden="true">&#9662;</span>
+            </span>
+          </div>
+        </button>
+
+        <div class="explore-collapsible-body hidden" id="exploreCollapsibleBody">
           <div class="explore-pills" id="destCatPills">
             <button type="button" class="f-pill active" data-dest-cat="featured" data-i18n="ex_featured">Nổi bật &amp; Mới</button>
             <button type="button" class="f-pill" data-dest-cat="all" id="destAllPill">Tất cả (21)</button>
@@ -610,8 +597,8 @@
             <button type="button" class="f-pill" data-dest-cat="food" data-i18n="ex_food">Ẩm thực &amp; Đặc sản</button>
             <button type="button" class="f-pill" data-dest-cat="culture" data-i18n="ex_culture">Di sản &amp; Làng nghề</button>
           </div>
+          <div class="spots-grid" id="exploreCatalogGrid"></div>
         </div>
-        <div class="spots-grid" id="exploreCatalogGrid"></div>
       </section>
     </section>
 

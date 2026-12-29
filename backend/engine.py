@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Safe-Return Time-Budget Engine v5.0 (Team AEROTRANSIT, DNTU).
-Tich hop dong ho thoi gian thuc GMT+7, 12 the trai nghiem ro rang,
-mo phong nhieu khung gio (tu dong nghi dem o Nha ga T1 va khoi hanh sang som
-neu chuyen qua canh dai qua dem), kiem tra gio mo/dong cua thuc te va giu toi thieu 60p du phong.
-Khong dung emoji va khong dung em-dash.
+Safe-Return Time-Budget Engine v6.0 (Team AEROTRANSIT, DNTU).
+100% strict tag fidelity: never suggests an unrelated venue when selected theme venues are closed.
+Multi-window overnight-to-morning scheduling for 12h-18h+ layovers, honest CLOSED_AT_HOUR safe card
+with smart preview clock (08:00 / 15:30) for purely off-hour windows.
+Zero emojis. Zero em-dashes.
 """
 
 from __future__ import annotations
@@ -21,17 +21,16 @@ VALID_TAGS = (
     "orchard",
     "culture",
     "craft",
-    "spiritual",
     "food",
     "streetfood",
     "water",
+    "spiritual",
     "cafe",
-    "night",
     "souvenir",
-    "family",
 )
 ICONIC_HERITAGE_IDS = ("tran-bien-temple", "chua-ong", "bien-hoa-pottery")
 DAYTIME_TAGS = {"eco", "orchard", "culture", "craft", "spiritual", "water", "cafe"}
+NIGHT_OK_TAGS = {"food", "streetfood", "souvenir"}
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 
 
@@ -67,8 +66,12 @@ def _is_deep_night_minute(dt: datetime) -> bool:
     return 30 <= m < 330  # 00:30 - 05:30
 
 
+def _is_late_sleep_hour(dt: datetime) -> bool:
+    m = dt.hour * 60 + dt.minute
+    return 60 <= m < 300  # 01:00 - 05:00
+
+
 def _is_spot_open(spot: Dict[str, Any], visit_start_dt: datetime, visit_end_dt: datetime) -> bool:
-    """Kiem tra diem den co mo cua tron ven trong khung gio thuc te [visit_start, visit_end] hay khong."""
     if spot.get("is_24h"):
         return True
     open_m = _parse_hhmm_minutes(spot.get("open_time", "00:00"))
@@ -88,7 +91,6 @@ def _is_spot_open(spot: Dict[str, Any], visit_start_dt: datetime, visit_end_dt: 
 
 
 def _minutes_until_open(spot: Dict[str, Any], arrival_dt: datetime) -> Optional[int]:
-    """Tra ve 0 neu dang mo cua, so phut cho neu sap mo cua trong vong 20 phut toi, nguoc lai None."""
     if spot.get("is_24h") or _is_spot_open(spot, arrival_dt, arrival_dt + timedelta(minutes=1)):
         return 0
     open_m = _parse_hhmm_minutes(spot.get("open_time", "00:00"))
@@ -134,8 +136,9 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_visa": "Bạn đang chọn chế độ nghỉ trong nhà ga.",
             "reason_short": "Quỹ thời gian dưới 4,5 giờ chưa đủ thoải mái để rời sân bay.",
             "reason_tight": "Sau khi trừ thủ tục sân bay và dự phòng giao thông, thời gian còn lại khá sát.",
-            "reason_closed": "Theo khung giờ thực tế hiện tại, các điểm tham quan phù hợp đã đóng cửa nên ở lại nhà ga hoặc chọn khung giờ ban ngày sẽ hợp lý hơn.",
-            "daytime_hint": "Các điểm theo chủ đề bạn chọn thường mở cửa ban ngày (06:00 - 17:30). Hãy chọn nối chuyến dài 12h - 18h+ để nghỉ đêm đón sáng, hoặc bấm xem thử khung giờ 08:00.",
+            "reason_closed": "Các điểm thuộc chủ đề bạn chọn đã đóng cửa trong khung giờ này.",
+            "closed_head": "Các điểm bạn chọn đã đóng cửa trong khung giờ này",
+            "closed_sub": "Từ {arr} đến chuyến bay {next}, các điểm thuộc chủ đề bạn chọn chưa mở cửa nên hệ thống giữ chế độ nghỉ an toàn tại Nhà ga T1 (không gợi ý sai chủ đề). Bạn có thể chọn nối chuyến 12h - 18h+ để nghỉ đêm đón sáng, hoặc bấm xem thử khung giờ {p} bên dưới.",
             "overnight_note": "Lịch trình tự động bố trí nghỉ đêm tại Nhà ga T1 và xuất phát lúc {t} để đón giờ mở cửa các điểm bạn chọn.",
         },
         "en": {
@@ -164,8 +167,9 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_visa": "Terminal-only mode is selected.",
             "reason_short": "Under 4.5 hours is best spent comfortably inside the terminal.",
             "reason_tight": "After airport checks and traffic buffer, remaining time is tight.",
-            "reason_closed": "Based on the current real clock, matching outdoor attractions are closed, so unwinding inside the terminal or previewing daytime hours works best.",
-            "daytime_hint": "Your selected experiences typically open during the day (06:00 - 17:30). Choose a 12h - 18h+ layover for an overnight-to-morning plan, or preview 08:00 below.",
+            "reason_closed": "Your selected venues are closed during this window.",
+            "closed_head": "Your selected venues are closed during this window",
+            "closed_sub": "Between {arr} and your {next} flight, venues matching your selected theme are closed, so the app keeps you safely in Terminal 1 without substituting off-topic stops. Choose a 12h - 18h+ layover for an overnight-to-morning trip, or preview {p} below.",
             "overnight_note": "Automatically scheduled overnight rest at Terminal 1 with a {t} departure to catch morning opening hours.",
         },
         "ko": {
@@ -194,8 +198,9 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_visa": "터미널 체류 모드가 선택되었습니다.",
             "reason_short": "4.5시간 미만 환승은 공항 내에서 쉬는 것이 가장 안전합니다.",
             "reason_tight": "수속과 교통 여유를 빼면 외부 체험 시간이 촉박합니다.",
-            "reason_closed": "현재 시각 기준 선택한 야외/문화 명소가 마감되어 터미널 휴식 또는 주간 시간 미리보기를 권장합니다.",
-            "daytime_hint": "선택한 테마는 주로 주간(06:00 - 17:30)에 운영합니다. 12시간 이상 장기 환승을 고르거나 오전 08:00 미리보기를 눌러보세요.",
+            "reason_closed": "선택하신 테마 명소가 현재 시간대에 마감되었습니다.",
+            "closed_head": "선택하신 테마 명소가 현재 시간대에 마감되었습니다",
+            "closed_sub": "{arr}부터 {next} 출발 사이에는 선택하신 테마의 명소가 운영하지 않아 다른 주제를 추천하지 않고 T1 휴식을 유지합니다. 12h - 18h+ 장기 환승을 선택하거나 아래 {p} 미리보기를 눌러보세요.",
             "overnight_note": "선택하신 명소 개장 시간에 맞춰 T1 터미널 휴식 후 {t}에 출발하도록 자동 구성했습니다.",
         },
         "ja": {
@@ -224,8 +229,9 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_visa": "ターミナル内滞在モードが選択されています。",
             "reason_short": "4.5時間未満の乗り継ぎは、空港内で過ごすのが最も安心です。",
             "reason_tight": "手続きと移動の余裕を差し引くと、外出時間はやや短めになります。",
-            "reason_closed": "現在時刻ではご希望の観光地が閉館しているため、空港内休憩か昼間プレビューがおすすめです。",
-            "daytime_hint": "選択されたテーマは主に日中（06:00 - 17:30）営業です。12時間以上の乗り継ぎにするか、下の08:00プレビューをお試しください。",
+            "reason_closed": "選択されたスポットはこの時間帯は営業時間外です。",
+            "closed_head": "選択されたスポットはこの時間帯は営業時間外です",
+            "closed_sub": "{arr}から{next}の出発まではご希望のテーマの施設が開館していないため、無関係な場所をおすすめせずT1待機をご案内します。12h - 18h+の滞在にするか、下の{p}プレビューをお試しください。",
             "overnight_note": "ご希望の施設開館に合わせてT1で仮眠後、{t}に出発する行程に自動調整しました。",
         },
     }
@@ -242,38 +248,29 @@ def _score_spot(
 ) -> float:
     tags = spot.get("tags") or []
     matched_tags = [t for t in selected_interests if t in tags]
+    # Hard filter already guarantees matched_tags is non-empty
+    score = 100.0 + (len(matched_tags) - 1) * 30.0
 
-    if matched_tags:
-        score = 100.0 + (len(matched_tags) - 1) * 30.0
-        # Uu tien 3 diem di san tieu bieu o Bien Hoa khi chon Di tich & Van mieu / Lang nghe Gom su
-        if ("culture" in selected_interests or "craft" in selected_interests) and spot["id"] in ICONIC_HERITAGE_IDS:
-            score += 18.0
-    else:
-        score = -35.0
+    if ("culture" in selected_interests or "craft" in selected_interests) and spot["id"] in ICONIC_HERITAGE_IDS:
+        score += 18.0
 
     if pace == "relaxed":
-        if "family" in tags:
-            score += 16.0
-        if tags == ["water"] or ("water" in tags and "family" not in tags):
-            score -= 12.0
-        score -= spot["distance_km"] * 0.25
+        if spot.get("family_friendly"):
+            score += 14.0
+        if tags == ["water"]:
+            score -= 10.0
+        score -= spot["distance_km"] * 0.22
     elif pace == "active":
         if spot["ring"] == max_ring:
             score += 10.0
-        if "water" in tags or "night" in tags:
-            score += 6.0
 
-    # Chi cong diem bua an / ca phe khi nguoi dung quan tam hoac de phan giai hoa diem
-    wants_food_or_cafe = any(t in selected_interests for t in ("food", "streetfood", "night", "cafe"))
+    wants_food_or_cafe = any(t in selected_interests for t in ("food", "streetfood", "cafe"))
     hour = visit_start_dt.hour + visit_start_dt.minute / 60.0
     if wants_food_or_cafe:
-        if any(t in tags for t in ("food", "streetfood", "night")) and ((11.0 <= hour <= 13.75) or (17.0 <= hour <= 22.5)):
-            score += 16.0
+        if any(t in tags for t in ("food", "streetfood")) and ((11.0 <= hour <= 13.75) or (17.0 <= hour <= 22.5)):
+            score += 14.0
         if "cafe" in tags and (13.5 <= hour <= 16.5):
             score += 12.0
-    elif matched_tags:
-        if any(t in tags for t in ("food", "streetfood")) and ((11.5 <= hour <= 13.25) or (17.5 <= hour <= 21.0)):
-            score += 4.0
 
     if already_chosen:
         covered_selected = set()
@@ -285,17 +282,10 @@ def _score_spot(
                 if t in selected_interests:
                     covered_selected.add(t)
 
-        # Khuyen khich phu kin nhieu the nguoi dung chon hon
         new_selected_hits = sum(1 for t in matched_tags if t not in covered_selected)
         if new_selected_hits > 0:
             score += 28.0 * new_selected_hits
 
-        # Ghep cap an uong gan san bay chi khi nguoi dung cung chon nhom am thuc
-        has_food = any(any(ft in (x.get("tags") or []) for ft in ("food", "streetfood", "night")) for x in already_chosen)
-        if wants_food_or_cafe and not has_food and any(ft in tags for ft in ("food", "streetfood", "night")) and spot["ring"] == 1:
-            score += 16.0
-
-        # KHONG tru diem trung lap voi cac the nguoi dung da chu dong chon
         non_selected_overlap = sum(1 for t in tags if t in first_tags and t not in selected_interests)
         score -= non_selected_overlap * 6.0
 
@@ -308,7 +298,7 @@ def _score_spot(
 def _order_trial_stops(trial: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     if len(trial) <= 1:
         return list(trial)
-    ring1_food = [s for s in trial if s["ring"] == 1 and any(t in s["tags"] for t in ("food", "streetfood", "night"))]
+    ring1_food = [s for s in trial if s["ring"] == 1 and any(t in s["tags"] for t in ("food", "streetfood"))]
     others = [s for s in trial if s not in ring1_food]
     if others and ring1_food:
         others.sort(key=lambda d: (-d["distance_km"], d["id"]))
@@ -321,10 +311,11 @@ def _simulate_sequence(
     depart_dt: datetime,
     latest_back_dt: datetime,
     alpha: float,
+    selected_interests: List[str],
 ) -> Optional[Tuple[List[Tuple[Dict[str, Any], datetime, datetime]], datetime, int]]:
-    """Mo phong chinh xac tung moc gio cho danh sach diem da sap xep."""
     cursor = depart_dt
     schedule: List[Tuple[Dict[str, Any], datetime, datetime]] = []
+    allows_night_rest = any(t in NIGHT_OK_TAGS for t in selected_interests)
 
     for idx, spot in enumerate(ordered):
         leg = int(round((spot["travel_minutes_oneway"] if idx == 0 else 18) * alpha))
@@ -336,8 +327,11 @@ def _simulate_sequence(
         v_start = arrive_spot + timedelta(minutes=wait_m)
         v_end = v_start + timedelta(minutes=spot["visit_duration_minutes"])
 
-        if "night" not in (spot.get("tags") or []) and _is_deep_night_minute(v_start):
-            return None
+        if _is_deep_night_minute(v_start):
+            if not allows_night_rest:
+                return None
+            if spot.get("is_24h") and _is_late_sleep_hour(v_start):
+                return None
         if not _is_spot_open(spot, v_start, v_end):
             return None
 
@@ -363,18 +357,27 @@ def _safe_terminal_response(
     filtered_closed_count: int,
     pace: str,
     c: Dict[str, str],
+    safe_reason_code: str = "SHORT_OR_VISA",
+    preview_clock: str = "08:00",
     suggest_daytime_preview: bool = False,
-    daytime_hint: str = "",
+    closed_safe_headline: str = "",
+    closed_safe_subtext: str = "",
 ) -> Dict[str, Any]:
     return {
         "mode": "IN_TERMINAL_SAFE",
         "allowed_ring": 0,
         "pace": pace,
+        "safe_reason_code": safe_reason_code,
+        "preview_clock": preview_clock,
+        "closed_safe_headline": closed_safe_headline,
+        "closed_safe_subtext": closed_safe_subtext,
         "filtered_closed_count": filtered_closed_count,
+        "matched_interest_count": 0,
         "overnight_shifted": False,
+        "overnight_note": "",
         "depart_terminal_time": None,
         "suggest_daytime_preview": suggest_daytime_preview,
-        "daytime_hint": daytime_hint,
+        "daytime_hint": closed_safe_subtext if suggest_daytime_preview else "",
         "lock_reasons": lock_reasons,
         "budget": {
             "total_minutes": total_minutes,
@@ -426,7 +429,6 @@ def _pick_best_for_window(
     max_ring: int,
     net_before_travel: int,
 ) -> Tuple[Optional[Tuple[List[Tuple[Dict[str, Any], datetime, datetime]], datetime, int]], float, int, int]:
-    """Chon chuoi diem toi uu cho 1 moc gio xuat phat depart_dt."""
     chosen: List[Dict[str, Any]] = []
     best_sim = None
     total_spot_score = 0.0
@@ -438,8 +440,12 @@ def _pick_best_for_window(
         best_trial_sim = None
 
         for spot in in_range:
+            # STRICT HARD TAG FILTER: NEVER consider any destination without a matching user tag
+            if not any(t in (spot.get("tags") or []) for t in selected_interests):
+                continue
             if any(x["id"] == spot["id"] for x in chosen):
                 continue
+
             trial = _order_trial_stops(chosen + [spot])
             max_oneway = max(s["travel_minutes_oneway"] for s in trial)
             intra = (len(trial) - 1) * 18
@@ -448,7 +454,7 @@ def _pick_best_for_window(
             if rt + visit_sum > net_before_travel:
                 continue
 
-            sim = _simulate_sequence(trial, depart_dt, latest_back_dt, alpha)
+            sim = _simulate_sequence(trial, depart_dt, latest_back_dt, alpha, selected_interests)
             if sim is None:
                 if not chosen:
                     closed_count += 1
@@ -471,7 +477,7 @@ def _pick_best_for_window(
     if not chosen or best_sim is None:
         return None, -9999.0, closed_count, 0
 
-    matched_count = sum(1 for s in chosen if any(t in (s.get("tags") or []) for t in selected_interests))
+    matched_count = len(chosen)  # Guaranteed 100% by hard tag filter
     return best_sim, total_spot_score, closed_count, matched_count
 
 
@@ -535,8 +541,9 @@ def calculate_time_budget(
             0,
             pace_norm,
             c,
-            suggest_daytime_preview=bool(wants_daytime and layover_hours < 4.5),
-            daytime_hint=c["daytime_hint"] if (wants_daytime and layover_hours < 4.5) else "",
+            safe_reason_code="SHORT_OR_VISA",
+            preview_clock="08:00",
+            suggest_daytime_preview=False,
         )
 
     max_ring = 1 if layover_hours < 6.0 else (2 if layover_hours <= 10.5 else 3)
@@ -549,16 +556,17 @@ def calculate_time_budget(
 
     in_range = [d for d in destinations if d["ring"] <= max_ring]
 
-    # Tao danh sach khung gio xuat phat: ngay lap tuc + moi 30 phut (cho phep tu dong nghi dem den sang)
+    # Candidate departure times: immediate exit + every 30 min (only keep delayed windows if wait >= 60m & strictly better)
     candidate_departs: List[datetime] = [earliest_exit]
-    step_dt = earliest_exit + timedelta(minutes=30)
+    step_dt = earliest_exit + timedelta(minutes=60)
     while step_dt + timedelta(minutes=75) <= latest_back_dt:
         candidate_departs.append(step_dt)
         step_dt += timedelta(minutes=30)
 
-    best_window_score = -1e9
-    best_pack = None
+    first_pack = None
     first_window_closed_count = 0
+    best_pack = None
+    best_rank = (-1, -1e9)  # (matched_count, adjusted_score)
 
     for idx_w, dep_dt in enumerate(candidate_departs):
         sim, spot_score, closed_cnt, matched_cnt = _pick_best_for_window(
@@ -574,16 +582,31 @@ def calculate_time_budget(
         )
         if idx_w == 0:
             first_window_closed_count = closed_cnt
+            if sim is not None:
+                first_pack = (dep_dt, sim, matched_cnt, 0)
         if sim is None:
             continue
 
         wait_minutes = int((dep_dt - earliest_exit).total_seconds() // 60)
-        window_score = spot_score + 120.0 * matched_cnt - 0.06 * wait_minutes
-        if window_score > best_window_score:
-            best_window_score = window_score
+        adj_score = spot_score - 0.05 * wait_minutes
+        rank = (matched_cnt, adj_score)
+
+        # Only adopt a delayed window if wait >= 60m AND it strictly unlocks more stops or higher score
+        if wait_minutes >= 60 and first_pack is not None:
+            first_matched = first_pack[2]
+            if matched_cnt < first_matched:
+                continue
+            if matched_cnt == first_matched and adj_score <= best_rank[1] + 8.0:
+                continue
+
+        if rank > best_rank:
+            best_rank = rank
             best_pack = (dep_dt, sim, matched_cnt, wait_minutes)
 
     if best_pack is None:
+        # Check if there's an afternoon-only theme like streetfood when tested early morning
+        preview_clock = "15:30" if (selected_interests == ["streetfood"] and arr_dt.hour < 14) else "08:00"
+        closed_sub = c["closed_sub"].format(arr=_hhmm(arr_dt), next=_hhmm(next_dt), p=preview_clock)
         return _safe_terminal_response(
             arr_dt,
             next_dt,
@@ -596,15 +619,16 @@ def calculate_time_budget(
             first_window_closed_count,
             pace_norm,
             c,
-            suggest_daytime_preview=wants_daytime,
-            daytime_hint=c["daytime_hint"] if wants_daytime else "",
+            safe_reason_code="CLOSED_AT_HOUR",
+            preview_clock=preview_clock,
+            suggest_daytime_preview=True,
+            closed_safe_headline=c["closed_head"],
+            closed_safe_subtext=closed_sub,
         )
 
     chosen_depart_dt, (schedule, _final_back_dt, return_trv), matched_count, wait_minutes = best_pack
     chosen_spots = [item[0] for item in schedule]
-    overnight_shifted = wait_minutes >= 30
-    suggest_daytime_preview = matched_count == 0 and wants_daytime
-    daytime_hint = c["daytime_hint"] if suggest_daytime_preview else ""
+    overnight_shifted = wait_minutes >= 60
     overnight_note = c["overnight_note"].format(t=_hhmm(chosen_depart_dt)) if overnight_shifted else ""
 
     max_oneway = max(s["travel_minutes_oneway"] for s in chosen_spots)
@@ -674,11 +698,8 @@ def calculate_time_budget(
             )
 
     last_end_dt = schedule[-1][2]
-    must_ret_dt = last_end_dt if overnight_shifted else (next_dt - timedelta(minutes=effective_buffer + t_sec + return_trv))
-    # Dam bao khong bao gio tre hon moc an toan
     safety_latest_depart = next_dt - timedelta(minutes=effective_buffer + t_sec + return_trv)
-    if must_ret_dt > safety_latest_depart:
-        must_ret_dt = safety_latest_depart
+    must_ret_dt = min(last_end_dt, safety_latest_depart) if overnight_shifted else safety_latest_depart
     back_dt = must_ret_dt + timedelta(minutes=return_trv)
 
     timeline.append(
@@ -702,13 +723,17 @@ def calculate_time_budget(
         "mode": "OUTSIDE_MICRO_TOUR",
         "allowed_ring": max(s["ring"] for s in enriched_spots),
         "pace": pace_norm,
+        "safe_reason_code": "",
+        "preview_clock": "08:00",
+        "closed_safe_headline": "",
+        "closed_safe_subtext": "",
         "filtered_closed_count": first_window_closed_count,
         "matched_interest_count": matched_count,
         "overnight_shifted": overnight_shifted,
         "overnight_note": overnight_note,
         "depart_terminal_time": _hhmm(chosen_depart_dt),
-        "suggest_daytime_preview": suggest_daytime_preview,
-        "daytime_hint": daytime_hint,
+        "suggest_daytime_preview": False,
+        "daytime_hint": "",
         "lock_reasons": [],
         "budget": {
             "total_minutes": total_minutes,

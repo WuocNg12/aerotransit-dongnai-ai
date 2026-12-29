@@ -41,9 +41,7 @@
       "travel_minutes_oneway": 16,
       "visit_duration_minutes": 70,
       "tags": [
-        "food",
-        "night",
-        "family"
+        "food"
       ],
       "icon_key": "dining",
       "image": "./images/dest-lt-cuong-de.jpg",
@@ -89,7 +87,8 @@
         "en": "Open 11:00 - 01:00 daily",
         "ko": "매일 11:00 - 01:00",
         "ja": "毎日 11:00 - 01:00"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "lt-quan",
@@ -98,8 +97,7 @@
       "travel_minutes_oneway": 18,
       "visit_duration_minutes": 55,
       "tags": [
-        "food",
-        "family"
+        "food"
       ],
       "icon_key": "dining",
       "image": "./images/dest-lt-quan.jpg",
@@ -145,7 +143,8 @@
         "en": "Open 06:00 - 22:00 daily",
         "ko": "매일 06:00 - 22:00",
         "ja": "毎日 06:00 - 22:00"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "lt-hem-khoi",
@@ -155,9 +154,7 @@
       "visit_duration_minutes": 65,
       "tags": [
         "food",
-        "cafe",
-        "night",
-        "family"
+        "cafe"
       ],
       "icon_key": "cafe",
       "image": "./images/dest-lt-hem-khoi.jpg",
@@ -203,7 +200,8 @@
         "en": "Open 10:00 - 23:00 daily",
         "ko": "매일 10:00 - 23:00",
         "ja": "毎日 10:00 - 23:00"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "lt-bo-nuong",
@@ -212,9 +210,8 @@
       "travel_minutes_oneway": 20,
       "visit_duration_minutes": 60,
       "tags": [
-        "streetfood",
         "food",
-        "night"
+        "streetfood"
       ],
       "icon_key": "night",
       "image": "./images/dest-lt-bo-nuong.jpg",
@@ -260,7 +257,8 @@
         "en": "Open 16:00 - 23:00 daily",
         "ko": "매일 16:00 - 23:00",
         "ja": "毎日 16:00 - 23:00"
-      }
+      },
+      "family_friendly": false
     },
     {
       "id": "sua-bo-long-thanh",
@@ -269,11 +267,8 @@
       "travel_minutes_oneway": 18,
       "visit_duration_minutes": 45,
       "tags": [
-        "streetfood",
         "souvenir",
-        "cafe",
-        "night",
-        "family"
+        "streetfood"
       ],
       "icon_key": "cafe",
       "image": "./images/dest-sua-long-thanh.jpg",
@@ -320,7 +315,8 @@
         "en": "Long Thanh Dairy Rest Stop along Highway 51 is a beloved regional landmark just 18 minutes from Terminal 1. Visitors can sip chilled pasteurized cow's milk, smooth drinking yogurt, freshly baked phen la egg cakes, and pick up sealed soft milk-cake boxes for cabin carry-on. Spacious, fully covered, and open 24/7, it suits both daytime and late-night layovers.",
         "ko": "51번 국도의 롱탄 젖소 휴게소는 제1터미널에서 약 18분 거리에 있는 대표 미식 명소입니다. 시원한 저온살균 우유와 요거트, 갓 구운 계란 과자, 기내 반입이 쉬운 밀봉 우유 과자를 24시간 언제든 즐길 수 있습니다.",
         "ja": "国道51号線沿いのロンタン牧場休憩所は、T1から車で約18分の老舗スポットです。冷えた低温殺菌牛乳や飲むヨーグルト、焼きたてのお菓子、機内持ち込み可能なミルクケーキ箱を24時間楽しめます。"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "son-tien",
@@ -329,8 +325,7 @@
       "travel_minutes_oneway": 26,
       "visit_duration_minutes": 110,
       "tags": [
-        "water",
-        "family"
+        "water"
       ],
       "icon_key": "water",
       "image": "./images/dest-son-tien.jpg",
@@ -376,7 +371,8 @@
         "en": "Open 08:00 - 17:30 daily",
         "ko": "매일 08:00 - 17:30",
         "ja": "毎日 08:00 - 17:30"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "bo-cap-vang",
@@ -432,7 +428,8 @@
         "en": "Open 07:00 - 17:00 daily",
         "ko": "매일 07:00 - 17:00",
         "ja": "毎日 07:00 - 17:00"
-      }
+      },
+      "family_friendly": false
     },
     {
       "id": "vuon-xoai",
@@ -442,8 +439,7 @@
       "visit_duration_minutes": 90,
       "tags": [
         "eco",
-        "orchard",
-        "family"
+        "orchard"
       ],
       "icon_key": "eco",
       "image": "./images/dest-vuon-xoai.jpg",
@@ -489,7 +485,8 @@
         "en": "Open 07:00 - 17:30 daily",
         "ko": "매일 07:00 - 17:30",
         "ja": "毎日 07:00 - 17:30"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "giang-dien",
@@ -499,8 +496,7 @@
       "visit_duration_minutes": 95,
       "tags": [
         "eco",
-        "water",
-        "family"
+        "water"
       ],
       "icon_key": "eco",
       "image": "./images/dest-giang-dien.jpg",
@@ -546,7 +542,8 @@
         "en": "Open 07:00 - 17:00 daily",
         "ko": "매일 07:00 - 17:00",
         "ja": "毎日 07:00 - 17:00"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "thac-da-han",
@@ -557,8 +554,7 @@
       "tags": [
         "eco",
         "water",
-        "orchard",
-        "family"
+        "orchard"
       ],
       "icon_key": "water",
       "image": "./images/dest-thac-da-han.jpg",
@@ -605,7 +601,8 @@
         "en": "Da Han Waterfall Eco-Park brings together three scenic cascades (Da Han, Chang, and Nang) tumbling over mossy boulders surrounded by tropical orchards. Guests enjoy shaded riverside huts, grassy picnic lawns, and seasonal fruit stands along the trail. Best visited in the dry season (November to April) when the stream runs crisp and clear for refreshing breaks and photos.",
         "ko": "다한 폭포 생태 공원은 다한·짱·낭 세 갈래의 자연 폭포가 이끼 낀 바위를 따라 흘러내리는 명소입니다. 그늘진 휴게 공간과 과수원 산책로가 잘 조성되어 있어 건기(11월 - 4월)에 특히 쾌적합니다.",
         "ja": "ダハン滝公園は3つの滝が緑の岩肌を流れ落ちる自然豊かな景勝地です。川沿いの東屋やピクニック芝生、季節の果物園が整っており、水が澄む乾季（11月〜4月）の休憩や写真撮影に最適です。"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "chua-ong",
@@ -616,8 +613,7 @@
       "tags": [
         "culture",
         "spiritual",
-        "craft",
-        "family"
+        "craft"
       ],
       "icon_key": "culture",
       "image": "./images/dest-chua-ong.jpg",
@@ -663,19 +659,19 @@
         "en": "Open 06:00 - 17:00 daily",
         "ko": "매일 06:00 - 17:00",
         "ja": "毎日 06:00 - 17:00"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "bien-hoa-pottery",
       "ring": 2,
       "distance_km": 35,
       "travel_minutes_oneway": 50,
-      "visit_duration_minutes": 75,
+      "visit_duration_minutes": 65,
       "tags": [
         "craft",
         "culture",
-        "souvenir",
-        "family"
+        "souvenir"
       ],
       "icon_key": "craft",
       "image": "./images/dest-bien-hoa-pottery.jpg",
@@ -721,7 +717,8 @@
         "en": "Open 07:30 - 17:30 daily",
         "ko": "매일 07:30 - 17:30",
         "ja": "毎日 07:30 - 17:30"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "tran-bien-temple",
@@ -731,8 +728,7 @@
       "visit_duration_minutes": 60,
       "tags": [
         "culture",
-        "spiritual",
-        "family"
+        "spiritual"
       ],
       "icon_key": "culture",
       "image": "./images/dest-tran-bien-temple.jpg",
@@ -779,7 +775,8 @@
         "ko": "매일 07:00 - 17:00 (주말·공휴일 정상 개방)",
         "ja": "毎日 07:00 - 17:00（土日祝も開館）"
       },
-      "featured_new": true
+      "featured_new": true,
+      "family_friendly": true
     },
     {
       "id": "cha-lui-bien-hoa",
@@ -789,9 +786,7 @@
       "visit_duration_minutes": 60,
       "tags": [
         "streetfood",
-        "food",
-        "night",
-        "family"
+        "food"
       ],
       "icon_key": "dining",
       "image": "./images/dest-cha-lui-bien-hoa.jpg",
@@ -838,18 +833,18 @@
         "en": "Huynh Van Nghe Street in Buu Long is Bien Hoa's celebrated Cha Lui lane, home to long-standing stalls like Co Yen, Ngoc Huyen, and Minh Anh. Bite-sized minced shrimp-and-pork parcels wrapped in rice paper are skewered and charcoal-grilled until golden crisp, then rolled with fresh herbs, green mango, cucumber, and tangy crushed-peanut dipping sauce. Pair it seamlessly with a late-afternoon visit to Buu Long Park.",
         "ko": "부우롱 후인반응에 거리는 비엔호아를 대표하는 짜루이 거리입니다. 숯불에 노릇하게 구운 미니 롤을 신선한 채소와 덜 익은 망고, 오이와 함께 싸서 달콤새콤한 땅콩 소스에 찍어 먹는 별미입니다.",
         "ja": "ブーロンのフインヴァンゲー通りはビエンホア名物チャールイの名店街です。炭火でパリッと焼いた海老・豚包み串を青マンゴーや生野菜と巻き、甘酸っぱいピーナッツタレで味わう人気グルメです。"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "cao-minh",
       "ring": 2,
       "distance_km": 38,
-      "travel_minutes_oneway": 54,
-      "visit_duration_minutes": 85,
+      "travel_minutes_oneway": 48,
+      "visit_duration_minutes": 65,
       "tags": [
         "eco",
-        "cafe",
-        "family"
+        "cafe"
       ],
       "icon_key": "cafe",
       "image": "./images/dest-cao-minh.jpg",
@@ -895,7 +890,8 @@
         "en": "Open 07:00 - 17:00 daily",
         "ko": "매일 07:00 - 17:00",
         "ja": "毎日 07:00 - 17:00"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "buu-long-park",
@@ -906,8 +902,7 @@
       "tags": [
         "eco",
         "cafe",
-        "spiritual",
-        "family"
+        "spiritual"
       ],
       "icon_key": "eco",
       "image": "./images/dest-buu-long.jpg",
@@ -953,7 +948,8 @@
         "en": "Open 07:00 - 17:00 daily",
         "ko": "매일 07:00 - 17:00",
         "ja": "毎日 07:00 - 17:00"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "tan-trieu-pomelo",
@@ -964,8 +960,7 @@
       "tags": [
         "orchard",
         "food",
-        "souvenir",
-        "family"
+        "souvenir"
       ],
       "icon_key": "gift",
       "image": "./images/dest-tan-trieu.jpg",
@@ -1011,7 +1006,8 @@
         "en": "Open 07:30 - 19:00 daily",
         "ko": "매일 07:30 - 19:00",
         "ja": "毎日 07:30 - 19:00"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "vuon-trai-cay-long-khanh",
@@ -1021,9 +1017,7 @@
       "visit_duration_minutes": 105,
       "tags": [
         "orchard",
-        "eco",
-        "souvenir",
-        "family"
+        "souvenir"
       ],
       "icon_key": "eco",
       "image": "./images/dest-vuon-long-khanh.jpg",
@@ -1070,7 +1064,8 @@
         "en": "Known as the fruit basket of southeastern Vietnam, Long Khanh's Binh Loc and Bao Quang lanes feature lush family orchards such as Chu Loc La and Ut Tieu. Guests stroll beneath shaded canopies picking ripe rambutan, mangosteen, green pomelo, and seasonal durian right off the branch. Many farms also cook rustic countryside lunches and offer vacuum-dried fruit packs suitable for cabin luggage (fresh durian is not allowed onboard).",
         "ko": "동남부 대표 과일 산지인 롱카인의 빈록·바오꽝 농장에서는 그늘진 과수원을 걸으며 람부탄, 망고스틴, 두리안을 직접 맛볼 수 있습니다. 시골 식사와 기내 반입용 건과일 선물도 함께 제공합니다.",
         "ja": "ベトナム東南部最大の果樹産地ロンカインでは、ビンロックやバオクアンの農園でランブータンやマンゴスチンをもぎたてで味わえます。郷土料理や機内持込OKのドライフルーツ土産も人気です。"
-      }
+      },
+      "family_friendly": true
     },
     {
       "id": "tri-an-lake",
@@ -1128,7 +1123,8 @@
         "en": "Tri An Reservoir spans 323 sqm of calm water framing lush Dao O and Dong Truong islands in Dong Nai City. Visitors enjoy free shoreline views, peaceful camping, and paddleboarding, or boat trips across the reservoir (confirm seasonal island operations before departing). October to April offers the crispest dry-season skies and golden sunsets.",
         "ko": "찌안 호수는 323㎢ 규모의 잔잔한 호수와 다오오·동쯔엉 섬이 어우러진 대표 생태 명소입니다. 호숫가 산책과 일몰 감상은 무료이며 건기(10월 - 4월)의 풍경이 특히 아름답습니다.",
         "ja": "チアン湖は323㎢の広大な水面にオ島とドンチュオン島が浮かぶ自然リゾートです。湖畔の散策やSUP、夕景鑑賞が楽しめ、乾季（10月〜4月）がベストシーズンです。"
-      }
+      },
+      "family_friendly": false
     },
     {
       "id": "nui-chua-chan",
@@ -1138,8 +1134,7 @@
       "visit_duration_minutes": 140,
       "tags": [
         "spiritual",
-        "eco",
-        "culture"
+        "eco"
       ],
       "icon_key": "compass",
       "image": "./images/dest-chua-chan.jpg",
@@ -1185,7 +1180,8 @@
         "en": "Open 06:00 - 17:00 daily",
         "ko": "매일 06:00 - 17:00",
         "ja": "毎日 06:00 - 17:00"
-      }
+      },
+      "family_friendly": false
     },
     {
       "id": "suoi-mo-park",
@@ -1195,8 +1191,7 @@
       "visit_duration_minutes": 140,
       "tags": [
         "water",
-        "eco",
-        "family"
+        "eco"
       ],
       "icon_key": "water",
       "image": "./images/dest-suoi-mo.jpg",
@@ -1243,7 +1238,8 @@
         "en": "Nicknamed the 'freshwater sea in the forest,' Suoi Mo Park spans over 150,000 sqm of crystal-clear spring water fed by underground mountain streams. Travelers can swim above pebbly beds filled with small fish, ride multi-lane water slides, paddleboard, or relax at lakeside restaurants. At roughly 86 km from LTIA, it is best reserved for extended stopovers of 12 hours or longer.",
         "ko": "수오이머 공원은 지하 용천수가 모여 형성된 15만㎡ 크기의 투명한 호수로 ‘숲속의 바다’로 불립니다. 워터 슬라이드, SUP 보드, 식당 시설이 완비되어 있으며 공항에서 약 86km 떨어져 있어 장기 환승객에게 알맞습니다.",
         "ja": "「森の中の海」と呼ばれるスオイモー公園は、山の湧水が集まる15万㎡の透明な天然湖です。スライダーやSUP、地元料理のレストランが揃い、空港から約86kmのため12時間以上の滞在におすすめです。"
-      }
+      },
+      "family_friendly": true
     }
   ],
   "ocop_products": [

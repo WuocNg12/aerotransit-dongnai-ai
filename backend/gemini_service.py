@@ -171,6 +171,8 @@ def _offline_story(plan: Dict[str, Any], language: str) -> str:
     total_str = f"{b.get('estimated_total_vnd', 0):,}".replace(",", ".")
 
     if plan["mode"] == "IN_TERMINAL_SAFE":
+        if plan.get("safe_reason_code") == "CLOSED_AT_HOUR" and plan.get("closed_safe_subtext"):
+            return plan["closed_safe_subtext"]
         copy = {
             "vi": f"Tính từ {b['arrival_time']} đến chuyến bay lúc {b['next_flight_time']}, nghỉ ngơi tại Nhà ga T1 là phương án an toàn nhất. Bạn có thể đặt giữ trước quà đặc sản tại Ki-ốt OCOP T1 và bật nhắc giờ ra cửa khởi hành ngay trên web.",
             "en": f"From {b['arrival_time']} to your {b['next_flight_time']} flight, relaxing in Terminal 1 is safest. Pre-reserve gifts at T1 OCOP kiosks and set a boarding gate reminder.",
@@ -207,10 +209,18 @@ async def generate_ai_storytelling(
         }
         for s in plan.get("selected_destinations", [])
     ]
+    extra_note = ""
+    if plan.get("safe_reason_code") == "CLOSED_AT_HOUR":
+        extra_note = (
+            f"IMPORTANT: Venues matching the user's selected theme are closed between {b['arrival_time']} and {b['next_flight_time']}. "
+            f"Do NOT say the layover is too short. Clearly explain they are closed during this window and suggest resting in Terminal 1, "
+            f"picking 12h-18h+ overnight, or previewing {plan.get('preview_clock', '08:00')}.\n"
+        )
     prompt = (
         f"You are AeroTransit DongNai AI at Long Thanh International Airport (LTIA). "
         f"Write 2 concise, warm, clear sentences in {lang_names.get(language, 'Vietnamese')}. "
         f"Never use em-dash or markdown '**'. Explain why these open stops fit the clock time, pace, and budget.\n"
+        f"{extra_note}"
         f"Clock: {b['arrival_time']} | Next flight: {b['next_flight_time']} | Return by: {b['must_return_depart_time']}\n"
         f"Pace: {pace} | Budget: {b.get('estimated_total_vnd', 0):,} VND | Closed skipped: {plan.get('filtered_closed_count', 0)}\n"
         f"Stops: {json.dumps(spots_info, ensure_ascii=False)}"
