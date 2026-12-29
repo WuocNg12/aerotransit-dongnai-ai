@@ -77,6 +77,18 @@
         "en": "Closest dining stop open until 1 AM featuring herbal goat hotpot and steamed dishes.",
         "ko": "새벽 1시까지 여는 공항 인근 염소 전골·찜 맛집입니다.",
         "ja": "深夜1時まで営業する空港最寄りのヤギ鍋・蒸し料理店です。"
+      },
+      "detail_desc": {
+        "vi": "Quán ăn địa phương quen thuộc ngay KDC Lộc An cách Nhà ga T1 khoảng 16 phút di chuyển. Phục vụ xuyên đêm đến 1 giờ sáng với các món dê hấp gừng sả thanh ngọt, dê nướng mọi và lẩu dê thuốc bắc ấm bụng, rất tiện cho khách hạ cánh chuyến muộn.",
+        "en": "Closest dining stop open until 1 AM featuring herbal goat hotpot and steamed dishes. A la carte ~220,000 VND/person.",
+        "ko": "새벽 1시까지 여는 공항 인근 염소 전골·찜 맛집입니다. 단품 약 220,000 VND/인.",
+        "ja": "深夜1時まで営業する空港最寄りのヤギ鍋・蒸し料理店です。 単品 約220,000 VND/名."
+      },
+      "hours_detail": {
+        "vi": "01:00 sáng hôm sau • Mở 11:00 - 01:00 hằng ngày",
+        "en": "Open 11:00 - 01:00 daily",
+        "ko": "매일 11:00 - 01:00",
+        "ja": "毎日 11:00 - 01:00"
       }
     },
     {
@@ -122,6 +134,18 @@
         "en": "All-day kitchen (6 AM to 10 PM) serving gentle homestyle dishes for families.",
         "ko": "오전 6시부터 밤 10시까지 편안한 가정식을 제공합니다.",
         "ja": "朝6時〜夜22時営業。食べやすい家庭料理が揃います。"
+      },
+      "detail_desc": {
+        "vi": "Quán cơm gia đình bình dân sạch sẽ ngay trung tâm Long Thành (cách sân bay 11 km). Thực đơn đa dạng món canh, kho, xào Việt Nam nhẹ bụng, phục vụ từ 6h sáng đến 22h tối phù hợp cho gia đình có trẻ nhỏ và người lớn tuổi.",
+        "en": "All-day kitchen (6 AM to 10 PM) serving gentle homestyle dishes for families. Family meal ~150,000 VND/person.",
+        "ko": "오전 6시부터 밤 10시까지 편안한 가정식을 제공합니다. 가정식 약 150,000 VND/인.",
+        "ja": "朝6時〜夜22時営業。食べやすい家庭料理が揃います。 家庭料理 約150,000 VND/名."
+      },
+      "hours_detail": {
+        "vi": "06:00 - 22:00 hằng ngày",
+        "en": "Open 06:00 - 22:00 daily",
+        "ko": "매일 06:00 - 22:00",
+        "ja": "毎日 06:00 - 22:00"
       }
     },
     {
@@ -168,6 +192,18 @@
         "en": "Covered breezy garden eatery known for warm mushroom hotpots and shared dishes.",
         "ko": "지붕 있는 정원 공간에서 따뜻한 전골과 현지 메뉴를 즐깁니다.",
         "ja": "屋根付き庭園空間で温かい鍋と郷土料理を楽しめます。"
+      },
+      "detail_desc": {
+        "vi": "Không gian sân vườn rộng thoáng có mái che mát mẻ gần sân bay Long Thành. Nổi bật với các món lẩu nấm thanh nhiệt, lẩu lá khổ qua rừng và đồ nướng vừa vị, có thể điều chỉnh độ cay theo yêu cầu khách quốc tế.",
+        "en": "Covered breezy garden eatery known for warm mushroom hotpots and shared dishes. Hotpot & grill ~200,000 VND/person.",
+        "ko": "지붕 있는 정원 공간에서 따뜻한 전골과 현지 메뉴를 즐깁니다. 전골·구이 약 200,000 VND/인.",
+        "ja": "屋根付き庭園空間で温かい鍋と郷土料理を楽しめます。 鍋・グリル 約200,000 VND/名."
+      },
+      "hours_detail": {
+        "vi": "10:00 - 23:00 hằng ngày",
+        "en": "Open 10:00 - 23:00 daily",
+        "ko": "매일 10:00 - 23:00",
+        "ja": "毎日 10:00 - 23:00"
       }
     },
     {
@@ -212,6 +248,77 @@
         "en": "Top-rated (4.9/5) evening butter-grilled meat and seafood spot ideal for arrivals after 4 PM.",
         "ko": "오후 4시 이후 도착객에게 인기 높은 4.9점 버터 구이 전문점입니다.",
         "ja": "16時以降の到着客に人気の高評価バターグリル専門店です。"
+      },
+      "detail_desc": {
+        "vi": "Điểm ăn chiều tối được đánh giá cao (4.9/5) tại thị trấn Long Thành, nổi bật với thịt bò và hải sản nướng chảo bơ thơm lừng. Rất thích hợp cho hành khách hạ cánh sau 16h muốn tìm bữa tối nhanh gọn gần sân bay.",
+        "en": "Top-rated (4.9/5) evening butter-grilled meat and seafood spot ideal for arrivals after 4 PM. Evening grill ~180,000 VND/person (4.9/5).",
+        "ko": "오후 4시 이후 도착객에게 인기 높은 4.9점 버터 구이 전문점입니다. 저녁 구이 약 180,000 VND/인 (4.9/5).",
+        "ja": "16時以降の到着客に人気の高評価バターグリル専門店です。 夜のグリル 約180,000 VND/名 (4.9/5)."
+      },
+      "hours_detail": {
+        "vi": "16:00 - 23:00 hằng ngày",
+        "en": "Open 16:00 - 23:00 daily",
+        "ko": "매일 16:00 - 23:00",
+        "ja": "毎日 16:00 - 23:00"
+      }
+    },
+    {
+      "id": "sua-bo-long-thanh",
+      "ring": 1,
+      "distance_km": 12,
+      "travel_minutes_oneway": 18,
+      "visit_duration_minutes": 45,
+      "tags": [
+        "food",
+        "souvenir",
+        "cafe",
+        "family"
+      ],
+      "icon_key": "cafe",
+      "image": "./images/dest-sua-long-thanh.jpg",
+      "open_time": "00:00",
+      "close_time": "23:59",
+      "closes_next_day": false,
+      "is_24h": true,
+      "featured_new": true,
+      "estimated_cost_vnd": 95000,
+      "phone": "",
+      "rain_safe": true,
+      "address": {
+        "vi": "Trạm dừng chân Bò Sữa Long Thành, Quốc lộ 51, Tam Phước - An Phước, Long Thành, TP. Đồng Nai",
+        "en": "Long Thanh Dairy Rest Stop, Highway 51, An Phuoc, Long Thanh, Dong Nai City",
+        "ko": "동나이시 롱탄 51번 국도 롱탄 젖소 휴게소",
+        "ja": "ドンナイ市 ロンタン 国道51号線 ロングタン牧場休憩所"
+      },
+      "ticket_note": {
+        "vi": "Vào cổng miễn phí | Sữa tươi 20k - 45k/chai • Bánh sữa & Phèn la 25k - 65k/hộp",
+        "en": "Free entry | Fresh milk 20k - 45k VND • Milk cakes & snacks 25k - 65k VND",
+        "ko": "입장 무료 | 신선 우유 20k - 45k VND • 우유 과자 25k - 65k VND",
+        "ja": "入場無料 | 新鮮牛乳 20k - 45k VND • ミルクケーキ 25k - 65k VND"
+      },
+      "hours_detail": {
+        "vi": "Mở cửa 24/24 tất cả các ngày trong tuần (thuận tiện cả chuyến bay đêm và sáng sớm)",
+        "en": "Open 24/7 daily, ideal for overnight and early-morning transit flights",
+        "ko": "연중무휴 24시간 운영 (심야·새벽 환승객 편리)",
+        "ja": "年中無休24時間営業（深夜・早朝便にも便利）"
+      },
+      "name": {
+        "vi": "Sữa tươi & Bánh sữa Long Thành (Trạm Bò Sữa QL51)",
+        "en": "Long Thanh Fresh Milk & Milk Cake Stop (QL51)",
+        "ko": "롱탄 신선 우유 & 우유 과자 휴게소 (QL51)",
+        "ja": "ロンタン新鮮牛乳＆ミルクケーキ (国道51号線)"
+      },
+      "highlights": {
+        "vi": "Đặc sản sữa bò tươi thanh trùng, sữa chua và bánh sữa Long Thành trứ danh mở 24/24 ngay gần sân bay.",
+        "en": "Iconic Highway 51 dairy stop open 24/7 for fresh pasteurized milk, yogurt, and soft milk cakes.",
+        "ko": "공항 인근 24시간 운영 명소로 신선한 저온살균 우유와 우유 과자가 유명합니다.",
+        "ja": "空港近くの24時間定番スポット。低温殺菌牛乳とミルクケーキが名物です。"
+      },
+      "detail_desc": {
+        "vi": "Trạm dừng chân Bò Sữa Long Thành trên Quốc lộ 51 là biểu tượng ẩm thực lâu đời của vùng đất Long Thành (TP. Đồng Nai). Chỉ cách nhà ga T1 khoảng 18 phút di chuyển, du khách có thể thưởng thức sữa tươi bò thanh trùng mát lạnh, sữa chua uống béo dịu, bánh phèn la nướng nóng và mua hộp bánh sữa mềm đóng kín làm quà xách tay. Không gian rộng rãi, có mái che và mở cửa xuyên đêm 24/24 nên rất phù hợp cho hành khách ở mọi khung giờ bay.",
+        "en": "Long Thanh Dairy Rest Stop along Highway 51 is a beloved regional landmark just 18 minutes from Terminal 1. Visitors can sip chilled pasteurized cow's milk, smooth drinking yogurt, freshly baked phen la egg cakes, and pick up sealed soft milk-cake boxes for cabin carry-on. Spacious, fully covered, and open 24/7, it suits both daytime and late-night layovers.",
+        "ko": "51번 국도의 롱탄 젖소 휴게소는 제1터미널에서 약 18분 거리에 있는 대표 미식 명소입니다. 시원한 저온살균 우유와 요거트, 갓 구운 계란 과자, 기내 반입이 쉬운 밀봉 우유 과자를 24시간 언제든 즐길 수 있습니다.",
+        "ja": "国道51号線沿いのロンタン牧場休憩所は、T1から車で約18分の老舗スポットです。冷えた低温殺菌牛乳や飲むヨーグルト、焼きたてのお菓子、機内持ち込み可能なミルクケーキ箱を24時間楽しめます。"
       }
     },
     {
@@ -257,6 +364,18 @@
         "en": "Modern waterpark complex directly north along Highway 51 from LTIA.",
         "ko": "공항에서 51번 국도로 직결되는 대형 워터파크 리조트입니다.",
         "ja": "空港から国道51号線で直結する大型ウォーターパークです。"
+      },
+      "detail_desc": {
+        "vi": "Tổ hợp du lịch sinh thái và siêu công viên nước The Amazing Bay nằm thẳng trục Quốc lộ 51, cách sân bay Long Thành chưa tới 30 phút chạy xe. Quy tụ hồ tạo sóng lớn, sông lười và khu vui chơi dành cho gia đình lẫn nhóm bạn trẻ.",
+        "en": "Modern waterpark complex directly north along Highway 51 from LTIA. Amazing World 390k | Water Park 490k.",
+        "ko": "공항에서 51번 국도로 직결되는 대형 워터파크 리조트입니다. 테마파크 390k | 워터파크 성인 490k.",
+        "ja": "空港から国道51号線で直結する大型ウォーターパークです。 遊園地 390k | ウォーターパーク 490k."
+      },
+      "hours_detail": {
+        "vi": "08:00 - 17:30 hằng ngày",
+        "en": "Open 08:00 - 17:30 daily",
+        "ko": "매일 08:00 - 17:30",
+        "ja": "毎日 08:00 - 17:30"
       }
     },
     {
@@ -302,6 +421,18 @@
         "en": "Open 24h riverside lagoon for kayaking, SUP, swimming, and casual picnics.",
         "ko": "24시간 개방 강변 휴양지로 카약과 SUP을 즐깁니다.",
         "ja": "24時間開放の水辺リゾートでカヤックやSUPを楽しめます。"
+      },
+      "detail_desc": {
+        "vi": "Cù lao sinh thái sông nước rợp bóng cây mở cửa xuyên suốt 24/24 tại Nhơn Trạch. Du khách có thể thư giãn chèo kayak, SUP, tắm sông an toàn hoặc đặt tiệc BBQ dân dã bên mặt nước mát lành.",
+        "en": "Open 24h riverside lagoon for kayaking, SUP, swimming, and casual picnics. Entry 80k adult / 40k child (open 24h).",
+        "ko": "24시간 개방 강변 휴양지로 카약과 SUP을 즐깁니다. 입장료 성인 80k / 어린이 40k (24시간).",
+        "ja": "24時間開放の水辺リゾートでカヤックやSUPを楽しめます。 入場 大人80k / 子供40k (24時間)."
+      },
+      "hours_detail": {
+        "vi": "Mở cửa 24/24 hằng ngày",
+        "en": "Open 24/7 daily",
+        "ko": "24시간 운영",
+        "ja": "24時間営業"
       }
     },
     {
@@ -348,6 +479,18 @@
         "en": "Shady mango-grove park open 24h featuring gentle trails and a wildlife zone.",
         "ko": "울창한 망고 숲과 산책로, 동물원이 어우러진 공원입니다.",
         "ja": "木陰の散歩道と動物園が揃う24時間開放の緑地公園です。"
+      },
+      "detail_desc": {
+        "vi": "Khu du lịch sinh thái rộng lớn với hàng cây xoài cổ thụ rợp bóng mát, vườn thú bán hoang dã và khu nhà hàng đồng quê thoáng đãng. Rất thích hợp cho gia đình đi dạo nhẹ nhàng và nghỉ ngơi giữa hai chuyến bay.",
+        "en": "Shady mango-grove park open 24h featuring gentle trails and a wildlife zone. Entry 40k adult / 30k child (weekend 50k).",
+        "ko": "울창한 망고 숲과 산책로, 동물원이 어우러진 공원입니다. 입장료 성인 40k / 어린이 30k.",
+        "ja": "木陰の散歩道と動物園が揃う24時間開放の緑地公園です。 入場 大人40k / 子供30k."
+      },
+      "hours_detail": {
+        "vi": "Mở cửa 24/24 hằng ngày",
+        "en": "Open 24/7 daily",
+        "ko": "24시간 운영",
+        "ja": "24時間営業"
       }
     },
     {
@@ -393,6 +536,77 @@
         "en": "Natural cascades tucked inside lush lawns ideal for calm photography walks.",
         "ko": "자연 폭포와 넓은 녹지가 어우러진 휴식 명소입니다.",
         "ja": "天然の滝と緑の庭園が広がる癒やしスポットです。"
+      },
+      "detail_desc": {
+        "vi": "Khu du lịch Thác Giang Điền gây ấn tượng với dòng thác tự nhiên uốn lượn giữa bãi cỏ rộng xanh mát và hàng cây cổ thụ. Nơi đây phù hợp đi dã ngoại nhẹ, ngắm cảnh thiên nhiên và chụp ảnh lưu niệm trong chuyến quá cảnh nửa ngày.",
+        "en": "Natural cascades tucked inside lush lawns ideal for calm photography walks. Tickets 100k - 140k adult | 60k - 80k child.",
+        "ko": "자연 폭포와 넓은 녹지가 어우러진 휴식 명소입니다. 입장료 성인 100k~140k | 어린이 60k~80k.",
+        "ja": "天然の滝と緑の庭園が広がる癒やしスポットです。 入場 大人100k〜140k | 子供60k〜80k."
+      },
+      "hours_detail": {
+        "vi": "07:00 - 17:00 hằng ngày",
+        "en": "Open 07:00 - 17:00 daily",
+        "ko": "매일 07:00 - 17:00",
+        "ja": "毎日 07:00 - 17:00"
+      }
+    },
+    {
+      "id": "thac-da-han",
+      "ring": 2,
+      "distance_km": 29,
+      "travel_minutes_oneway": 42,
+      "visit_duration_minutes": 95,
+      "tags": [
+        "eco",
+        "water",
+        "family",
+        "cafe"
+      ],
+      "icon_key": "water",
+      "image": "./images/dest-thac-da-han.jpg",
+      "open_time": "07:00",
+      "close_time": "19:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "featured_new": true,
+      "estimated_cost_vnd": 130000,
+      "phone": "",
+      "rain_safe": false,
+      "address": {
+        "vi": "Tổ 15, Ấp 5, xã Sông Trầu, Trảng Bom, TP. Đồng Nai",
+        "en": "Hamlet 5, Song Trau, Trang Bom, Dong Nai City",
+        "ko": "동나이시 짱봄 송쩌우",
+        "ja": "ドンナイ市 チャンボム ソントラウ"
+      },
+      "ticket_note": {
+        "vi": "Vé cổng 40.000đ - 50.000đ NL | 20.000đ - 30.000đ TE (dưới 1m miễn phí) • Thuê chòi 50k - 100k",
+        "en": "Entry 40k - 50k VND adult | 20k - 30k VND child (under 1m free) • Gazebo 50k - 100k VND",
+        "ko": "입장 성인 40k - 50k VND | 어린이 20k - 30k VND • 평상 대여 50k - 100k",
+        "ja": "入場 大人40k - 50k VND | 子供20k - 30k VND • 東屋50k - 100k"
+      },
+      "hours_detail": {
+        "vi": "07:00 - 19:00 hằng ngày (kể cả cuối tuần và ngày lễ)",
+        "en": "07:00 - 19:00 daily (including weekends and holidays)",
+        "ko": "매일 07:00 - 19:00 (주말·공휴일 포함)",
+        "ja": "毎日 07:00 - 19:00（土日祝も営業）"
+      },
+      "name": {
+        "vi": "Khu du lịch sinh thái Thác Đá Hàn",
+        "en": "Da Han Waterfall Eco-Park",
+        "ko": "다한 폭포 생태 공원",
+        "ja": "ダハン滝エコツーリズムパーク"
+      },
+      "highlights": {
+        "vi": "Ba dòng thác tự nhiên uốn lượn giữa rừng cây và vườn trái cây xanh mát, giá vé bình dân.",
+        "en": "Three natural cascading waterfalls framed by lush orchards with affordable local entry.",
+        "ko": "과수원과 숲 사이로 흐르는 3개의 자연 폭포가 어우러진 휴양지입니다.",
+        "ja": "果樹園と緑に囲まれた3つの天然の滝が楽しめるお手頃スポットです。"
+      },
+      "detail_desc": {
+        "vi": "Khu du lịch sinh thái Thác Đá Hàn nổi bật với cụm ba dòng thác Đá Hàn, thác Chàng và thác Nàng đổ qua những ghềnh đá tự nhiên rợp bóng cây xanh. Bao quanh khu thác là đường dạo ven suối, chòi nghỉ mát, bãi cỏ dã ngoại và vườn cây ăn trái theo mùa của người dân Trảng Bom. Mùa khô từ tháng 11 đến tháng 4 nước trong mát rất lý tưởng để chụp ảnh, ngâm chân thư giãn và nghỉ trưa tránh nắng trước khi quay về sân bay.",
+        "en": "Da Han Waterfall Eco-Park brings together three scenic cascades (Da Han, Chang, and Nang) tumbling over mossy boulders surrounded by tropical orchards. Guests enjoy shaded riverside huts, grassy picnic lawns, and seasonal fruit stands along the trail. Best visited in the dry season (November to April) when the stream runs crisp and clear for refreshing breaks and photos.",
+        "ko": "다한 폭포 생태 공원은 다한·짱·낭 세 갈래의 자연 폭포가 이끼 낀 바위를 따라 흘러내리는 명소입니다. 그늘진 휴게 공간과 과수원 산책로가 잘 조성되어 있어 건기(11월 - 4월)에 특히 쾌적합니다.",
+        "ja": "ダハン滝公園は3つの滝が緑の岩肌を流れ落ちる自然豊かな景勝地です。川沿いの東屋やピクニック芝生、季節の果物園が整っており、水が澄む乾季（11月〜4月）の休憩や写真撮影に最適です。"
       }
     },
     {
@@ -438,6 +652,18 @@
         "en": "Historic 1684 sanctuary beside the Dong Nai River adorned with ceramic roof art.",
         "ko": "1684년 세워진 동나이강변 유적 사원으로 도자기 지붕 장식이 돋보입니다.",
         "ja": "1684年建立の川辺古廟。陶器の屋根装飾と穏やかな風景が魅力です。"
+      },
+      "detail_desc": {
+        "vi": "Thất Phủ Cổ Miếu (Chùa Ông) xây dựng từ năm 1684 bên nhánh sông Đồng Nai tại Cù lao Phố. Điểm nhấn là hệ thống mái ngói gắn hàng trăm tiểu tượng gốm men xanh tinh xảo phản ánh nét giao thoa văn hóa lâu đời của vùng đất Biên Hòa.",
+        "en": "Historic 1684 sanctuary beside the Dong Nai River adorned with ceramic roof art. Free admission.",
+        "ko": "1684년 세워진 동나이강변 유적 사원으로 도자기 지붕 장식이 돋보입니다. 무료 관람.",
+        "ja": "1684年建立の川辺古廟。陶器の屋根装飾と穏やかな風景が魅力です。 見学無料."
+      },
+      "hours_detail": {
+        "vi": "06:00 - 17:00 hằng ngày",
+        "en": "Open 06:00 - 17:00 daily",
+        "ko": "매일 06:00 - 17:00",
+        "ja": "毎日 06:00 - 17:00"
       }
     },
     {
@@ -484,6 +710,18 @@
         "en": "Hands-on ceramic ateliers with covered spaces perfect in both sun and rain.",
         "ko": "비 오는 날에도 쾌적한 전통 수공예 도자기 공방입니다.",
         "ja": "雨の日でも楽しめる伝統手作り陶芸工房です。"
+      },
+      "detail_desc": {
+        "vi": "Làng nghề gốm mỹ nghệ hơn 100 năm lịch sử nổi tiếng với kỹ thuật men xanh đồng trổ bông đặc trưng. Khu xưởng có mái che mát mẻ đi đẹp cả ngày mưa lẫn ngày nắng, nơi bạn có thể xem nghệ nhân tạo hình và chọn quà gốm mini xách tay.",
+        "en": "Hands-on ceramic ateliers with covered spaces perfect in both sun and rain. Free tour; ceramics from ~150,000 VND.",
+        "ko": "비 오는 날에도 쾌적한 전통 수공예 도자기 공방입니다. 견학 무료, 도자기 약 150,000 VND~.",
+        "ja": "雨の日でも楽しめる伝統手作り陶芸工房です。 見学無料、陶器 約150,000 VND〜."
+      },
+      "hours_detail": {
+        "vi": "07:30 - 17:30 hằng ngày",
+        "en": "Open 07:30 - 17:30 daily",
+        "ko": "매일 07:30 - 17:30",
+        "ja": "毎日 07:30 - 17:30"
       }
     },
     {
@@ -529,6 +767,76 @@
         "en": "Southern Vietnam's first Temple of Literature (1715), flat and serene for all ages.",
         "ko": "1715년 건립된 남부 최초의 문묘로 평탄하고 조용합니다.",
         "ja": "1715年建立の南部最古の文廟。平坦で全世代に優しい境内です。"
+      },
+      "detail_desc": {
+        "vi": "Văn miếu đầu tiên của vùng Nam Bộ được khởi dựng năm 1715 nhằm tôn vinh đạo học và truyền thống hiếu học phương Nam. Khuôn viên sân rộng, bằng phẳng và rợp bóng cây xanh rất thuận tiện cho người lớn tuổi tham quan.",
+        "en": "Southern Vietnam's first Temple of Literature (1715), flat and serene for all ages. Free admission.",
+        "ko": "1715년 건립된 남부 최초의 문묘로 평탄하고 조용합니다. 무료 관람.",
+        "ja": "1715年建立の南部最古の文廟。平坦で全世代に優しい境内です。 見学無料."
+      },
+      "hours_detail": {
+        "vi": "07:00 - 17:00 hằng ngày",
+        "en": "Open 07:00 - 17:00 daily",
+        "ko": "매일 07:00 - 17:00",
+        "ja": "毎日 07:00 - 17:00"
+      }
+    },
+    {
+      "id": "cha-lui-bien-hoa",
+      "ring": 2,
+      "distance_km": 36,
+      "travel_minutes_oneway": 48,
+      "visit_duration_minutes": 60,
+      "tags": [
+        "food",
+        "night",
+        "family"
+      ],
+      "icon_key": "dining",
+      "image": "./images/dest-cha-lui-bien-hoa.jpg",
+      "open_time": "14:30",
+      "close_time": "22:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "featured_new": true,
+      "estimated_cost_vnd": 65000,
+      "phone": "",
+      "rain_safe": true,
+      "address": {
+        "vi": "Đường Huỳnh Văn Nghệ, phường Bửu Long, Biên Hòa, TP. Đồng Nai",
+        "en": "Huynh Van Nghe St, Buu Long Ward, Bien Hoa, Dong Nai City",
+        "ko": "동나이시 비엔호아 부우롱 후인반응에 거리",
+        "ja": "ドンナイ市 ビエンホア ブーロン フインヴァンゲー通り"
+      },
+      "ticket_note": {
+        "vi": "25.000đ - 45.000đ/phần (xiên chả 12 miếng nướng than, bánh tráng & rau sống miễn phí)",
+        "en": "25k - 45k VND/serving (12 charcoal-grilled pieces with free herbs & rice paper)",
+        "ko": "1인분 25k - 45k VND (숯불 꼬치 12조각, 쌈 채소 무료)",
+        "ja": "1人前 25k - 45k VND（炭火焼き12個・生野菜とライスペーパーおかわり自由）"
+      },
+      "hours_detail": {
+        "vi": "14:30 - 22:00 hằng ngày (nhộn nhịp nhất từ 16:30 đến 20:30)",
+        "en": "14:30 - 22:00 daily (liveliest from 16:30 to 20:30)",
+        "ko": "매일 14:30 - 22:00 (16:30 - 20:30 가장 활기참)",
+        "ja": "毎日 14:30 - 22:00（16:30〜20:30が一番賑わいます）"
+      },
+      "name": {
+        "vi": "Phố ẩm thực Chả lụi Biên Hòa (Huỳnh Văn Nghệ)",
+        "en": "Bien Hoa Cha Lui Street (Huynh Van Nghe)",
+        "ko": "비엔호아 짜루이 먹거리 거리",
+        "ja": "ビエンホア チャールイ屋台通り"
+      },
+      "highlights": {
+        "vi": "Con đường chả lụi nức tiếng Biên Hòa với xiên chả tôm thịt nướng giòn rụm và sốt đậu phộng béo bùi.",
+        "en": "Famous Bien Hoa street lined with crisp charcoal-grilled shrimp-pork rolls and rich peanut sauce.",
+        "ko": "바삭한 숯불 새우·돼지고기 꼬치와 고소한 땅콩 소스로 유명한 먹거리 거리입니다.",
+        "ja": "香ばしく焼いた海老・豚のライスペーパー串と濃厚ピーナッツソースが名物の通りです。"
+      },
+      "detail_desc": {
+        "vi": "Đường Huỳnh Văn Nghệ (phường Bửu Long) được mệnh danh là con đường chả lụi đặc trưng của Biên Hòa với nhiều quán lâu năm như Cô Yến, Ngọc Huyền, Minh Ánh. Từng miếng chả nhân tôm thịt băm bọc bánh tráng được xiên que tre nướng than hồng đến khi vàng giòn rụm, ăn kèm xà lách, xoài xanh, dưa leo và chấm nước sốt đậu phộng chua ngọt sánh mịn. Rất hợp kết hợp cùng chuyến tham quan Bửu Long hoặc Văn miếu Trấn Biên vào buổi chiều.",
+        "en": "Huynh Van Nghe Street in Buu Long is Bien Hoa's celebrated Cha Lui lane, home to long-standing stalls like Co Yen, Ngoc Huyen, and Minh Anh. Bite-sized minced shrimp-and-pork parcels wrapped in rice paper are skewered and charcoal-grilled until golden crisp, then rolled with fresh herbs, green mango, cucumber, and tangy crushed-peanut dipping sauce. Pair it seamlessly with a late-afternoon visit to Buu Long Park.",
+        "ko": "부우롱 후인반응에 거리는 비엔호아를 대표하는 짜루이 거리입니다. 숯불에 노릇하게 구운 미니 롤을 신선한 채소와 덜 익은 망고, 오이와 함께 싸서 달콤새콤한 땅콩 소스에 찍어 먹는 별미입니다.",
+        "ja": "ブーロンのフインヴァンゲー通りはビエンホア名物チャールイの名店街です。炭火でパリッと焼いた海老・豚包み串を青マンゴーや生野菜と巻き、甘酸っぱいピーナッツタレで味わう人気グルメです。"
       }
     },
     {
@@ -574,6 +882,18 @@
         "en": "Peaceful green countryside retreat with lawns, timber walkways, and cafes.",
         "ko": "푸른 잔디와 나무 다리, 한적한 카페가 있는 힐링 공간입니다.",
         "ja": "芝生と木の橋、穏やかなカフェが揃う穴場庭園です。"
+      },
+      "detail_desc": {
+        "vi": "Khu du lịch sinh thái mang phong cách đồng quê yên bình với thảm cỏ xanh mướt, cầu gỗ soi bóng hồ và quán cà phê nghỉ mát chi phí rất nhẹ nhàng. Thích hợp để hít thở không khí trong lành và tạm rời xa sự nhộn nhịp của sân bay.",
+        "en": "Peaceful green countryside retreat with lawns, timber walkways, and cafes. Entry 15k - 50k VND/person.",
+        "ko": "푸른 잔디와 나무 다리, 한적한 카페가 있는 힐링 공간입니다. 입장료 15k~50k VND.",
+        "ja": "芝生と木の橋、穏やかなカフェが揃う穴場庭園です。 入場 15k〜50k VND."
+      },
+      "hours_detail": {
+        "vi": "07:00 - 17:00 hằng ngày",
+        "en": "Open 07:00 - 17:00 daily",
+        "ko": "매일 07:00 - 17:00",
+        "ja": "毎日 07:00 - 17:00"
       }
     },
     {
@@ -619,6 +939,18 @@
         "en": "Signature emerald lake ringed by limestone cliffs and scenic pedestrian bridges.",
         "ko": "석회암 절벽과 호수가 어우러진 동나이 대표 명소입니다.",
         "ja": "石灰岩の岩山と湖が織りなすドンナイを代表する景勝地です。"
+      },
+      "detail_desc": {
+        "vi": "Danh thắng biểu tượng của TP. Đồng Nai với hồ Long Ẩn xanh ngọc ôm trọn những khối đá vôi dựng đứng, chùa cổ và cầu treo dạo bộ. Góc ảnh hoàng hôn bên mặt hồ đặc biệt được du khách quốc tế và giới trẻ yêu thích.",
+        "en": "Signature emerald lake ringed by limestone cliffs and scenic pedestrian bridges. Tickets 120k adult | 60k child.",
+        "ko": "석회암 절벽과 호수가 어우러진 동나이 대표 명소입니다. 입장료 성인 120k | 어린이 60k.",
+        "ja": "石灰岩の岩山と湖が織りなすドンナイを代表する景勝地です。 入場 大人120k | 子供60k."
+      },
+      "hours_detail": {
+        "vi": "07:00 - 17:00 hằng ngày",
+        "en": "Open 07:00 - 17:00 daily",
+        "ko": "매일 07:00 - 17:00",
+        "ja": "毎日 07:00 - 17:00"
       }
     },
     {
@@ -665,6 +997,77 @@
         "en": "Orchard island famous for pomelo salad, pomelo-steamed chicken, and fresh gifts.",
         "ko": "자몽 샐러드와 자몽 찜닭으로 유명한 강변 과수원 마을입니다.",
         "ja": "ポメロサラダと蒸し鶏が名物の川辺の果樹園村です。"
+      },
+      "detail_desc": {
+        "vi": "Cù lao ven sông Đồng Nai trứ danh với giống bưởi đường lá cam vỏ mỏng ngọt thanh. Đến đây, du khách có thể thưởng thức trọn bộ ẩm thực từ bưởi như gỏi bưởi tôm thịt, gà hấp bưởi và mua quà bưởi chính gốc tại vườn.",
+        "en": "Orchard island famous for pomelo salad, pomelo-steamed chicken, and fresh gifts. Orchard meal ~250,000 VND/person.",
+        "ko": "자몽 샐러드와 자몽 찜닭으로 유명한 강변 과수원 마을입니다. 과수원 식사 약 250,000 VND/인.",
+        "ja": "ポメロサラダと蒸し鶏が名物の川辺の果樹園村です。 果樹園食事 約250,000 VND/名."
+      },
+      "hours_detail": {
+        "vi": "07:30 - 19:00 hằng ngày",
+        "en": "Open 07:30 - 19:00 daily",
+        "ko": "매일 07:30 - 19:00",
+        "ja": "毎日 07:30 - 19:00"
+      }
+    },
+    {
+      "id": "vuon-trai-cay-long-khanh",
+      "ring": 2,
+      "distance_km": 45,
+      "travel_minutes_oneway": 55,
+      "visit_duration_minutes": 105,
+      "tags": [
+        "eco",
+        "food",
+        "souvenir",
+        "family"
+      ],
+      "icon_key": "eco",
+      "image": "./images/dest-vuon-long-khanh.jpg",
+      "open_time": "06:00",
+      "close_time": "18:00",
+      "closes_next_day": false,
+      "is_24h": false,
+      "featured_new": true,
+      "estimated_cost_vnd": 160000,
+      "phone": "",
+      "rain_safe": false,
+      "address": {
+        "vi": "Khu nhà vườn Bình Lộc & Bảo Quang, Long Khánh, TP. Đồng Nai",
+        "en": "Binh Loc & Bao Quang Orchard Zone, Long Khanh, Dong Nai City",
+        "ko": "동나이시 롱카인 빈록·바오꽝 과수원 지역",
+        "ja": "ドンナイ市 ロンカイン ビンロック・バオクアン果樹園"
+      },
+      "ticket_note": {
+        "vi": "Vé tham quan & ăn trái cây tại vườn 70.000đ - 150.000đ/người (dưới 1m miễn phí)",
+        "en": "Orchard tour & all-you-can-eat fruit 70k - 150k VND/person (under 1m free)",
+        "ko": "과수원 입장 및 과일 시식 70k - 150k VND/인 (1m 미만 무료)",
+        "ja": "入園＆フルーツ食べ放題 70k - 150k VND/名（1m未満無料）"
+      },
+      "hours_detail": {
+        "vi": "06:00 - 18:00 hằng ngày • Mùa trái chín rộ nhất: tháng 5 đến tháng 9",
+        "en": "06:00 - 18:00 daily • Peak harvest season: May to September",
+        "ko": "매일 06:00 - 18:00 • 제철 성수기: 5월 - 9월",
+        "ja": "毎日 06:00 - 18:00 • ベストシーズン：5月〜9月"
+      },
+      "name": {
+        "vi": "Vườn cây ăn trái Long Khánh (Bảo Quang / Bình Lộc)",
+        "en": "Long Khanh Fruit Orchards (Bao Quang / Binh Loc)",
+        "ko": "롱카인 과일 농장 (바오꽝 / 빈록)",
+        "ja": "ロンカイン果樹園 (バオクアン / ビンロック)"
+      },
+      "highlights": {
+        "vi": "Thủ phủ chôm chôm, măng cụt, sầu riêng đất đỏ bazan với gói tham quan tự hái và ăn tại vườn.",
+        "en": "Volcanic basalt orchard capital famed for pick-your-own rambutan, mangosteen, and durian.",
+        "ko": "적토에서 자란 람부탄·망고스틴·두리안을 직접 따서 즐기는 과일 천국입니다.",
+        "ja": "赤土が育むランブータン、マンゴスチン、ドリアンの収穫体験が楽しめます。"
+      },
+      "detail_desc": {
+        "vi": "Long Khánh được mệnh danh là thủ phủ trái cây miền Đông Nam Bộ, tập trung đông nhà vườn sinh thái ở khu vực Bình Lộc và Bảo Quang (nổi tiếng như vườn Chú Lộc La, Út Tiêu). Dưới tán cây rợp bóng mát, bạn có thể tự tay hái và thưởng thức chôm chôm nhãn, chôm chôm Thái, măng cụt, bưởi da xanh hay sầu riêng chín cây. Ngoài buffet trái cây, nhiều nhà vườn còn phục vụ gà nướng, cá lóc nướng rơm và bán đặc sản sấy khô đóng túi chuẩn mang lên máy bay (lưu ý không xách tay sầu riêng tươi).",
+        "en": "Known as the fruit basket of southeastern Vietnam, Long Khanh's Binh Loc and Bao Quang lanes feature lush family orchards such as Chu Loc La and Ut Tieu. Guests stroll beneath shaded canopies picking ripe rambutan, mangosteen, green pomelo, and seasonal durian right off the branch. Many farms also cook rustic countryside lunches and offer vacuum-dried fruit packs suitable for cabin luggage (fresh durian is not allowed onboard).",
+        "ko": "동남부 대표 과일 산지인 롱카인의 빈록·바오꽝 농장에서는 그늘진 과수원을 걸으며 람부탄, 망고스틴, 두리안을 직접 맛볼 수 있습니다. 시골 식사와 기내 반입용 건과일 선물도 함께 제공합니다.",
+        "ja": "ベトナム東南部最大の果樹産地ロンカインでは、ビンロックやバオクアンの農園でランブータンやマンゴスチンをもぎたてで味わえます。郷土料理や機内持込OKのドライフルーツ土産も人気です。"
       }
     },
     {
@@ -676,40 +1079,54 @@
       "tags": [
         "eco",
         "water",
-        "cafe"
+        "cafe",
+        "family"
       ],
       "icon_key": "eco",
       "image": "./images/dest-tri-an.jpg",
-      "open_time": "05:30",
-      "close_time": "18:30",
+      "open_time": "07:00",
+      "close_time": "18:00",
       "closes_next_day": false,
       "is_24h": false,
-      "estimated_cost_vnd": 350000,
+      "estimated_cost_vnd": 250000,
       "phone": "",
       "rain_safe": false,
       "address": {
-        "vi": "Hồ Trị An, huyện Vĩnh Cửu, Đồng Nai",
-        "en": "Tri An Lake, Vinh Cuu, Dong Nai",
-        "ko": "동나이 빈꾸우 찌안 호수",
-        "ja": "ビンクウ チアン湖"
+        "vi": "Bến thuyền Đồng Trường, thị trấn Vĩnh An, Vĩnh Cửu, TP. Đồng Nai",
+        "en": "Dong Truong Pier, Vinh An, Vinh Cuu, Dong Nai City",
+        "ko": "동나이시 빈꾸우 빈안 동쯔엉 선착장",
+        "ja": "ドンナイ市 ビンクウ ヴィンアン ドンチュオン船着場"
       },
       "ticket_note": {
-        "vi": "Ngắm cảnh miễn phí; SUP ~250k - 350k",
-        "en": "Free shoreline; SUP ~250k - 350k VND",
-        "ko": "산책 무료, SUP 약 250k~350k VND",
-        "ja": "見学無料、SUP 約250k〜350k VND"
+        "vi": "Vé tàu khứ hồi & qua Đảo Ó 150.000đ NL / 70.000đ TE | Ven hồ miễn phí • SUP ~250k",
+        "en": "Roundtrip boat to Dao O 150k adult / 70k child | Shoreline free • SUP ~250k VND",
+        "ko": "다오오 왕복 배편 성인 150k / 어린이 70k | 호숫가 산책 무료 • SUP 약 250k",
+        "ja": "オ島往復船 大人150k / 子供70k | 湖畔散策無料 • SUP 約250k VND"
       },
       "name": {
-        "vi": "Hồ Trị An nghỉ dưỡng sinh thái",
-        "en": "Tri An Lake Eco-Retreat",
-        "ko": "찌안 호수 에코 휴양지",
-        "ja": "チアン湖エコリゾート"
+        "vi": "Khu du lịch sinh thái Hồ Trị An (Đảo Ó - Đồng Trường)",
+        "en": "Tri An Lake Eco-Area (Dao O - Dong Truong)",
+        "ko": "찌안 호수 생태 관광지 (다오오 - 동쯔엉)",
+        "ja": "チアン湖エコツーリズム (オ島 - ドンチュオン)"
       },
       "highlights": {
         "vi": "Mặt hồ rộng lớn thoáng gió, hợp hành khách nối chuyến dài trên 11 giờ.",
         "en": "Expansive tranquil reservoir ideal for long stopovers over 11 hours.",
         "ko": "11시간 이상 장기 환승객에게 추천하는 호수 휴양지입니다.",
         "ja": "11時間以上の長期乗り継ぎに適した広大な湖です。"
+      },
+      "featured_new": true,
+      "hours_detail": {
+        "vi": "07:00 - 18:00 hằng ngày (nên đến bến tàu trước 15:00 nếu đi về trong ngày)",
+        "en": "07:00 - 18:00 daily (arrive at pier before 15:00 for day trips)",
+        "ko": "매일 07:00 - 18:00 (당일 방문은 15:00 이전 선착장 도착 권장)",
+        "ja": "毎日 07:00 - 18:00（日帰りは15:00前の乗船を推奨）"
+      },
+      "detail_desc": {
+        "vi": "Hồ Trị An có mặt nước rộng hơn 323 km² ôm trọn cụm Đảo Ó và Đồng Trường xanh mướt giữa lòng TP. Đồng Nai. Du khách có thể ngắm cảnh, cắm trại, chèo SUP ven hồ miễn phí vé vào cổng, hoặc đi tàu ra đảo thư giãn (lưu ý kiểm tra lịch hoạt động từng thời điểm trước khi xuất bến). Thời điểm đẹp nhất là từ tháng 10 đến tháng 4 với không khí mát dịu và hoàng hôn rực rỡ trên mặt hồ.",
+        "en": "Tri An Reservoir spans 323 sqm of calm water framing lush Dao O and Dong Truong islands in Dong Nai City. Visitors enjoy free shoreline views, peaceful camping, and paddleboarding, or boat trips across the reservoir (confirm seasonal island operations before departing). October to April offers the crispest dry-season skies and golden sunsets.",
+        "ko": "찌안 호수는 323㎢ 규모의 잔잔한 호수와 다오오·동쯔엉 섬이 어우러진 대표 생태 명소입니다. 호숫가 산책과 일몰 감상은 무료이며 건기(10월 - 4월)의 풍경이 특히 아름답습니다.",
+        "ja": "チアン湖は323㎢の広大な水面にオ島とドンチュオン島が浮かぶ自然リゾートです。湖畔の散策やSUP、夕景鑑賞が楽しめ、乾季（10月〜4月）がベストシーズンです。"
       }
     },
     {
@@ -754,6 +1171,76 @@
         "en": "Southern Vietnam's second highest peak with scenic cable car access to Gia Lao Pagoda.",
         "ko": "케이블카로 사찰과 탁 트인 전망을 즐기는 남부 2위 명산입니다.",
         "ja": "ロープウェイで山寺参拝と絶景が楽しめる南部第2の高峰です。"
+      },
+      "detail_desc": {
+        "vi": "Ngọn núi cao thứ hai Nam Bộ (837 m) nổi bật với tuyến cáp treo hiện đại đưa du khách thẳng lên Chùa Gia Lào và chiêm ngưỡng toàn cảnh núi rừng xanh ngút ngàn. Phù hợp nhất với hành khách có quỹ thời gian quá cảnh dài trọn ngày.",
+        "en": "Southern Vietnam's second highest peak with scenic cable car access to Gia Lao Pagoda. Roundtrip cable car ~180k adult / 100k child.",
+        "ko": "케이블카로 사찰과 탁 트인 전망을 즐기는 남부 2위 명산입니다. 케이블카 왕복 성인 180k / 어린이 100k.",
+        "ja": "ロープウェイで山寺参拝と絶景が楽しめる南部第2の高峰です。 ロープウェイ往復 大人180k / 子供100k."
+      },
+      "hours_detail": {
+        "vi": "06:00 - 17:00 hằng ngày",
+        "en": "Open 06:00 - 17:00 daily",
+        "ko": "매일 06:00 - 17:00",
+        "ja": "毎日 06:00 - 17:00"
+      }
+    },
+    {
+      "id": "suoi-mo-park",
+      "ring": 3,
+      "distance_km": 86,
+      "travel_minutes_oneway": 95,
+      "visit_duration_minutes": 140,
+      "tags": [
+        "eco",
+        "water",
+        "family"
+      ],
+      "icon_key": "water",
+      "image": "./images/dest-suoi-mo.jpg",
+      "open_time": "07:30",
+      "close_time": "17:30",
+      "closes_next_day": false,
+      "is_24h": false,
+      "featured_new": true,
+      "estimated_cost_vnd": 240000,
+      "phone": "0251 3697 025",
+      "rain_safe": false,
+      "address": {
+        "vi": "Số 9, Ấp 6, xã Trà Cổ, Tân Phú, TP. Đồng Nai",
+        "en": "No. 9, Hamlet 6, Tra Co, Tan Phu, Dong Nai City",
+        "ko": "동나이시 떤푸 짜꼬 9번지",
+        "ja": "ドンナイ市 タンフー チャーコー9番地"
+      },
+      "ticket_note": {
+        "vi": "Vé cổng 120.000đ - 140.000đ NL | 60.000đ - 70.000đ TE (dưới 1m miễn phí, gồm tắm hồ suối tự nhiên)",
+        "en": "Entry 120k - 140k VND adult | 60k - 70k VND child (under 1m free, includes spring lagoon)",
+        "ko": "입장 성인 120k - 140k VND | 어린이 60k - 70k VND (자연 호수 수영 포함)",
+        "ja": "入場 大人120k - 140k VND | 子供60k - 70k VND（天然湧水プール含む）"
+      },
+      "hours_detail": {
+        "vi": "07:30 - 17:30 hằng ngày (phù hợp hành khách nối chuyến dài từ 12 giờ trở lên)",
+        "en": "07:30 - 17:30 daily (recommended for extended layovers of 12+ hours)",
+        "ko": "매일 07:30 - 17:30 (12시간 이상 장기 환승객 추천)",
+        "ja": "毎日 07:30 - 17:30（12時間以上の長期乗り継ぎ向け）"
+      },
+      "name": {
+        "vi": "Công viên Suối Mơ (KDL Sinh thái Suối Mơ)",
+        "en": "Suoi Mo Natural Spring Park",
+        "ko": "수오이머 천연 샘물 공원",
+        "ja": "スオイモー天然湧水公園"
+      },
+      "highlights": {
+        "vi": "Được ví là biển trên rừng với hồ nước suối trong vắt 150.000 m², máng trượt và chèo SUP.",
+        "en": "Famous 'forest sea' with a 150,000 sqm crystal spring lagoon, water slides, and kayaking.",
+        "ko": "15만㎡ 규모의 투명한 천연 샘물 호수와 워터 슬라이드가 있는 숲속 바다입니다.",
+        "ja": "森の海と呼ばれる15万㎡の澄み切った湧水湖とウォータースライダーが名物です。"
+      },
+      "detail_desc": {
+        "vi": "Công viên Suối Mơ (Tân Phú, TP. Đồng Nai) được ví như biển nước ngọt trên rừng với mặt hồ rộng hơn 150.000 m² hình thành từ hàng chục mạch nước ngầm tự nhiên trong vắt nhìn thấy tận đáy sỏi và cá suối. Ngoài khu tắm hồ an toàn cho cả trẻ em lẫn người lớn, nơi đây còn có máng trượt đa làn, nhà phao liên hoàn, chèo SUP, đạp vịt và nhà hàng ẩm thực địa phương. Vì cách sân bay khoảng 86 km, điểm này hợp nhất với hành khách có thời gian nối chuyến dài trên 12 giờ.",
+        "en": "Nicknamed the 'freshwater sea in the forest,' Suoi Mo Park spans over 150,000 sqm of crystal-clear spring water fed by underground mountain streams. Travelers can swim above pebbly beds filled with small fish, ride multi-lane water slides, paddleboard, or relax at lakeside restaurants. At roughly 86 km from LTIA, it is best reserved for extended stopovers of 12 hours or longer.",
+        "ko": "수오이머 공원은 지하 용천수가 모여 형성된 15만㎡ 크기의 투명한 호수로 ‘숲속의 바다’로 불립니다. 워터 슬라이드, SUP 보드, 식당 시설이 완비되어 있으며 공항에서 약 86km 떨어져 있어 장기 환승객에게 알맞습니다.",
+        "ja": "「森の中の海」と呼ばれるスオイモー公園は、山の湧水が集まる15万㎡の透明な天然湖です。スライダーやSUP、地元料理のレストランが揃い、空港から約86kmのため12時間以上の滞在におすすめです。"
       }
     }
   ],
@@ -1203,6 +1690,70 @@
           "en": "Seasonal wildflower honey gathered around Tri An Lake and Ma Da forest with smooth floral sweetness. With 90ml total volume inside two 45ml jars, it easily meets international cabin liquid rules.",
           "ko": "찌안 호수와 마다 숲 인근에서 채밀한 순수 야생화 꿀로 꽃향이 은은합니다. 총 90ml 미니 병 구성으로 국제선 액체 규정을 편안하게 충족합니다.",
           "ja": "チアン湖・マーダー森周辺の季節の百花蜜。合計90mlのミニ2本セットで国際線の液体持ち込み制限を余裕でクリアできます。"
+        }
+      }
+    },
+    {
+      "id": "ocop-banh-sua",
+      "image": "./images/ocop-banh-sua.jpg",
+      "price_vnd": 115000,
+      "price_usd": 4.6,
+      "prep_minutes": 5,
+      "rating": "OCOP 4",
+      "name": {
+        "vi": "Hộp quà Bánh sữa mềm Long Thành (300g)",
+        "en": "Long Thanh Soft Milk Cake Box (300g)",
+        "ko": "롱탄 부드러운 우유 과자 세트 (300g)",
+        "ja": "ロンタン ミルクケーキギフト (300g)"
+      },
+      "badge": {
+        "vi": "Đặc sản Long Thành",
+        "en": "Local Dairy",
+        "ko": "롱탄 명물",
+        "ja": "ロンタン名産"
+      },
+      "origin": {
+        "vi": "Long Thành, TP. Đồng Nai",
+        "en": "Long Thanh, Dong Nai City",
+        "ko": "동나이시 롱탄",
+        "ja": "ドンナイ市ロンタン"
+      },
+      "story": {
+        "vi": "Làm từ sữa bò tươi Long Thành dạng viên rắn, đóng hộp gọn nhẹ mang thẳng lên khoang bay.",
+        "en": "Solid soft milk cakes from fresh Long Thanh dairy, zero liquid rules for cabin travel.",
+        "ko": "롱탄 신선 우유로 만든 고체형 과자로 기내 반입이 간편합니다.",
+        "ja": "ロンタン牛乳で作った固形ケーキ。液体制限なしで機内へ持ち込めます。"
+      },
+      "specs": {
+        "net_weight": {
+          "vi": "Hộp 300g (~30 viên bọc riêng)",
+          "en": "300g box (~30 wrapped pieces)",
+          "ko": "300g 박스 (개별 포장 약 30개)",
+          "ja": "300g箱（個包装約30個）"
+        },
+        "security_pack": {
+          "vi": "Dạng rắn khô, không chất lỏng, qua soi chiếu nhanh",
+          "en": "Solid confectionery, zero liquid rules",
+          "ko": "고체형 간식, 액체 제한 없음",
+          "ja": "固形菓子のため液体制限対象外"
+        },
+        "shelf_life": {
+          "vi": "6 tháng ở nhiệt độ mát",
+          "en": "6 months in cool storage",
+          "ko": "서늘한 곳에서 6개월",
+          "ja": "冷暗所で6か月"
+        },
+        "producer": {
+          "vi": "Đặc sản Bò sữa Long Thành (Domilk / Lothamilk), TP. Đồng Nai",
+          "en": "Long Thanh Dairy Specialty, Dong Nai City",
+          "ko": "동나이시 롱탄 낙농 특산품",
+          "ja": "ドンナイ市ロンタン乳製品特産"
+        },
+        "detail": {
+          "vi": "Bánh sữa mềm Long Thành giữ trọn vị béo thơm tự nhiên từ sữa bò tươi vùng cao nguyên đất đỏ, ngọt dịu không ngấy. Từng thanh bánh nhỏ bọc giấy riêng sạch sẽ trong hộp quà OCOP 4 sao, rất thích hợp chia sẻ cùng đồng nghiệp hoặc gia đình sau chuyến bay.",
+          "en": "Creamy melt-in-the-mouth milk cakes crafted from fresh Long Thanh cow's milk with gentle sweetness. Each piece is individually wrapped inside a crisp 4-star OCOP gift box ideal for sharing after your flight.",
+          "ko": "신선한 롱탄 우유의 고소한 풍미를 담은 부드러운 우유 과자입니다. 깔끔한 개별 포장과 OCOP 4성 인증 선물 박스로 가족·동료 선물로 좋습니다.",
+          "ja": "ロンタン産の新鮮な牛乳の風味を生かした優しい甘さのミルクケーキ。個包装のOCOP 4つ星ギフト箱入りで、フライト後のお土産にぴったりです。"
         }
       }
     }
@@ -1899,6 +2450,168 @@
           "title": "チュオンオン古廟 (1684)",
           "story": "南部最古級の寺院で、屋根を彩る繊細な陶器人形が見どころです。",
           "eating_tip": "涼しい午前中や午後の早い時間帯の参拝がおすすめです。"
+        }
+      }
+    },
+    {
+      "id": "cha-lui-bien-hoa-lens",
+      "group": "food",
+      "spice_level": 1,
+      "image": "./images/lens-cha-lui.jpg",
+      "near_spot_id": "cha-lui-bien-hoa",
+      "title_short": {
+        "vi": "Chả lụi Biên Hòa",
+        "en": "Bien Hoa Cha Lui",
+        "ko": "비엔호아 짜루이",
+        "ja": "ビエンホア チャールイ"
+      },
+      "category_label": {
+        "vi": "Ăn vặt trứ danh",
+        "en": "Street Icon",
+        "ko": "대표 길거리 별미",
+        "ja": "名物ストリートフード"
+      },
+      "suitability": {
+        "vi": [
+          "Giá bình dân 25k - 45k",
+          "Hợp nhóm bạn trẻ & gia đình"
+        ],
+        "en": [
+          "Budget friendly 25k - 45k",
+          "Great for friends & families"
+        ],
+        "ko": [
+          "합리적 가격 25k - 45k",
+          "친구·가족 추천"
+        ],
+        "ja": [
+          "お手頃価格 25k - 45k",
+          "友人・家族に人気"
+        ]
+      },
+      "allergens": {
+        "vi": [
+          "Tôm / Hải sản",
+          "Đậu phộng trong nước chấm",
+          "Ớt (để riêng)"
+        ],
+        "en": [
+          "Shrimp / Shellfish",
+          "Peanuts in dipping sauce",
+          "Optional chili"
+        ],
+        "ko": [
+          "새우 / 갑각류",
+          "소스 내 땅콩",
+          "고추 (선택)"
+        ],
+        "ja": [
+          "海老 / 甲殻類",
+          "タレにピーナッツ",
+          "唐辛子 (別添え可)"
+        ]
+      },
+      "staff_card_vi": "Cho tôi 1 phần Chả lụi Biên Hòa nướng giòn, để riêng ớt giúp tôi. Cảm ơn!",
+      "pronounce_text": "Chả lụi Biên Hòa",
+      "translations": {
+        "vi": {
+          "title": "Chả lụi Biên Hòa",
+          "story": "Món ăn chiều nổi tiếng nhất trên đường Huỳnh Văn Nghệ (Bửu Long). Chả nhân tôm thịt bọc bánh tráng xiên que nướng than giòn rụm, ăn kèm rau sống, xoài xanh và sốt đậu phộng sánh béo.",
+          "eating_tip": "Cuốn chả nóng cùng xoài xanh chua nhẹ rồi chấm ngập sốt đậu phộng. Có thể dặn quán để riêng ớt nếu không ăn cay."
+        },
+        "en": {
+          "title": "Bien Hoa Cha Lui (Grilled Skewers)",
+          "story": "Star street snack of Huynh Van Nghe lane: crisp charcoal-grilled shrimp-and-pork rice paper bites served with fresh herbs, green mango, and velvety peanut dipping sauce.",
+          "eating_tip": "Wrap hot crispy rolls with green mango slices and dip generously. Ask for chili on the side."
+        },
+        "ko": {
+          "title": "비엔호아 짜루이 (숯불 라이스페이퍼 꼬치)",
+          "story": "후인반응에 거리의 인기 간식으로, 바삭하게 구운 새우·돼지고기 꼬치를 신선한 채소와 덜 익은 망고, 땅콩 소스와 함께 즐깁니다.",
+          "eating_tip": "따뜻할 때 망고와 싸서 땅콩 소스에 듬뿍 찍어 드세요."
+        },
+        "ja": {
+          "title": "ビエンホア チャールイ（炭火焼き包み串）",
+          "story": "フインヴァンゲー通り名物の炭火焼き串。パリパリに焼いた海老豚包みを生野菜や青マンゴー、濃厚ピーナッツタレと味わいます。",
+          "eating_tip": "熱々を青マンゴーと一緒に巻き、タレをたっぷりつけてどうぞ。"
+        }
+      }
+    },
+    {
+      "id": "sua-long-thanh-lens",
+      "group": "food",
+      "spice_level": 0,
+      "image": "./images/lens-sua-long-thanh.jpg",
+      "near_spot_id": "sua-bo-long-thanh",
+      "title_short": {
+        "vi": "Sữa & Bánh sữa Long Thành",
+        "en": "Long Thanh Milk",
+        "ko": "롱탄 신선 우유",
+        "ja": "ロンタン牛乳＆菓子"
+      },
+      "category_label": {
+        "vi": "Đặc sản gần sân bay",
+        "en": "Airport Favorite",
+        "ko": "공항 인근 특산품",
+        "ja": "空港近郊の名産"
+      },
+      "suitability": {
+        "vi": [
+          "Không cay, hợp trẻ em",
+          "Mở 24/24 ngay QL51"
+        ],
+        "en": [
+          "Mild, kid friendly",
+          "Available 24/7 on QL51"
+        ],
+        "ko": [
+          "순한맛·어린이 추천",
+          "51번 국도 24시간"
+        ],
+        "ja": [
+          "辛さゼロ・お子様向け",
+          "国道51号線で24時間"
+        ]
+      },
+      "allergens": {
+        "vi": [
+          "Sữa bò / Lactose",
+          "Trứng (trong bánh phèn la)"
+        ],
+        "en": [
+          "Cow's milk / Lactose",
+          "Egg (in phen la cake)"
+        ],
+        "ko": [
+          "우유 / 유당",
+          "달걀 (일부 과자)"
+        ],
+        "ja": [
+          "牛乳 / 乳糖",
+          "卵 (一部焼き菓子)"
+        ]
+      },
+      "staff_card_vi": "Cho tôi 1 chai sữa tươi thanh trùng ít đường lạnh và 1 hộp bánh sữa mềm mang đi nhé.",
+      "pronounce_text": "Sữa tươi và bánh sữa Long Thành",
+      "translations": {
+        "vi": {
+          "title": "Sữa tươi & Bánh sữa Long Thành",
+          "story": "Thức quà biểu tượng ngay trục Quốc lộ 51 gần Cảng HKQT Long Thành. Sữa bò tươi thanh trùng mát lành giữ vị béo nhẹ tự nhiên, thường mua kèm bánh sữa mềm đóng hộp và bánh phèn la nướng.",
+          "eating_tip": "Sữa tươi thanh trùng nên uống lạnh ngay sau khi mua; khi lên máy bay hãy chọn hộp bánh sữa mềm dạng rắn để qua an ninh thuận tiện."
+        },
+        "en": {
+          "title": "Long Thanh Fresh Milk & Soft Milk Cakes",
+          "story": "Long Thanh's signature dairy treat along Highway 51 minutes from LTIA: creamy chilled pasteurized milk paired with soft melt-in-the-mouth milk cake boxes.",
+          "eating_tip": "Enjoy chilled milk before heading to the gate, and pack solid milk-cake boxes for hassle-free cabin carry-on."
+        },
+        "ko": {
+          "title": "롱탄 신선 우유 & 부드러운 우유 과자",
+          "story": "롱탄 공항 인근 51번 국도의 대표 특산품입니다. 고소한 저온살균 우유와 입에서 녹는 우유 과자 세트가 인기입니다.",
+          "eating_tip": "신선 우유는 현장에서 차갑게 드시고, 기내용 선물로는 고체형 우유 과자 박스를 추천합니다."
+        },
+        "ja": {
+          "title": "ロンタン新鮮牛乳＆ミルクケーキ",
+          "story": "空港近くの国道51号線で親しまれる名物乳製品。濃厚ながらすっきりした低温殺菌牛乳と口どけの良いミルクケーキが定番です。",
+          "eating_tip": "牛乳は搭乗前に冷たいまま楽しみ、お土産には機内持込しやすい固形のミルクケーキ箱が便利です。"
         }
       }
     }

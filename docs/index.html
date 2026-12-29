@@ -112,7 +112,7 @@
 
       <div class="splash-pills stagger-4">
         <span class="sp-pill"><span class="mini-svg" data-icon="compass"></span><span data-i18n="sp_p1">Lịch trình chuẩn giờ bay</span></span>
-        <span class="sp-pill"><span class="mini-svg" data-icon="lens"></span><span data-i18n="sp_p2">Ống kính AI dịch ẩm thực</span></span>
+        <span class="sp-pill"><span class="mini-svg" data-icon="lens"></span><span data-i18n="sp_p2">Ống kính ẩm thực &amp; thực đơn</span></span>
         <span class="sp-pill"><span class="mini-svg" data-icon="gift"></span><span data-i18n="sp_p3">Quà OCOP nhận nhanh T1</span></span>
       </div>
 
@@ -164,6 +164,7 @@
         <button type="button" class="active-rem-pill hidden num" id="activeReminderPill" title="Quản lý nhắc hẹn">
           <span class="mini-svg" data-icon="bell"></span>
           <span id="activeRemPillText">Nhắc --:--</span>
+          <span class="rem-pill-x" id="quickClearRemBtn" role="button" tabindex="0" aria-label="Xóa nhắc hẹn">&times;</span>
         </button>
         <button type="button" class="replay-intro-btn" id="replayIntroBtn" title="Màn hình chào mừng" aria-label="Màn hình chào mừng">
           <span class="mini-svg" data-icon="plane"></span>
@@ -177,7 +178,7 @@
         </button>
         <button type="button" class="nav-pill" data-tab="vision">
           <span class="nav-svg" data-icon="lens"></span>
-          <span data-i18n="nav_vision">Ống kính AI</span>
+          <span data-i18n="nav_vision">Ống kính</span>
         </button>
         <button type="button" class="nav-pill" data-tab="ocop">
           <span class="nav-svg" data-icon="gift"></span>
@@ -227,6 +228,12 @@
               <button type="button" class="zoom-btn" id="zoomResetBtn">100%</button>
               <button type="button" class="zoom-btn" id="zoomInBtn">A+</button>
             </div>
+          </div>
+          <div class="pref-section mob-only-pref">
+            <button type="button" class="pref-intro-btn" id="mobileReplayIntroBtn">
+              <span class="mini-svg" data-icon="plane"></span>
+              <span data-i18n="btn_replay_intro">Màn hình chào mừng</span>
+            </button>
           </div>
         </div>
       </div>
@@ -481,7 +488,7 @@
               <div class="concierge-brand">
                 <div class="ai-orb" aria-hidden="true"><span data-icon="concierge"></span></div>
                 <div>
-                  <strong data-i18n="ai_title">Trợ lý AI Hành trình</strong>
+                  <strong data-i18n="ai_title">Trợ lý Hành trình</strong>
                   <small data-i18n="ai_sub">Hỏi chi tiết lịch trình, chi phí, đường đi</small>
                 </div>
               </div>
@@ -501,7 +508,7 @@
             </div>
 
             <form class="chat-input-row" id="chatForm">
-              <input type="text" id="chatInput" maxlength="380" data-i18n-placeholder="chat_ph" placeholder="Đặt câu hỏi cụ thể cho AI..." />
+              <input type="text" id="chatInput" maxlength="380" data-i18n-placeholder="chat_ph" placeholder="Đặt câu hỏi cụ thể về lịch trình, giá vé..." />
               <button type="submit" class="send-btn" id="chatSendBtn" aria-label="Gửi">
                 <span class="mini-svg" data-icon="send"></span>
               </button>
@@ -509,17 +516,35 @@
           </div>
         </aside>
       </section>
+
+      <!-- Danh bạ khám phá 21 điểm đến & đặc sản TP. Đồng Nai (luôn hiển thị, dễ xem giá vé/giờ mở cửa) -->
+      <section class="explore-catalog-section" id="exploreAllSection">
+        <div class="explore-head">
+          <div>
+            <h2 data-i18n="ex_title">Khám phá địa điểm &amp; ẩm thực TP. Đồng Nai</h2>
+            <p data-i18n="ex_desc">Tổng hợp đầy đủ thông tin giá vé, giờ mở cửa, địa chỉ và hình ảnh thật rõ nét.</p>
+          </div>
+          <div class="explore-pills" id="destCatPills">
+            <button type="button" class="f-pill active" data-dest-cat="featured" data-i18n="ex_featured">Nổi bật &amp; Mới</button>
+            <button type="button" class="f-pill" data-dest-cat="all" id="destAllPill">Tất cả (21)</button>
+            <button type="button" class="f-pill" data-dest-cat="eco" data-i18n="ex_eco">Thác, Hồ &amp; Sinh thái</button>
+            <button type="button" class="f-pill" data-dest-cat="food" data-i18n="ex_food">Ẩm thực &amp; Đặc sản</button>
+            <button type="button" class="f-pill" data-dest-cat="culture" data-i18n="ex_culture">Di sản &amp; Làng nghề</button>
+          </div>
+        </div>
+        <div class="spots-grid" id="exploreCatalogGrid"></div>
+      </section>
     </section>
 
-    <!-- ==================== TAB 2: ỐNG KÍNH ẨM THỰC & VĂN HÓA AI (TÍNH NĂNG CHỦ LỰC) ==================== -->
+    <!-- ==================== TAB 2: ỐNG KÍNH ẨM THỰC, THỰC ĐƠN & VĂN HÓA ==================== -->
     <section id="tab-vision" class="tab-panel">
       <div class="tab-header">
-        <h2 data-i18n="v_title">Ống kính Ẩm thực, Thực đơn &amp; Văn hóa AI</h2>
-        <p data-i18n="v_desc">Chạm chọn đặc sản hoặc chụp thực đơn để AI giải nghĩa và cảnh báo dị ứng bằng 4 ngôn ngữ.</p>
+        <h2 data-i18n="v_title">Ống kính Ẩm thực, Thực đơn &amp; Văn hóa tại Thành Phố Đồng Nai</h2>
+        <p data-i18n="v_desc">Chạm chọn đặc sản hoặc chụp thực đơn để xem giải nghĩa, quy đổi giá và lưu ý dị ứng bằng 4 ngôn ngữ.</p>
       </div>
 
       <!-- 3 Chế độ quét thông minh -->
-      <div class="lens-mode-bar" role="tablist" aria-label="Chế độ Ống kính AI">
+      <div class="lens-mode-bar" role="tablist" aria-label="Chế độ Ống kính">
         <button type="button" class="lens-mode-btn active" data-lens-mode="dish">
           <span class="mini-svg" data-icon="dining"></span>
           <span data-i18n="lm_dish">Món ăn &amp; Dị ứng</span>
@@ -541,7 +566,7 @@
             <input type="file" id="visionFileInput" accept="image/*" hidden />
             <span class="cam-svg" data-icon="camera"></span>
             <strong id="camZoneTitle" data-i18n="v_up_dish">Chụp hoặc chọn ảnh món ăn đặc sản</strong>
-            <small id="camZoneSub" data-i18n="v_up_dish_sub">AI nhận diện, giải nghĩa 4 ngôn ngữ và cảnh báo dị ứng</small>
+            <small id="camZoneSub" data-i18n="v_up_dish_sub">Nhận diện món ăn, giải nghĩa 4 ngôn ngữ và cảnh báo dị ứng</small>
           </label>
 
           <div class="upload-preview hidden" id="imagePreviewWrap">
@@ -550,7 +575,7 @@
               <button type="button" class="clear-upload-float" id="clearUploadBtn" data-i18n="btn_clear_img">Đổi ảnh</button>
               <div class="scan-laser" aria-hidden="true"></div>
             </div>
-            <button type="button" class="primary-cta" id="analyzeUploadBtn" data-i18n="v_analyze">Phân tích ảnh bằng AI</button>
+            <button type="button" class="primary-cta" id="analyzeUploadBtn" data-i18n="v_analyze">Phân tích hình ảnh</button>
           </div>
 
           <div class="filter-head">
@@ -610,9 +635,9 @@
               <a class="spot-btn-ghost" id="nearSpotMapLink" target="_blank" rel="noopener" data-i18n="btn_map">Xem bản đồ</a>
             </div>
 
-            <!-- Hỏi AI sâu hơn về món/di sản này -->
+            <!-- Hỏi thêm về món/di sản này -->
             <form class="chat-input-row" id="lensAskForm">
-              <input type="text" id="lensAskInput" maxlength="260" data-i18n-placeholder="lens_ask_ph" placeholder="Hỏi AI thêm về cách ăn, giá cả, nguồn gốc..." />
+              <input type="text" id="lensAskInput" maxlength="260" data-i18n-placeholder="lens_ask_ph" placeholder="Hỏi thêm về cách ăn, giá cả, nguồn gốc..." />
               <button type="submit" class="send-btn" aria-label="Gửi"><span class="mini-svg" data-icon="send"></span></button>
             </form>
             <div class="lens-ai-reply hidden" id="lensAiReply"></div>
@@ -835,7 +860,7 @@
     </button>
     <button type="button" class="bnav-btn" data-tab="vision">
       <span class="bnav-svg" data-icon="lens"></span>
-      <span data-i18n="m_vision">Ống kính AI</span>
+      <span data-i18n="m_vision">Ống kính</span>
     </button>
     <button type="button" class="bnav-btn" data-tab="ocop">
       <span class="bnav-svg" data-icon="gift"></span>
@@ -1007,6 +1032,13 @@
           <button type="button" class="detail-link-btn" id="downloadIcsAlarmBtn" data-i18n="btn_ics">Thêm vào Lịch máy (.ICS)</button>
         </div>
         <div class="rem-device-status hidden" id="remDeviceStatus"></div>
+        <div class="rem-active-manage hidden" id="remActiveManageBox">
+          <span id="remCurrentActiveText" class="num"></span>
+          <button type="button" class="del-rem-btn" id="deleteReminderBtn">
+            <span class="mini-svg" data-icon="trash"></span>
+            <span data-i18n="btn_del_rem">Xóa nhắc hẹn</span>
+          </button>
+        </div>
       </div>
 
       <!-- Cách 2: Gửi nhắc hẹn qua Email (Không cần đăng nhập) -->
@@ -1022,6 +1054,54 @@
     </div>
   </div>
 
+  <!-- Modal Chi tiết Địa điểm & Đặc sản TP. Đồng Nai -->
+  <div class="modal-backdrop hidden" id="spotDetailModal">
+    <div class="modal-pass modal-detail" role="dialog" aria-modal="true" aria-labelledby="spotDetailTitle">
+      <button type="button" class="modal-close" id="closeSpotModalBtn" aria-label="Đóng">&times;</button>
+      <div class="detail-photo-wrap">
+        <img id="spotDetailImg" alt="" />
+        <span class="ocop-art-tag num" id="spotDetailDist"></span>
+        <span class="ocop-art-rate num" id="spotDetailHoursPill"></span>
+      </div>
+      <div class="detail-body">
+        <span class="soft-chip" id="spotDetailRingChip"></span>
+        <h3 id="spotDetailTitle"></h3>
+        <p class="detail-story" id="spotDetailDesc"></p>
+
+        <div class="detail-specs-grid">
+          <div class="spec-tile">
+            <small data-i18n="sd_price">Giá vé &amp; Chi phí</small>
+            <strong id="spotSpecPrice"></strong>
+          </div>
+          <div class="spec-tile">
+            <small data-i18n="sd_hours">Giờ mở cửa</small>
+            <strong id="spotSpecHours"></strong>
+          </div>
+          <div class="spec-tile">
+            <small data-i18n="sd_travel">Từ Sân bay Long Thành</small>
+            <strong id="spotSpecTravel" class="num"></strong>
+          </div>
+          <div class="spec-tile">
+            <small data-i18n="sd_addr">Địa chỉ</small>
+            <strong id="spotSpecAddr"></strong>
+          </div>
+        </div>
+
+        <div class="modal-actions-row">
+          <a class="spot-btn-ghost modal-act-btn" id="spotDetailMapBtn" target="_blank" rel="noopener" data-i18n="btn_map">Xem bản đồ</a>
+          <button type="button" class="primary-cta modal-act-btn" id="spotDetailAskBtn" data-i18n="btn_ask_spot">Tư vấn thêm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút thông báo nổi khi đã có kết quả ở phía dưới (chạm để cuộn xuống ngay) -->
+  <button type="button" class="result-jump-fab hidden" id="resultJumpFab" aria-live="polite">
+    <span class="rj-dot" aria-hidden="true"></span>
+    <span id="resultJumpText" data-i18n="rj_ready">Đã có kết quả • Chạm để xem</span>
+    <span class="rj-arrow" aria-hidden="true">&darr;</span>
+  </button>
+
   <!-- Toast Thông Báo Nhắc Hẹn Trong Web -->
   <div class="aero-toast hidden" id="aeroToast" role="status" aria-live="polite">
     <span class="mini-svg" data-icon="bell"></span>
@@ -1031,11 +1111,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span><strong>AeroTransit DongNai AI</strong> • Team AEROTRANSIT • TP. Đồng Nai</span>
-      <span class="footer-right">
-        <a href="./aero-logo.svg" download="AeroTransit_DongNai_Logo.svg" class="footer-logo-link" data-i18n="footer_dl_logo">Tải Logo dự án (.SVG)</a>
-        <span data-i18n="footer_school">Đại học Công nghệ Đồng Nai (DNTU)</span>
-      </span>
+      <span><strong>AeroTransit DongNai</strong> • Team AEROTRANSIT • TP. Đồng Nai</span>
+      <span data-i18n="footer_school">Đại học Công nghệ Đồng Nai (DNTU)</span>
     </div>
   </footer>
 

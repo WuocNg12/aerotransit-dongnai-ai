@@ -46,9 +46,30 @@ const I18N = {
     sp_place: "Sân bay Long Thành & Thành phố Đồng Nai",
     sp_sub: "Biến giờ chờ nối chuyến thành hành trình khám phá thiên nhiên, ẩm thực và di sản bản địa.",
     sp_p1: "Lịch trình chuẩn giờ bay",
-    sp_p2: "Ống kính AI dịch ẩm thực",
+    sp_p2: "Ống kính ẩm thực & thực đơn",
     sp_p3: "Quà OCOP nhận nhanh T1",
     sp_ready: "Sẵn sàng khám phá",
+    btn_replay_intro: "Màn hình chào mừng",
+    btn_del_rem: "Xóa nhắc hẹn",
+    toast_rem_deleted: "Đã xóa nhắc hẹn trên thiết bị.",
+    rem_active_label: "Đang bật nhắc lúc {t} (mốc {target})",
+    rj_ready: "Đã có kết quả • Chạm để xem",
+    rj_plan: "Đã có lịch trình • Chạm để xem",
+    rj_lens: "Đã có kết quả phân tích • Chạm để xem",
+    ex_title: "Khám phá địa điểm & ẩm thực TP. Đồng Nai",
+    ex_desc: "Tổng hợp đầy đủ thông tin giá vé, giờ mở cửa, địa chỉ và hình ảnh thật rõ nét.",
+    ex_featured: "Nổi bật & Mới",
+    ex_eco: "Thác, Hồ & Sinh thái",
+    ex_food: "Ẩm thực & Đặc sản",
+    ex_culture: "Di sản & Làng nghề",
+    ex_all_tpl: "Tất cả ({n})",
+    ex_new_badge: "Mới",
+    sd_price: "Giá vé & Chi phí",
+    sd_hours: "Giờ mở cửa",
+    sd_travel: "Từ Sân bay Long Thành",
+    sd_addr: "Địa chỉ",
+    sd_ring_tpl: "Vành đai {r} • TP. Đồng Nai",
+    sd_travel_tpl: "{km} km (~{m} phút đi xe)",
     hi_1: "Đồng bộ giờ thật GMT+7",
     hi_2: "Dự phòng an toàn tối thiểu 60p",
     btn_set_rem: "Đặt nhắc giờ ra cửa bay",
@@ -80,10 +101,10 @@ const I18N = {
     ops_p3: "Tự khóa < 45p • Hủy miễn phí",
     btn_more_pay: "Tùy chọn thanh toán & nhận phiếu Email",
     nav_planner: "Lịch trình",
-    nav_vision: "Ống kính AI",
+    nav_vision: "Ống kính",
     nav_ocop: "Quầy OCOP",
     m_planner: "Lịch trình",
-    m_vision: "Ống kính AI",
+    m_vision: "Ống kính",
     m_ocop: "Quầy OCOP",
     pref_lang: "Ngôn ngữ",
     pref_theme: "Giao diện",
@@ -143,26 +164,26 @@ const I18N = {
     leg_buffer: "Dự phòng",
     leg_play: "Trải nghiệm",
     sec_spots: "Điểm đến đang mở cửa",
-    btn_map: "Xem bản đồ",
-    btn_ask_spot: "Hỏi AI",
+    btn_map: "Bản đồ",
+    btn_ask_spot: "Tư vấn",
     sec_timeline: "Xem chi tiết từng mốc giờ",
     chip_safe: "Dự phòng {m}p",
-    ai_title: "Trợ lý AI Hành trình",
+    ai_title: "Trợ lý Hành trình",
     ai_sub: "Hỏi chi tiết lịch trình, chi phí, đường đi",
     btn_clear_chat: "Xóa",
     qq_1: "Giá vé & giờ mở cửa các điểm này",
     qq_2: "Đi cùng gia đình lớn tuổi cần lưu ý gì?",
     qq_3: "Gửi hành lý lớn & gọi taxi tại sân bay",
-    chat_ph: "Đặt câu hỏi cụ thể cho AI...",
-    v_title: "Ống kính Ẩm thực, Thực đơn & Văn hóa AI",
-    v_desc: "Chạm chọn đặc sản hoặc chụp thực đơn để AI giải nghĩa và cảnh báo dị ứng bằng 4 ngôn ngữ.",
+    chat_ph: "Đặt câu hỏi cụ thể về lịch trình, giá vé...",
+    v_title: "Ống kính Ẩm thực, Thực đơn & Văn hóa tại Thành Phố Đồng Nai",
+    v_desc: "Chạm chọn đặc sản hoặc chụp thực đơn để xem giải nghĩa, quy đổi giá và lưu ý dị ứng bằng 4 ngôn ngữ.",
     lm_dish: "Món ăn & Dị ứng",
     lm_menu: "Dịch Thực đơn & Biển giá",
     lm_heritage: "Di sản & Làng nghề",
     v_upload: "Chụp hoặc chọn ảnh món ăn, thực đơn, gốm sứ",
-    v_upload_sub: "AI dịch 4 ngôn ngữ, kiểm tra dị ứng và tạo thẻ gọi món",
+    v_upload_sub: "Dịch 4 ngôn ngữ, kiểm tra dị ứng và tạo thẻ gọi món",
     btn_try_menu: "Thử quét mẫu Thực đơn quán TP. Đồng Nai",
-    v_analyze: "Phân tích ảnh bằng AI",
+    v_analyze: "Phân tích hình ảnh",
     v_pick: "Khám phá nhanh đặc sản & di sản",
     fl_all: "Tất cả",
     fl_food: "Ẩm thực",
@@ -176,7 +197,7 @@ const I18N = {
     mod_nopeanut: "Không đậu phộng",
     mod_price: "Báo giá trước",
     near_lbl: "Gợi ý nơi thưởng thức / tham quan gần nhất",
-    lens_ask_ph: "Hỏi AI thêm về cách ăn, giá cả, nguồn gốc...",
+    lens_ask_ph: "Hỏi thêm về cách ăn, giá cả, nguồn gốc...",
     o_title: "Quầy OCOP Nhà ga T1 • Đặt giữ trước & Nhận nhanh",
     o_desc: "Đặt giữ trước đặc sản OCOP 4 sao lưu kho sẵn tại Nhà ga T1, nhận nhanh trong 5 đến 8 phút.",
     ops_1_t: "Đơn vị vận hành chính thức",
@@ -244,11 +265,11 @@ const I18N = {
     status_ready: "Sẵn sàng nhận",
     status_cancelled_short: "Đã hủy",
     v_up_dish: "Chụp hoặc chọn ảnh món ăn đặc sản",
-    v_up_dish_sub: "AI nhận diện, giải nghĩa 4 ngôn ngữ và cảnh báo dị ứng",
+    v_up_dish_sub: "Nhận diện món ăn, giải nghĩa 4 ngôn ngữ và cảnh báo dị ứng",
     v_up_menu: "Chụp thực đơn hoặc bảng giá quán ăn",
-    v_up_menu_sub: "AI tách từng món, dịch Anh - Hàn - Nhật và quy đổi ngoại tệ",
+    v_up_menu_sub: "Tách từng món, dịch Anh - Hàn - Nhật và quy đổi ngoại tệ",
     v_up_her: "Chụp di tích, gốm sứ hoặc làng nghề",
-    v_up_her_sub: "AI kể chuyện văn hóa và gợi ý tham quan gần sân bay",
+    v_up_her_sub: "Khám phá câu chuyện văn hóa và gợi ý tham quan gần sân bay",
     v_pick_dish: "Chọn nhanh món ăn đặc sản TP. Đồng Nai",
     v_pick_menu: "Thực đơn mẫu quanh Sân bay Long Thành",
     v_pick_her: "Di sản & làng nghề tiêu biểu TP. Đồng Nai",
@@ -259,7 +280,7 @@ const I18N = {
     mt_pick_btn: "+ Chọn",
     mt_picked_btn: "Đã chọn",
     mt_best: "Gợi ý",
-    mt_empty_order: "Chạm + Chọn ở một hoặc nhiều món để AI tạo câu gọi món Tiếng Việt tự động.",
+    mt_empty_order: "Chạm + Chọn ở một hoặc nhiều món để tạo câu gọi món Tiếng Việt tự động.",
     btn_voice_playing: "Đang đọc...",
     btn_clear_cancelled: "Xóa đơn đã hủy",
     clear_cancelled_tpl: "Xóa đơn đã hủy ({n})",
@@ -279,7 +300,6 @@ const I18N = {
     qr_empty_amt: "0đ (Chọn món quà ở bên trái)",
     o_submit_qr_wait: "Tạo đơn & giữ mã thanh toán VietQR",
     o_submit_qr_paid: "Hoàn tất giữ hàng (Đã tạm ứng VietQR)",
-    footer_dl_logo: "Tải Logo dự án (.SVG)",
   },
   en: {
     splash_sub: "Smart Layover & Cultural Guide at Long Thanh Airport",
@@ -297,10 +317,10 @@ const I18N = {
     ops_p3: "Locks < 45m • Free cancel",
     btn_more_pay: "Payment options & Email receipt",
     nav_planner: "Itinerary",
-    nav_vision: "AI Lens",
+    nav_vision: "Culture Lens",
     nav_ocop: "OCOP Kiosk",
     m_planner: "Trip",
-    m_vision: "AI Lens",
+    m_vision: "Lens",
     m_ocop: "OCOP",
     pref_lang: "Language",
     pref_theme: "Appearance",
@@ -372,15 +392,36 @@ const I18N = {
     qq_2: "Any tips for seniors or children?",
     qq_3: "Left-luggage lockers & taxi fares",
     chat_ph: "Ask anything specific...",
-    v_title: "AI Culinary, Menu & Culture Lens",
-    v_desc: "Tap a local dish or snap a menu for instant 4-language translation and allergen alerts.",
+    v_title: "Culinary, Menu & Cultural Lens in Dong Nai City",
+    v_desc: "Tap a local dish or snap a menu for instant 4-language translation, currency conversion, and allergen alerts.",
+    btn_replay_intro: "Welcome screen",
+    btn_del_rem: "Delete reminder",
+    toast_rem_deleted: "Device reminder removed.",
+    rem_active_label: "Active alarm at {t} (target {target})",
+    rj_ready: "Results ready • Tap to view",
+    rj_plan: "Itinerary ready • Tap to view",
+    rj_lens: "Analysis ready • Tap to view",
+    ex_title: "Explore Dong Nai City Spots & Food",
+    ex_desc: "Verified ticket prices, opening hours, addresses, and crisp real photos.",
+    ex_featured: "Featured & New",
+    ex_eco: "Waterfalls & Lakes",
+    ex_food: "Food & Specialties",
+    ex_culture: "Heritage & Craft",
+    ex_all_tpl: "All ({n})",
+    ex_new_badge: "New",
+    sd_price: "Ticket & Cost",
+    sd_hours: "Opening Hours",
+    sd_travel: "From LTIA Airport",
+    sd_addr: "Address",
+    sd_ring_tpl: "Ring {r} • Dong Nai City",
+    sd_travel_tpl: "{km} km (~{m} min drive)",
     lm_dish: "Dish & Allergens",
     lm_menu: "Menu & Price Translator",
     lm_heritage: "Heritage & Craft",
     v_upload: "Snap or upload a dish, menu, or pottery photo",
     v_upload_sub: "Instant 4-language guide, allergen alerts & staff card",
     btn_try_menu: "Try sample Dong Nai menu scan",
-    v_analyze: "Analyze with AI",
+    v_analyze: "Analyze photo",
     v_pick: "Explore dishes & heritage",
     fl_all: "All",
     fl_food: "Food",
@@ -462,7 +503,6 @@ const I18N = {
     qr_empty_amt: "0đ (Add gifts on the left)",
     o_submit_qr_wait: "Create order with VietQR payment code",
     o_submit_qr_paid: "Complete hold (VietQR prepaid)",
-    footer_dl_logo: "Download Logo (.SVG)",
   },
   ko: {
     splash_sub: "롱탄 공항 스마트 환승 & 문화 가이드",
@@ -642,7 +682,6 @@ const I18N = {
     qr_confirmed_demo: "VietQR 확인 완료 • 우선 포장",
     o_submit_qr_wait: "VietQR 결제 코드로 예약 생성",
     o_submit_qr_paid: "예약 완료 (VietQR 결제됨)",
-    footer_dl_logo: "로고 다운로드 (.SVG)",
   },
   ja: {
     splash_sub: "ロンタン国際空港 乗り継ぎ & 文化ガイド",
@@ -822,7 +861,6 @@ const I18N = {
     qr_confirmed_demo: "VietQR確認済み • 優先梱包",
     o_submit_qr_wait: "VietQRコードを発行して予約",
     o_submit_qr_paid: "取り置き完了 (VietQR済)",
-    footer_dl_logo: "ロゴ (.SVG)",
   },
 };
 
@@ -894,6 +932,9 @@ const state = {
   activeAlarm: (() => {
     try { return JSON.parse(localStorage.getItem("aero_reminder_v8") || "null"); } catch (_) { return null; }
   })(),
+  destCat: "featured",
+  activeSpotDetail: null,
+  jumpTargetEl: null,
 };
 
 const t = (key, vars = {}) => {
@@ -1106,6 +1147,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   populatePickupCounters();
   applyStaticI18n();
   syncMenuTargetLangFromSite();
+  renderExploreCatalog();
   renderVisionSamples();
   renderOcopProducts();
   renderCart();
@@ -1176,6 +1218,55 @@ function togglePrefs(forceOpen) {
 function bindEvents() {
   document.getElementById("splashReadyBtn")?.addEventListener("click", dismissWelcomePortal);
   document.getElementById("replayIntroBtn")?.addEventListener("click", openWelcomePortal);
+  document.getElementById("mobileReplayIntroBtn")?.addEventListener("click", () => { togglePrefs(false); openWelcomePortal(); });
+  document.getElementById("resultJumpFab")?.addEventListener("click", () => {
+    const target = state.jumpTargetEl;
+    hideResultJumpFab();
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      target.classList.remove("is-spotlighted");
+      void target.offsetWidth;
+      target.classList.add("is-spotlighted");
+      setTimeout(() => target.classList.remove("is-spotlighted"), 1400);
+    }
+  });
+  window.addEventListener("scroll", () => {
+    if (!state.jumpTargetEl) return;
+    const fab = document.getElementById("resultJumpFab");
+    if (!fab || fab.classList.contains("hidden")) return;
+    const r = state.jumpTargetEl.getBoundingClientRect();
+    if (r.top <= window.innerHeight * 0.65 && r.bottom >= 80) hideResultJumpFab();
+  }, { passive: true });
+  document.getElementById("quickClearRemBtn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    clearDeviceReminder();
+  });
+  document.getElementById("deleteReminderBtn")?.addEventListener("click", clearDeviceReminder);
+  document.querySelectorAll("#destCatPills [data-dest-cat]").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      state.destCat = pill.dataset.destCat;
+      document.querySelectorAll("#destCatPills [data-dest-cat]").forEach((p) => p.classList.toggle("active", p === pill));
+      renderExploreCatalog();
+    });
+  });
+  const closeSpot = () => document.getElementById("spotDetailModal")?.classList.add("hidden");
+  document.getElementById("closeSpotModalBtn")?.addEventListener("click", closeSpot);
+  document.getElementById("spotDetailModal")?.addEventListener("click", (e) => { if (e.target.id === "spotDetailModal") closeSpot(); });
+  document.getElementById("spotDetailAskBtn")?.addEventListener("click", () => {
+    const s = state.activeSpotDetail;
+    closeSpot();
+    if (!s) return;
+    const resArea = document.getElementById("resultArea");
+    if (resArea.classList.contains("hidden")) {
+      runPlan(false).then(() => {
+        document.getElementById("conciergeCard")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        askChat(t("ask_spot_tpl", { name: loc(s.name) }));
+      });
+    } else {
+      document.getElementById("conciergeCard")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      askChat(t("ask_spot_tpl", { name: loc(s.name) }));
+    }
+  });
   document.getElementById("brandHomeLink").addEventListener("click", (e) => { e.preventDefault(); switchTab("planner"); });
   document.getElementById("jumpToOcopBtn")?.addEventListener("click", () => switchTab("ocop"));
   document.getElementById("safeRemindBtn")?.addEventListener("click", () => {
@@ -1232,6 +1323,7 @@ function bindEvents() {
       syncMenuTargetLangFromSite();
       applyStaticI18n();
       populatePickupCounters();
+      renderExploreCatalog();
       renderVisionSamples();
       renderOcopProducts();
       renderCart();
@@ -1606,6 +1698,7 @@ function setVisa(ok) {
 
 function switchTab(nextTab, instant = false) {
   if (!instant && nextTab === state.activeTab) return;
+  hideResultJumpFab();
   const current = document.querySelector(".tab-panel.active");
   const target = document.getElementById(`tab-${nextTab}`);
   if (!target) return;
@@ -1700,7 +1793,7 @@ async function runPlan(scroll = false) {
     document.getElementById("depTimeInput").value = plan.budget.next_flight_time;
     syncTimeDisplays();
     updateCutoffGuard();
-    if (scroll) resArea.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll) notifyResultReady(resArea, "rj_plan");
   } finally {
     btn.disabled = false;
     lbl.textContent = t("btn_plan");
@@ -1754,22 +1847,26 @@ function renderPlan(plan) {
       const q = encodeURIComponent(`${loc(s.name)} ${loc(s.address)}`);
       return `
       <article class="spot-card">
-        <div class="spot-photo-wrap">
+        <div class="spot-photo-wrap is-clickable" data-spot-detail="${s.id}">
           <img src="${s.image}" alt="${loc(s.name)}" loading="lazy" />
           <span class="photo-pill-tl num">${s.visit_window || ""}</span>
           <span class="photo-pill-bl num">${s.hours_label || ""}</span>
         </div>
         <div class="spot-body">
-          <h4>${loc(s.name)}</h4>
+          <h4 class="is-clickable" data-spot-detail="${s.id}">${loc(s.name)}</h4>
           <p>${loc(s.highlights)}</p>
           <div class="spot-meta-simple num">${s.distance_km} km • ${loc(s.ticket_note)}${s.phone ? ` • ${s.phone}` : ""}</div>
           <div class="spot-actions">
+            <button type="button" class="spot-btn-detail" data-spot-detail="${s.id}">${t("btn_detail")}</button>
             <a class="spot-btn-ghost" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${t("btn_map")}</a>
             <button type="button" class="spot-btn-ask" data-ask-spot="${loc(s.name)}" ${state.chatBusy ? "disabled" : ""}>${t("btn_ask_spot")}</button>
           </div>
         </div>
       </article>`;
     }).join("");
+    grid.querySelectorAll("[data-spot-detail]").forEach((el) => {
+      el.addEventListener("click", () => openSpotDetail(el.dataset.spotDetail));
+    });
     grid.querySelectorAll("[data-ask-spot]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.getElementById("conciergeCard").scrollIntoView({ behavior: "smooth", block: "center" });
@@ -1907,6 +2004,7 @@ function renderVisionSamples() {
         grid.querySelectorAll(".sample-card").forEach((x) => x.classList.remove("active"));
         btn.classList.add("active");
         await loadMenuDemo(btn.dataset.menuId);
+        notifyResultReady(document.getElementById("visionResultCard"), "rj_lens");
       });
     });
     return;
@@ -1929,6 +2027,7 @@ function renderVisionSamples() {
       grid.querySelectorAll(".sample-card").forEach((x) => x.classList.remove("active"));
       btn.classList.add("active");
       await loadVisionSample(btn.dataset.id);
+      notifyResultReady(document.getElementById("visionResultCard"), "rj_lens");
     });
   });
 }
@@ -2126,6 +2225,7 @@ async function analyzeUploadedImage() {
         } else {
           renderVisionResult({ image: state.uploadedB64, ...data });
         }
+        notifyResultReady(document.getElementById("visionResultCard"), "rj_lens");
         return;
       }
     }
@@ -2784,7 +2884,127 @@ function openReminderModal(targetHHMM, type = "return_airport", flightCode = "")
   document.getElementById("remDeviceStatus").classList.add("hidden");
   document.getElementById("remEmailResult").classList.add("hidden");
   updateReminderTimesUI();
+  syncReminderManageBox();
   document.getElementById("reminderModal").classList.remove("hidden");
+}
+
+function syncReminderManageBox() {
+  const box = document.getElementById("remActiveManageBox");
+  const txt = document.getElementById("remCurrentActiveText");
+  if (!box || !txt) return;
+  if (state.activeAlarm && !state.activeAlarm.fired) {
+    txt.textContent = t("rem_active_label", { t: state.activeAlarm.remind_time, target: state.activeAlarm.target_time || "" });
+    box.classList.remove("hidden");
+  } else {
+    box.classList.add("hidden");
+  }
+}
+
+function clearDeviceReminder() {
+  state.activeAlarm = null;
+  localStorage.removeItem("aero_reminder_v8");
+  updateActiveReminderPill();
+  syncReminderManageBox();
+  document.getElementById("remDeviceStatus")?.classList.add("hidden");
+  showAeroToast(t("toast_rem_deleted"));
+}
+
+function notifyResultReady(targetEl, labelKey = "rj_ready") {
+  if (!targetEl) return;
+  const fab = document.getElementById("resultJumpFab");
+  const txt = document.getElementById("resultJumpText");
+  if (!fab || !txt) return;
+  state.jumpTargetEl = targetEl;
+  requestAnimationFrame(() => {
+    const r = targetEl.getBoundingClientRect();
+    const outOfView = r.top > window.innerHeight * 0.62 || r.bottom < 80;
+    if (outOfView) {
+      txt.textContent = t(labelKey);
+      fab.classList.remove("hidden");
+    } else {
+      fab.classList.add("hidden");
+    }
+  });
+}
+
+function hideResultJumpFab() {
+  document.getElementById("resultJumpFab")?.classList.add("hidden");
+}
+
+function renderExploreCatalog() {
+  const grid = document.getElementById("exploreCatalogGrid");
+  const allPill = document.getElementById("destAllPill");
+  if (!grid || !state.catalog) return;
+  const all = state.catalog.destinations || [];
+  if (allPill) allPill.textContent = t("ex_all_tpl", { n: all.length });
+
+  let list = all;
+  if (state.destCat === "featured") {
+    list = all.filter((s) => s.featured_new);
+    if (list.length < 6) list = all.slice(0, 8);
+  } else if (state.destCat === "eco") {
+    list = all.filter((s) => (s.tags || []).some((x) => x === "eco" || x === "water"));
+  } else if (state.destCat === "food") {
+    list = all.filter((s) => (s.tags || []).some((x) => x === "food" || x === "cafe" || x === "night"));
+  } else if (state.destCat === "culture") {
+    list = all.filter((s) => (s.tags || []).some((x) => x === "culture" || x === "craft"));
+  }
+
+  grid.innerHTML = list.map((s) => {
+    const q = encodeURIComponent(`${loc(s.name)} ${loc(s.address)}`);
+    const hrs = s.is_24h ? "24/24" : `${s.open_time} - ${s.close_time}`;
+    return `
+      <article class="spot-card">
+        <div class="spot-photo-wrap is-clickable" data-ex-detail="${s.id}">
+          <img src="${s.image}" alt="${loc(s.name)}" loading="lazy" />
+          <span class="photo-pill-tl num">${s.distance_km} km</span>
+          <span class="photo-pill-bl num">${hrs}</span>
+          ${s.featured_new ? `<span class="spot-badge-new">${t("ex_new_badge")}</span>` : ""}
+        </div>
+        <div class="spot-body">
+          <h4 class="is-clickable" data-ex-detail="${s.id}">${loc(s.name)}</h4>
+          <p>${loc(s.highlights)}</p>
+          <div class="spot-meta-simple num">${loc(s.ticket_note)}</div>
+          <div class="spot-actions">
+            <button type="button" class="spot-btn-detail" data-ex-detail="${s.id}">${t("btn_detail")}</button>
+            <a class="spot-btn-ghost" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${t("btn_map")}</a>
+            <button type="button" class="spot-btn-ask" data-ex-ask="${s.id}">${t("btn_ask_spot")}</button>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-ex-detail]").forEach((el) => {
+    el.addEventListener("click", () => openSpotDetail(el.dataset.exDetail));
+  });
+  grid.querySelectorAll("[data-ex-ask]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const s = all.find((x) => x.id === btn.dataset.exAsk);
+      if (!s) return;
+      state.activeSpotDetail = s;
+      document.getElementById("spotDetailAskBtn")?.click();
+    });
+  });
+}
+
+function openSpotDetail(spotId) {
+  const s = (state.catalog?.destinations || []).find((x) => x.id === spotId);
+  if (!s) return;
+  state.activeSpotDetail = s;
+  const hrs = s.is_24h ? "24/24" : `${s.open_time} - ${s.close_time}`;
+  document.getElementById("spotDetailImg").src = s.image;
+  document.getElementById("spotDetailImg").alt = loc(s.name);
+  document.getElementById("spotDetailDist").textContent = `${s.distance_km} km`;
+  document.getElementById("spotDetailHoursPill").textContent = hrs;
+  document.getElementById("spotDetailRingChip").textContent = t("sd_ring_tpl", { r: s.ring || 1 });
+  document.getElementById("spotDetailTitle").textContent = loc(s.name);
+  document.getElementById("spotDetailDesc").textContent = s.detail_desc ? loc(s.detail_desc) : loc(s.highlights);
+  document.getElementById("spotSpecPrice").textContent = loc(s.ticket_note);
+  document.getElementById("spotSpecHours").textContent = s.hours_detail ? loc(s.hours_detail) : hrs;
+  document.getElementById("spotSpecTravel").textContent = t("sd_travel_tpl", { km: s.distance_km, m: s.travel_minutes_oneway });
+  document.getElementById("spotSpecAddr").textContent = loc(s.address);
+  document.getElementById("spotDetailMapBtn").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${loc(s.name)} ${loc(s.address)}`)}`;
+  document.getElementById("spotDetailModal").classList.remove("hidden");
 }
 
 function updateReminderTimesUI() {
@@ -2842,6 +3062,7 @@ async function activateDeviceAlarm() {
   };
   localStorage.setItem("aero_reminder_v8", JSON.stringify(state.activeAlarm));
   updateActiveReminderPill();
+  syncReminderManageBox();
   playAirportChime();
   const st = document.getElementById("remDeviceStatus");
   st.textContent = t("rem_active_msg", { t: fireHHMM });
