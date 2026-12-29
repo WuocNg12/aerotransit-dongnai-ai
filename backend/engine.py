@@ -77,8 +77,8 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
         "vi": {
             "in_1_t": "Thư giãn và khám phá văn hóa Đồng Nai tại sảnh",
             "in_1_d": "Mở mục Ống kính Ẩm thực AI để đọc câu chuyện món ăn, làng nghề bằng 4 ngôn ngữ.",
-            "in_2_t": "Đặt đặc sản OCOP giao tận cổng chờ bay",
-            "in_2_d": "Bưởi Tân Triều, hạt điều rang muối, gốm Biên Hòa mini chuẩn xách tay, giao trong 15 đến 25 phút.",
+            "in_2_t": "Đặt giữ quà OCOP nhận nhanh tại Ki-ốt Nhà ga T1",
+            "in_2_d": "Bưởi Tân Triều, hạt điều rang muối, gốm Biên Hòa mini lưu kho sẵn trong T1, bọc túi an ninh STEBs trong 5 đến 8 phút (tự khóa đơn trước giờ bay 45 phút).",
             "in_3_t": "Có mặt tại cửa ra máy bay",
             "in_3_d": "Thảnh thơi lên chuyến bay kế tiếp với sự an tâm trọn vẹn.",
             "r_imm_t": "Bắt đầu hành trình tại Sân bay Long Thành",
@@ -103,8 +103,8 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
         "en": {
             "in_1_t": "Unwind with Dong Nai stories inside the terminal",
             "in_1_d": "Open AI Lens to explore local dishes and ceramics in 4 languages.",
-            "in_2_t": "Order OCOP gifts straight to your boarding gate",
-            "in_2_d": "Pomelo, roasted cashews, mini ceramics, and dried fruit delivered in 15 to 25 minutes.",
+            "in_2_t": "Reserve OCOP gifts at Terminal 1 Click & Collect Kiosk",
+            "in_2_d": "In-terminal stock sealed in STEBs security bags within 5 to 8 minutes. Auto-locks 45 minutes before departure with 100% free cancellation.",
             "in_3_t": "Arrive comfortably at your boarding gate",
             "in_3_d": "Board your onward flight relaxed with zero delay risk.",
             "r_imm_t": "Depart procedures at Long Thanh Airport",
@@ -129,8 +129,8 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
         "ko": {
             "in_1_t": "터미널에서 동나이 문화 스토리 즐기기",
             "in_1_d": "AI 렌즈로 현지 음식과 도자기 이야기를 4개 국어로 만나보세요.",
-            "in_2_t": "탑승구로 OCOP 특산품 바로 주문하기",
-            "in_2_d": "자몽, 캐슈넛, 미니 도자기, 건과일을 15~25분 내로 받아보세요.",
+            "in_2_t": "T1 터미널 OCOP 키오스크 사전 예약 및 빠른 수령",
+            "in_2_d": "터미널 내 재고를 5~8분 내 STEBs 보안 봉투로 포장해 드립니다. 출발 45분 전 자동 마감, 변경 시 무료 취소.",
             "in_3_t": "여유롭게 탑승구 도착하기",
             "in_3_d": "지연 걱정 없이 편안하게 다음 항공편에 탑승하세요.",
             "r_imm_t": "롱탄 공항 수속 진행",
@@ -155,8 +155,8 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
         "ja": {
             "in_1_t": "ターミナル内でドンナイ文化ストーリーを満喫",
             "in_1_d": "AIレンズで郷土料理や陶器の物語を4言語で閲覧できます。",
-            "in_2_t": "OCOP名産品を搭乗ゲートへお届け注文",
-            "in_2_d": "ポメロ、カシューナッツ、陶器、ドライフルーツを15〜25分でお届けします。",
+            "in_2_t": "T1ターミナル OCOPキオスク事前取り置き受取",
+            "in_2_d": "ターミナル内在庫を5〜8分でSTEBs保安袋に封入します。出発45分前に自動締切、変更時は無料キャンセル。",
             "in_3_t": "ゆとりを持って搭乗ゲートに到着",
             "in_3_d": "遅延の心配なく安心して次のフライトへご搭乗いただけます。",
             "r_imm_t": "ロンタン空港出発手続き",

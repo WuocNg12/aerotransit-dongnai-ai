@@ -1,19 +1,20 @@
 # -*- coding: utf-8 -*-
 """
-Máy chủ FastAPI v4.0 cho AeroTransit DongNai AI (Đội AEROTRANSIT, DNTU).
-Tích hợp Gemini 4 Neon (thinkingLevel: low), đồng hồ thực tế GMT+7 và AI Concierge đa lượt.
+Máy chủ FastAPI v5.0 cho AeroTransit DongNai AI (Đội AEROTRANSIT, DNTU).
+Tích hợp Ống kính Đa phương thức (Món ăn, Dịch Thực đơn, Di sản)
+và Quầy OCOP Nhà ga T1 Click & Collect với khóa an toàn < 45 phút trước giờ bay.
 """
 
 from __future__ import annotations
 
 import random
 import string
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from zoneinfo import ZoneInfo
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -33,8 +34,8 @@ VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 
 app = FastAPI(
     title="AeroTransit DongNai AI",
-    description="Trợ lý hành trình quá cảnh thông minh cho Cảng HKQT Long Thành",
-    version="4.0.0",
+    description="Trợ lý quá cảnh thông minh và Ống kính Ẩm thực/Văn hóa AI tại Cảng HKQT Long Thành",
+    version="5.0.0",
 )
 
 app.add_middleware(
@@ -61,6 +62,7 @@ class VisionRequest(BaseModel):
     image_base64: Optional[str] = Field(default=None)
     mime_type: str = Field(default="image/jpeg")
     language: str = Field(default="vi")
+    mode: str = Field(default="dish")
 
 
 class ChatRequest(BaseModel):
@@ -81,17 +83,28 @@ class OcopOrderItem(BaseModel):
 
 
 class OcopOrderRequest(BaseModel):
-    gate: str = Field(default="A08")
+    pickup_point: str = Field(default="intl-t1")
+    departure_time: str = Field(default="22:00")
+    current_time: Optional[str] = Field(default=None)
     passenger_name: str = Field(default="Transit Guest")
     flight_code: str = Field(default="VN128")
     items: List[OcopOrderItem]
+
+
+def _minutes_until(now_hhmm: str, dep_hhmm: str) -> int:
+    nh, nm = [int(x) for x in now_hhmm.split(":", 1)]
+    dh, dm = [int(x) for x in dep_hhmm.split(":", 1)]
+    diff = (dh * 60 + dm) - (nh * 60 + nm)
+    if diff < -180:
+        diff += 1440
+    return diff
 
 
 @app.get("/api/health")
 async def health_check():
     return {
         "status": "ok",
-        "version": "4.0.0",
+        "version": "5.0.0",
         "ai_configured": bool(_get_api_key()),
         "primary_model": PRIMARY_MODEL,
         "server_time_vn": datetime.now(VN_TZ).strftime("%H:%M:%S"),
@@ -135,6 +148,7 @@ async def analyze_vision(req: VisionRequest):
         image_base64=req.image_base64,
         mime_type=req.mime_type,
         language=req.language,
+        mode=req.mode,
     )
 
 
@@ -157,10 +171,23 @@ async def chat_with_assistant(req: ChatRequest):
 
 @app.post("/api/ocop-order")
 async def create_ocop_order(req: OcopOrderRequest):
+    now_hhmm = req.current_time or datetime.now(VN_TZ).strftime("%H:%M")
+    try:
+        mins_left = _minutes_until(now_hhmm, req.departure_time)
+    except Exception:
+        mins_left = 120
+
+    if mins_left < 45:
+        raise HTTPException(
+            status_code=400,
+            detail="Chuyến bay còn dưới 45 phút trước giờ cất cánh. Hệ thống tự khóa đặt giữ để bảo đảm an toàn giờ lên tàu bay.",
+        )
+
     catalog = load_catalog()
     product_map = {p["id"]: p for p in catalog["ocop_products"]}
+    counter_map = {c["id"]: c["name"]["vi"] for c in catalog.get("pickup_counters", [])}
     total_vnd = 0
-    max_delivery = 15
+    prep_minutes = 5
     items_out = []
     for item in req.items:
         p = product_map.get(item.product_id)
@@ -168,18 +195,25 @@ async def create_ocop_order(req: OcopOrderRequest):
             continue
         sub = p["price_vnd"] * item.quantity
         total_vnd += sub
-        max_delivery = max(max_delivery, p["delivery_minutes"])
+        prep_minutes = max(prep_minutes, p.get("prep_minutes", 8))
         items_out.append({"name": p["name"]["vi"], "quantity": item.quantity, "subtotal_vnd": sub})
 
+    dep_dt = datetime.strptime(req.departure_time, "%H:%M")
+    pickup_deadline = (dep_dt - timedelta(minutes=35)).strftime("%H:%M")
     suffix = "".join(random.choices(string.digits, k=4))
     return {
-        "order_code": f"LTIA-{suffix}",
-        "gate": req.gate,
+        "order_code": f"T1-OCOP-{suffix}",
+        "pickup_point": counter_map.get(req.pickup_point, req.pickup_point),
         "flight_code": req.flight_code,
         "passenger_name": req.passenger_name,
-        "estimated_delivery_minutes": max_delivery,
+        "departure_time": req.departure_time,
+        "minutes_until_departure": mins_left,
+        "prep_minutes": prep_minutes,
+        "pickup_deadline": pickup_deadline,
         "total_vnd": total_vnd,
         "total_usd": round(total_vnd / 25000.0, 2),
+        "operator": "Quầy Liên kết Trung tâm Xúc tiến Du lịch & OCOP Đồng Nai (Nhà ga T1 LTIA)",
+        "policy_note": "Thanh toán QR khi nhận tại Ki-ốt. Miễn phí hủy hoặc hoàn tự động 100% nếu đổi cổng bay hoặc lên máy bay sớm.",
         "items": items_out,
     }
 

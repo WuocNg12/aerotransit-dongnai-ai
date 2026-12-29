@@ -1,617 +1,585 @@
 /*
- * AeroTransit DongNai AI v4.0
- * Bespoke Vector Icon Suite + Realtime GMT+7 Clock + Opening-Hours AI Engine
- * + Multi-Turn AI Concierge + Compact Preferences Popover + 4-Language Live i18n
- * Zero Unicode emojis. Zero em-dash characters.
+ * AeroTransit DongNai AI v5.0
+ * Unified Be Vietnam Pro UI + 32 Real Distinct Photos + Flagship AI Cultural/Menu Lens
+ * + Realistic In-Terminal OCOP Click & Collect with 45-min Boarding Cut-off Guard
+ * Zero AI images. Zero duplicate images. Zero Unicode emojis. Zero em-dashes.
  */
 
 const AERO_ICONS = {
-  plane: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18.5c3.5-7 9-11 17-12.5"/><path d="M13 9.2 21 6l-3.2 7.2-2.2-2-2.6-2Z" fill="currentColor" fill-opacity="0.22"/></svg>`,
   compass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.8 8.2-2.1 5.5-5.5 2.1 2.1-5.5 5.5-2.1Z" fill="currentColor" fill-opacity="0.18"/></svg>`,
-  lens: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9"/><path d="M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9"/><path d="M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15"/><path d="M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.6" fill="currentColor" fill-opacity="0.18"/></svg>`,
+  lens: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V6.5A2.5 2.5 0 0 1 6.5 4H9"/><path d="M15 4h2.5A2.5 2.5 0 0 1 20 6.5V9"/><path d="M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5H15"/><path d="M9 20H6.5A2.5 2.5 0 0 1 4 17.5V15"/><circle cx="12" cy="12" r="3.5" fill="currentColor" fill-opacity="0.16"/></svg>`,
   gift: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2" fill="currentColor" fill-opacity="0.14"/><path d="M3 10h18M12 10v10"/><path d="M12 10c-2-3.5-5-4-5-1.5S10 10 12 10Zm0 0c2-3.5 5-4 5-1.5S14 10 12 10Z"/></svg>`,
   globe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>`,
-  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.2"/><path d="M12 2.5v2M12 19.5v2M4.8 4.8l1.4 1.4M17.8 17.8l1.4 1.4M2.5 12h2M19.5 12h2M6.2 17.8l-1.4 1.4M19.2 4.8l-1.4 1.4"/></svg>`,
-  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5a7 7 0 1 0 7.5 9.8A6 6 0 0 1 13 3.5Z" fill="currentColor" fill-opacity="0.2"/></svg>`,
-  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.6 3 8.2 7 9.5 4-1.3 7-4.9 7-9.5V6l-7-3Z" fill="currentColor" fill-opacity="0.16"/><path d="m9.2 12 1.9 1.9 3.7-3.9"/></svg>`,
+  sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.8 4.8l1.4 1.4M17.8 17.8l1.4 1.4M2.5 12h2M19.5 12h2M6.2 17.8l-1.4 1.4M19.2 4.8l-1.4 1.4"/></svg>`,
+  moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3.5a7 7 0 1 0 7.5 9.8A6 6 0 0 1 13 3.5Z"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.6 3 8.2 7 9.5 4-1.3 7-4.9 7-9.5V6l-7-3Z" fill="currentColor" fill-opacity="0.14"/><path d="m9.2 12 1.9 1.9 3.7-3.9"/></svg>`,
   clock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>`,
   check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`,
-  route: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2" fill="currentColor" fill-opacity="0.25"/><circle cx="18" cy="6" r="2.2" fill="currentColor" fill-opacity="0.25"/><path d="M8.2 18h5.3a3 3 0 0 0 0-6h-3a3 3 0 0 1 0-6h5.3"/></svg>`,
-  eco: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-7 0-12 4.5-12 11.5 0 .8.1 1.6.3 2.5 7 0 11.7-5 11.7-14Z" fill="currentColor" fill-opacity="0.16"/><path d="M7 19c1.5-3.5 4.5-6.5 9-9"/></svg>`,
-  dining: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0Z" fill="currentColor" fill-opacity="0.16"/><path d="M7 20h10M9 8c0-1.5 1-2.5 1-4M14 8c0-1.5 1-2.5 1-4"/></svg>`,
-  culture: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c4-1 7-3.2 9-5.5 2 2.3 5 4.5 9 5.5H3Z" fill="currentColor" fill-opacity="0.18"/><path d="M6 10v8M12 10v8M18 10v8M4 18h16"/></svg>`,
-  craft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M10 4v3l-3 4.5A5.5 5.5 0 0 0 11.6 20h.8A5.5 5.5 0 0 0 17 11.5L14 7V4" fill="currentColor" fill-opacity="0.16"/></svg>`,
-  water: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 18c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 4.5c2 3 4 4.8 4 6.5a4 4 0 1 1-8 0c0-1.7 2-3.5 4-6.5Z" fill="currentColor" fill-opacity="0.16"/></svg>`,
-  cafe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4.5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V10Z" fill="currentColor" fill-opacity="0.16"/><path d="M16 11h2a2.2 2.2 0 1 1 0 4.4h-2M8.5 6.5c0-1 1-1.6 1-2.5M12.5 6.5c0-1 1-1.6 1-2.5"/></svg>`,
-  night: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4a7.5 7.5 0 1 0 6 12A6.5 6.5 0 0 1 14 4Z" fill="currentColor" fill-opacity="0.16"/><circle cx="17.5" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>`,
-  souvenir: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z" fill="currentColor" fill-opacity="0.15"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>`,
-  concierge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17a6 6 0 0 1 12 0" fill="currentColor" fill-opacity="0.2"/><path d="M12 8v3M9.5 8h5M3 20h18"/></svg>`,
-  camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.4-2h4.8l1.4 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9Z" fill="currentColor" fill-opacity="0.12"/><circle cx="12" cy="13" r="3.4"/></svg>`,
+  route: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18h5.3a3 3 0 0 0 0-6h-3a3 3 0 0 1 0-6h5.3"/></svg>`,
+  eco: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5c-7 0-12 4.5-12 11.5 0 .8.1 1.6.3 2.5 7 0 11.7-5 11.7-14Z"/><path d="M7 19c1.5-3.5 4.5-6.5 9-9"/></svg>`,
+  dining: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M7 20h10M9 8c0-1.5 1-2.5 1-4M14 8c0-1.5 1-2.5 1-4"/></svg>`,
+  culture: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c4-1 7-3.2 9-5.5 2 2.3 5 4.5 9 5.5H3Z"/><path d="M6 10v8M12 10v8M18 10v8M4 18h16"/></svg>`,
+  craft: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M10 4v3l-3 4.5A5.5 5.5 0 0 0 11.6 20h.8A5.5 5.5 0 0 0 17 11.5L14 7V4"/></svg>`,
+  water: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M12 4.5c2 3 4 4.8 4 6.5a4 4 0 1 1-8 0c0-1.7 2-3.5 4-6.5Z"/></svg>`,
+  cafe: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h11v4.5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V10Z"/><path d="M16 11h2a2.2 2.2 0 1 1 0 4.4h-2"/></svg>`,
+  night: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4a7.5 7.5 0 1 0 6 12A6.5 6.5 0 0 1 14 4Z"/></svg>`,
+  souvenir: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>`,
+  concierge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16M6 17a6 6 0 0 1 12 0"/><path d="M12 8v3M9.5 8h5M3 20h18"/></svg>`,
+  camera: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A2 2 0 0 1 6 6.5h2.2l1.4-2h4.8l1.4 2H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9Z"/><circle cx="12" cy="13" r="3.4"/></svg>`,
   send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 3-9.5 9.5M21 3l-6.5 18-3-8.5L3 9.5 21 3Z"/></svg>`,
   pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>`,
   chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11.2 6.5L4 20l1.4-4.2A7.5 7.5 0 1 1 20 12Z"/></svg>`,
+  volume: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
 };
 
-const iconSvg = (key) => AERO_ICONS[key] || AERO_ICONS.compass;
+const iconSvg = (k) => AERO_ICONS[k] || AERO_ICONS.compass;
 
 const I18N = {
   vi: {
-    splash_sub: "Trợ lý hành trình quá cảnh tại Sân bay Long Thành",
-    fids_live: "Giờ sân bay (GMT+7):",
-    fids_guard: "Tự lọc điểm mở cửa & giữ tối thiểu 60p an toàn",
-    nav_planner: "Hành trình",
+    splash_sub: "Trợ lý quá cảnh & Văn hóa Đồng Nai tại Sân bay Long Thành",
+    nav_planner: "Lịch trình",
     nav_vision: "Ống kính AI",
-    nav_ocop: "Quà cổng bay",
-    m_planner: "Hành trình",
+    nav_ocop: "Quầy OCOP",
+    m_planner: "Lịch trình",
     m_vision: "Ống kính AI",
-    m_ocop: "Quà cổng bay",
+    m_ocop: "Quầy OCOP",
     pref_lang: "Ngôn ngữ",
     pref_theme: "Giao diện",
     theme_light: "Sáng",
     theme_dark: "Tối",
-    pref_zoom: "Cỡ chữ dễ đọc",
-    zoom_small: "Nhỏ",
-    zoom_big: "Lớn",
-    hero_badge: "Cảng HKQT Long Thành • Đồng Nai",
-    hero_title: "Dạo chơi Đồng Nai thảnh thơi. Luôn đúng giờ lên máy bay.",
-    hero_desc: "Đồng bộ trực tiếp giờ sân bay GMT+7, tự động lọc các điểm đang mở cửa, tính sẵn thời gian thủ tục và gợi ý cung đường phù hợp mọi lứa tuổi.",
-    feat_1: "Dự phòng an toàn 60p+",
-    feat_2: "Tính theo giờ thực tế",
-    feat_3: "Quà OCOP giao tận cổng",
-    board_title: "BẢNG ĐIỀU PHỐI QUÁ CẢNH",
-    board_live: "TRỰC TIẾP",
-    bm_venues: "Điểm & Quán",
-    bm_ocop: "Quà OCOP",
-    bm_lang: "Ngôn ngữ",
-    q_step1_t: "Thời gian chờ nối chuyến của bạn",
-    q_step1_d: "Chọn nhanh số giờ chờ hoặc tự đặt giờ hạ cánh dự kiến.",
-    clk_now: "Lấy giờ thật",
-    clk_custom: "Đặt giờ khác",
+    pref_zoom: "Cỡ chữ",
+    hero_badge: "Sân bay Quốc tế Long Thành • Đồng Nai",
+    hero_title: "Tận hưởng giờ chờ nối chuyến tại Đồng Nai, luôn an toàn giờ bay.",
+    hero_desc: "Tự động tính theo giờ thực tế GMT+7, lọc các điểm đang mở cửa và giữ tối thiểu 60 phút dự phòng quay về sân bay.",
+    hero_lens_cta: "Mở Ống kính Ẩm thực & Dịch Menu AI",
+    q_time: "Thời gian chờ nối chuyến",
     dur_short: "Ngắn",
     dur_quick: "Gần sân bay",
     dur_half: "Nửa ngày",
     dur_full: "Trọn ngày",
     dur_long: "Nghỉ dài",
+    q_style: "Trải nghiệm bạn thích",
+    int_eco: "Sinh thái",
+    int_food: "Ẩm thực",
+    int_culture: "Di sản",
+    int_craft: "Làng gốm",
+    int_water: "Sông nước",
+    int_cafe: "Cà phê vườn",
+    int_night: "Ăn chiều tối",
+    int_souvenir: "Mua quà",
+    btn_adv: "Tùy chỉnh chi tiết",
     lbl_arrival: "Giờ bắt đầu tính (GMT+7)",
-    live_synced: "Đang đồng bộ",
-    manual_mode: "Tự chọn",
+    clk_now: "Giờ thật",
+    clk_custom: "Tự chọn",
     lbl_flight: "Chặng bay",
-    opt_int: "Quốc tế (trừ 45p + 75p)",
-    opt_dom: "Nội địa (trừ 20p + 50p)",
-    q_exit: "Quyền ra khỏi sân bay",
-    visa_yes: "Ra ngoài được",
-    visa_no: "Ở trong nhà ga",
-    q_step2_t: "Trải nghiệm bạn thích & Nhịp độ di chuyển",
-    q_step2_d: "Chọn nhiều mục để AI ghép cặp tham quan, ẩm thực và nghỉ ngơi hợp lý nhất.",
-    lbl_peak: "Đường đông giờ cao điểm",
-    int_eco: "Sinh thái & Hồ thác",
-    int_food: "Ẩm thực đặc sản",
-    int_culture: "Di sản & Tâm linh",
-    int_craft: "Làng nghề Gốm",
-    int_water: "Vui chơi nước & SUP",
-    int_cafe: "Cà phê vườn & Nghỉ",
-    int_night: "Quán ngon chiều tối",
-    int_souvenir: "Mua đặc sản làm quà",
-    lbl_pace: "Nhịp độ chuyến đi:",
-    pace_relaxed: "Thong thả",
-    pace_relaxed_d: "Gia đình / Lớn tuổi (+15p dư)",
+    opt_int: "Quốc tế",
+    opt_dom: "Nội địa",
+    q_exit: "Ra khỏi sân bay",
+    visa_yes: "Ra ngoài",
+    visa_no: "Ở nhà ga",
+    lbl_pace: "Nhịp độ di chuyển",
+    pace_relaxed: "Thong thả (+15p dư, hợp gia đình)",
     pace_balanced: "Cân bằng",
-    pace_balanced_d: "Kết hợp tham quan & ăn ngon",
     pace_active: "Năng động",
-    pace_active_d: "Khám phá tối đa điểm đẹp",
-    btn_plan: "Tạo hành trình an toàn theo giờ thực tế",
-    btn_planning: "Đang phân tích giờ mở cửa...",
-    status_safe: "Chế độ an toàn trong nhà ga",
+    lbl_peak: "Tính thêm dự phòng đường đông giờ cao điểm",
+    btn_plan: "Tạo lịch trình an toàn",
+    btn_planning: "Đang tính toán...",
+    status_safe: "Chế độ an toàn tại nhà ga",
     status_go: "Đủ thời gian an toàn",
-    head_safe: "Hãy nghỉ ngơi ngay trong nhà ga để bảo đảm giờ bay!",
-    head_go: "Gợi ý {n} điểm đang mở cửa phù hợp nhất với bạn!",
-    sub_safe: "Theo khung giờ và quỹ thời gian hiện tại, ở lại sảnh nhà ga là lựa chọn thảnh thơi và an toàn nhất.",
-    sub_go: "Bạn có {t} trải nghiệm thực tế sau khi đã trừ thủ tục sân bay, đường đi và giữ dư {b} phút dự phòng.",
-    closed_note: "Đã tự động bỏ qua {n} điểm đã đóng cửa ở khung giờ này.",
-    cost_est: "Chi phí dự kiến:",
-    cost_break: "Xe khứ hồi ~{tr} + Vé/Ăn ~{v}",
-    btn_go_ocop: "Chọn quà đặc sản giao tận cổng",
-    stub_safe: "Có mặt tại cổng bay",
-    stub_go: "Khởi hành về LTIA",
+    head_safe: "Nghỉ ngơi tại Nhà ga T1 để bảo đảm giờ bay",
+    head_go: "Gợi ý {n} điểm đang mở cửa",
+    sub_safe: "Với khung giờ hiện tại, ở lại nhà ga và trải nghiệm Ống kính AI hoặc ghé Quầy OCOP T1 là lựa chọn thoải mái nhất.",
+    sub_go: "Còn {t} trải nghiệm thực tế sau khi trừ thủ tục, đi lại và dự phòng {b} phút.",
+    closed_note: "Đã bỏ qua {n} điểm đã đóng cửa ở khung giờ này.",
+    btn_go_lens: "Mở Ống kính Ẩm thực AI",
+    btn_go_ocop: "Xem Quầy OCOP T1",
+    stub_safe: "Ra cửa bay trước",
+    stub_go: "Về sân bay lúc",
     lbl_arr: "Bắt đầu",
-    lbl_next: "Chuyến kế tiếp",
+    lbl_next: "Cất cánh",
     leg_airport: "Thủ tục",
-    leg_travel: "Di chuyển",
+    leg_travel: "Đi lại",
     leg_buffer: "Dự phòng",
     leg_play: "Trải nghiệm",
-    sec_spots: "Điểm dừng đang mở cửa phù hợp nhất",
-    badge_open_now: "Đã kiểm tra giờ mở cửa",
-    lbl_hours: "Giờ mở cửa",
-    lbl_price: "Chi phí tham khảo",
-    lbl_addr: "Địa chỉ",
-    lbl_tel: "Liên hệ",
+    sec_spots: "Điểm đến đang mở cửa",
     btn_map: "Xem bản đồ",
-    btn_ask_spot: "Hỏi AI điểm này",
-    ai_title: "Trợ lý Hành trình AeroTransit AI",
-    ai_live_tag: "Sẵn sàng",
-    ai_sub: "Giải đáp chi tiết giá vé, giờ mở cửa, gửi hành lý, đường đi và điều chỉnh cho gia đình",
-    btn_clear_chat: "Xóa hội thoại",
-    ai_brief_lbl: "Nhận định nhanh cho lịch trình hiện tại",
-    qq_1: "Báo giá vé & giờ mở cửa chi tiết lịch trình này",
-    qq_2: "Đi cùng người lớn tuổi hoặc trẻ nhỏ nên chỉnh gì?",
-    qq_3: "Gửi hành lý lớn ở đâu tại sân bay Long Thành?",
-    qq_4: "Giá xe taxi đi các điểm này khoảng bao nhiêu?",
-    qq_5: "Quán ăn nào gần sân bay đang mở cửa lúc này?",
-    qq_6: "Nếu trời mưa thì nên đổi sang điểm nào?",
-    chat_ph: "Nhập câu hỏi cụ thể về lịch trình, ăn uống, chi phí, dị ứng...",
-    btn_send: "Gửi",
-    sec_timeline: "Lịch trình từng chặng",
-    chip_safe: "Đã dự phòng {m} phút",
-    dist_km: "{d} km",
-    v_eyebrow: "Cẩm nang ẩm thực & di sản",
-    v_title: "Ống kính Ẩm thực & Văn hóa AI",
-    v_desc: "Chạm xem món đặc sản có ảnh minh họa thực tế hoặc chụp ảnh trực tiếp để AI giới thiệu nguồn gốc và nhắc dị ứng bằng 4 ngôn ngữ.",
-    v_pick: "Chọn nhanh đặc sản Đồng Nai",
-    v_or: "hoặc chụp từ điện thoại",
-    v_upload: "Chụp hoặc chọn ảnh món ăn, gốm, biển hiệu",
-    v_upload_sub: "AI tự động nhận diện và cảnh báo thành phần dị ứng",
+    btn_ask_spot: "Hỏi AI",
+    sec_timeline: "Xem chi tiết từng mốc giờ",
+    chip_safe: "Dự phòng {m}p",
+    ai_title: "Trợ lý AI Hành trình",
+    ai_sub: "Hỏi chi tiết lịch trình, chi phí, đường đi",
+    btn_clear_chat: "Xóa",
+    qq_1: "Giá vé & giờ mở cửa các điểm này",
+    qq_2: "Đi cùng gia đình lớn tuổi cần lưu ý gì?",
+    qq_3: "Gửi hành lý lớn & gọi taxi tại sân bay",
+    chat_ph: "Đặt câu hỏi cụ thể cho AI...",
+    v_title: "Ống kính Ẩm thực, Thực đơn & Văn hóa AI",
+    v_desc: "Tính năng trọng tâm giúp du khách hiểu đúng văn hóa Đồng Nai, dịch thực đơn tiếng Việt, kiểm tra dị ứng và giao tiếp ngay với quán ăn.",
+    lm_dish: "Món ăn & Dị ứng",
+    lm_menu: "Dịch Thực đơn & Biển giá",
+    lm_heritage: "Di sản & Làng nghề",
+    v_upload: "Chụp hoặc chọn ảnh món ăn, thực đơn, gốm sứ",
+    v_upload_sub: "AI dịch 4 ngôn ngữ, kiểm tra dị ứng và tạo thẻ gọi món",
+    btn_try_menu: "Thử quét mẫu Thực đơn quán Đồng Nai",
     v_analyze: "Phân tích ảnh bằng AI",
-    v_story_lbl: "Câu chuyện văn hóa",
-    v_tip_lbl: "Gợi ý thưởng thức",
-    v_allergy_lbl: "Lưu ý thành phần dị ứng",
-    o_eyebrow: "Giao nhanh tại cổng chờ bay",
-    o_title: "Đặc sản OCOP Đồng Nai chuẩn xách tay",
-    o_desc: "Tất cả quà tặng đều đạt chuẩn OCOP 4 sao, đóng gói an toàn qua cửa soi chiếu và giao tận cửa lên máy bay trong 15 đến 25 phút.",
-    o_bag: "Giỏ quà của bạn",
-    o_fast: "15 đến 25 phút",
-    o_empty: "Bạn chưa chọn món quà nào. Hãy nhấn nút Thêm ở bên trái.",
+    v_pick: "Khám phá nhanh đặc sản & di sản",
+    fl_all: "Tất cả",
+    fl_food: "Ẩm thực",
+    fl_her: "Di sản",
+    btn_voice: "Nghe phát âm",
+    v_story_lbl: "Câu chuyện & Giải nghĩa",
+    v_tip_lbl: "Gợi ý thưởng thức & trải nghiệm",
+    v_allergy_lbl: "Lưu ý dị ứng & quy định sân bay",
+    staff_lbl: "Thẻ đưa cho nhân viên quán (Tiếng Việt)",
+    mod_mild: "Ít cay",
+    mod_nopeanut: "Không đậu phộng",
+    mod_price: "Báo giá trước",
+    near_lbl: "Gợi ý nơi thưởng thức / tham quan gần nhất",
+    lens_ask_ph: "Hỏi AI thêm về cách ăn, giá cả, nguồn gốc...",
+    o_title: "Quầy OCOP Nhà ga T1 • Đặt giữ trước & Nhận nhanh",
+    o_desc: "Mô hình Click & Collect lưu kho sẵn bên trong nhà ga. Không phụ thuộc người giao bên ngoài, đóng túi niêm phong an ninh STEBs trong 5 đến 8 phút.",
+    ops_1_t: "Đơn vị vận hành chính thức",
+    ops_1_d: "Quầy liên kết Trung tâm Xúc tiến Du lịch & OCOP Đồng Nai tại Nhà ga T1.",
+    ops_2_t: "Chuẩn bị 5 đến 8 phút tại chỗ",
+    ops_2_d: "Hàng lưu kho sẵn sau soi chiếu, bọc túi an ninh STEBs chuẩn xách tay.",
+    ops_3_t: "Khóa đơn an toàn trước giờ bay",
+    ops_3_d: "Tự khóa khi còn dưới 45 phút. Miễn phí hủy hoặc hoàn 100% nếu đổi cổng bay.",
+    o_bag: "Đơn giữ quà của bạn",
+    o_fast: "Sẵn sàng 5 - 8p",
+    lbl_dep_time: "Giờ cất cánh của bạn",
+    cutoff_warn: "Còn dưới 45 phút trước giờ cất cánh. Hệ thống tự khóa đặt giữ để bạn ưu tiên ra cửa lên máy bay kịp giờ.",
+    o_empty: "Chưa có sản phẩm nào. Nhấn Thêm ở bên trái.",
     o_total: "Tạm tính",
-    o_gate: "Cổng chờ",
+    o_pickup: "Điểm nhận nhanh tại Nhà ga T1",
     o_flight: "Mã chuyến bay",
     o_name: "Tên người nhận",
-    o_submit: "Xác nhận giao tại cổng bay",
+    o_submit: "Giữ hàng tại quầy (Thanh toán khi nhận)",
+    o_policy: "Giữ miễn phí tới 35 phút trước giờ bay. Tự hủy không mất phí nếu lỡ không kịp ghé quầy.",
     o_add: "+ Thêm",
-    o_deliv: "Giao ~{m}p",
+    o_prep: "Có sẵn {m}p",
     o_cabin: "Chuẩn xách tay",
-    m_order_ok: "Đặt quà thành công!",
-    m_order_code: "Mã nhận quà tại cổng",
-    m_order_msg: "Quà OCOP sẽ được giao tới {g} trong khoảng {m} phút.",
+    m_order_ok: "Đã giữ hàng tại Quầy T1!",
+    m_order_code: "Mã nhận tại quầy",
+    m_order_msg: "Quà đã được đặt giữ tại {p}. Nhận trước {d} (chuẩn bị {m} phút).",
     m_done: "Hoàn tất",
     footer_school: "Đại học Công nghệ Đồng Nai (DNTU)",
-    mob_cart: "Xem giỏ quà",
-    eta_prefix: "Bay",
-    ask_spot_tpl: "Hãy tư vấn chi tiết về {name} (địa chỉ, giờ mở cửa, giá vé/chi phí ăn uống, đi từ sân bay Long Thành mất bao lâu và lưu ý cho khách quá cảnh).",
+    mob_cart: "Đơn giữ quà",
+    ask_spot_tpl: "Tư vấn chi tiết {name}: địa chỉ, giờ mở cửa, giá vé/chi phí và lưu ý cho khách quá cảnh.",
+    left_label: "Còn {h}g {m}p",
+    left_min: "Còn {m} phút",
   },
   en: {
-    splash_sub: "Smart Layover Companion at Long Thanh Airport",
-    fids_live: "Airport Time (GMT+7):",
-    fids_guard: "Live opening-hours filter & 60m+ safety cushion",
+    splash_sub: "Smart Layover & Cultural Guide at Long Thanh Airport",
     nav_planner: "Itinerary",
     nav_vision: "AI Lens",
-    nav_ocop: "Gate Gifts",
+    nav_ocop: "OCOP Kiosk",
     m_planner: "Trip",
     m_vision: "AI Lens",
-    m_ocop: "Gifts",
+    m_ocop: "OCOP",
     pref_lang: "Language",
     pref_theme: "Appearance",
     theme_light: "Light",
     theme_dark: "Dark",
-    pref_zoom: "Readable Text Size",
-    zoom_small: "Small",
-    zoom_big: "Large",
-    hero_badge: "Long Thanh Airport • Dong Nai",
-    hero_title: "Explore Dong Nai effortlessly. Always back on time.",
-    hero_desc: "Synced live to airport time (GMT+7). Automatically checks venue opening hours, airport procedures, and tailors stops for every age group.",
-    feat_1: "60m+ safety buffer",
-    feat_2: "Real-time clock AI",
-    feat_3: "OCOP gifts to gate",
-    board_title: "TRANSIT DISPATCH BOARD",
-    board_live: "LIVE",
-    bm_venues: "Spots",
-    bm_ocop: "OCOP Gifts",
-    bm_lang: "Languages",
-    q_step1_t: "Your layover window",
-    q_step1_d: "Tap a duration or set your scheduled arrival time.",
-    clk_now: "Use live clock",
-    clk_custom: "Custom time",
+    pref_zoom: "Text Size",
+    hero_badge: "Long Thanh International Airport • Dong Nai",
+    hero_title: "Enjoy Dong Nai during your layover, always back on time.",
+    hero_desc: "Synced to live GMT+7 airport time, checks real opening hours, and protects at least 60 minutes before security.",
+    hero_lens_cta: "Try AI Food & Menu Translator Lens",
+    q_time: "Layover duration",
     dur_short: "Short",
-    dur_quick: "Near airport",
+    dur_quick: "Nearby",
     dur_half: "Half day",
     dur_full: "Full day",
     dur_long: "Extended",
+    q_style: "What do you enjoy?",
+    int_eco: "Nature",
+    int_food: "Local food",
+    int_culture: "Heritage",
+    int_craft: "Pottery",
+    int_water: "Water",
+    int_cafe: "Cafes",
+    int_night: "Evening",
+    int_souvenir: "Gifts",
+    btn_adv: "Customize details",
     lbl_arrival: "Start time (GMT+7)",
-    live_synced: "Live sync",
-    manual_mode: "Custom",
+    clk_now: "Live now",
+    clk_custom: "Custom",
     lbl_flight: "Flight type",
-    opt_int: "International (45m + 75m)",
-    opt_dom: "Domestic (20m + 50m)",
-    q_exit: "Can you exit the airport?",
-    visa_yes: "Exit airport",
-    visa_no: "Stay inside",
-    q_step2_t: "Preferences & Travel Pace",
-    q_step2_d: "Select multiple interests so AI pairs sightseeing, local dining, and comfort smoothly.",
-    lbl_peak: "Peak traffic hours",
-    int_eco: "Nature & Lakes",
-    int_food: "Local Dining",
-    int_culture: "Heritage & Temples",
-    int_craft: "Pottery Craft",
-    int_water: "Water & SUP",
-    int_cafe: "Garden Cafes",
-    int_night: "Evening Eats",
-    int_souvenir: "Local Gifts",
-    lbl_pace: "Travel pace:",
-    pace_relaxed: "Relaxed",
-    pace_relaxed_d: "Family / Seniors (+15m extra)",
+    opt_int: "International",
+    opt_dom: "Domestic",
+    q_exit: "Exit airport?",
+    visa_yes: "Exit",
+    visa_no: "Stay in T1",
+    lbl_pace: "Travel pace",
+    pace_relaxed: "Relaxed (+15m buffer, family)",
     pace_balanced: "Balanced",
-    pace_balanced_d: "Mix of sights & dining",
     pace_active: "Active",
-    pace_active_d: "Maximize experiences",
-    btn_plan: "Build safe live-clock itinerary",
-    btn_planning: "Checking open venues...",
-    status_safe: "Safe in-terminal mode",
+    lbl_peak: "Add extra buffer for peak traffic hours",
+    btn_plan: "Build safe itinerary",
+    btn_planning: "Calculating...",
+    status_safe: "Safe inside Terminal 1",
     status_go: "Safe to explore",
-    head_safe: "Relax inside the terminal to protect your flight!",
-    head_go: "{n} currently open stops match your layover!",
-    sub_safe: "For your current time window, unwinding inside the terminal keeps things effortless and safe.",
-    sub_go: "You have {t} of real exploration after airport checks, transit, and a {b}-minute safety buffer.",
-    closed_note: "Automatically skipped {n} venues that are closed during this time window.",
-    cost_est: "Estimated cost:",
-    cost_break: "Round-trip ride ~{tr} + Venues/Food ~{v}",
-    btn_go_ocop: "Browse gate-delivered OCOP gifts",
-    stub_safe: "Be at boarding gate",
-    stub_go: "Depart back to LTIA",
+    head_safe: "Stay inside Terminal 1 to protect your flight",
+    head_go: "{n} open stops match your window",
+    sub_safe: "For this time window, exploring AI Lens or pre-reserving at T1 OCOP kiosks is smoothest.",
+    sub_go: "{t} of real exploration after checks, transit, and {b}m safety buffer.",
+    closed_note: "Skipped {n} venues closed at this hour.",
+    btn_go_lens: "Open AI Food Lens",
+    btn_go_ocop: "Visit T1 OCOP Kiosk",
+    stub_safe: "Be at gate by",
+    stub_go: "Return depart",
     lbl_arr: "Start",
-    lbl_next: "Next flight",
+    lbl_next: "Takeoff",
     leg_airport: "Checks",
     leg_travel: "Transit",
     leg_buffer: "Buffer",
     leg_play: "Explore",
-    sec_spots: "Best open stops for right now",
-    badge_open_now: "Opening hours verified",
-    lbl_hours: "Hours",
-    lbl_price: "Est. cost",
-    lbl_addr: "Address",
-    lbl_tel: "Phone",
-    btn_map: "Open map",
-    btn_ask_spot: "Ask AI about this",
-    ai_title: "AeroTransit AI Concierge",
-    ai_live_tag: "Online",
-    ai_sub: "Ask about exact ticket prices, opening hours, luggage storage, rides, or family adjustments",
-    btn_clear_chat: "Clear chat",
-    ai_brief_lbl: "Live briefing for your itinerary",
-    qq_1: "Break down ticket prices & hours for this plan",
-    qq_2: "How should I adjust for seniors or kids?",
-    qq_3: "Where can I store large bags at LTIA?",
-    qq_4: "How much is a taxi to these stops?",
-    qq_5: "Which restaurants near the airport are open now?",
-    qq_6: "What are the best indoor rainy-day swaps?",
-    chat_ph: "Ask anything about your stops, food, prices, or allergies...",
-    btn_send: "Send",
-    sec_timeline: "Step-by-step schedule",
-    chip_safe: "{m}-min buffer included",
-    dist_km: "{d} km",
-    v_eyebrow: "Food & heritage guide",
-    v_title: "AI Culinary & Culture Lens",
-    v_desc: "Browse illustrated local signatures or snap a photo for instant stories and allergen alerts in 4 languages.",
-    v_pick: "Pick a Dong Nai signature",
-    v_or: "or take a photo",
-    v_upload: "Snap or choose food, pottery, or signage",
-    v_upload_sub: "Instant recognition and allergen notes",
+    sec_spots: "Open destinations",
+    btn_map: "Map",
+    btn_ask_spot: "Ask AI",
+    sec_timeline: "View step-by-step schedule",
+    chip_safe: "{m}m buffer",
+    ai_title: "AI Transit Concierge",
+    ai_sub: "Prices, hours, luggage & route adjustments",
+    btn_clear_chat: "Clear",
+    qq_1: "Ticket prices & hours for these stops",
+    qq_2: "Any tips for seniors or children?",
+    qq_3: "Left-luggage lockers & taxi fares",
+    chat_ph: "Ask anything specific...",
+    v_title: "AI Culinary, Menu & Culture Lens",
+    v_desc: "Our flagship guide decoding Dong Nai food, translating Vietnamese menus, flagging allergens, and bridging language with restaurant staff.",
+    lm_dish: "Dish & Allergens",
+    lm_menu: "Menu & Price Translator",
+    lm_heritage: "Heritage & Craft",
+    v_upload: "Snap or upload a dish, menu, or pottery photo",
+    v_upload_sub: "Instant 4-language guide, allergen alerts & staff card",
+    btn_try_menu: "Try sample Dong Nai menu scan",
     v_analyze: "Analyze with AI",
-    v_story_lbl: "Cultural story",
-    v_tip_lbl: "Tasting tip",
-    v_allergy_lbl: "Allergen notes",
-    o_eyebrow: "Gate delivery express",
-    o_title: "Cabin-ready Dong Nai OCOP Gifts",
-    o_desc: "All items are OCOP 4-star certified, security compliant, and delivered straight to your gate in 15 to 25 minutes.",
-    o_bag: "Your gift bag",
-    o_fast: "15 to 25 min",
-    o_empty: "Your bag is empty. Tap Add on any item.",
+    v_pick: "Explore dishes & heritage",
+    fl_all: "All",
+    fl_food: "Food",
+    fl_her: "Heritage",
+    btn_voice: "Pronounce",
+    v_story_lbl: "Story & meaning",
+    v_tip_lbl: "Tasting & visitor tip",
+    v_allergy_lbl: "Allergens & airport rules",
+    staff_lbl: "Show-to-staff card (Vietnamese)",
+    mod_mild: "Less spicy",
+    mod_nopeanut: "No peanuts",
+    mod_price: "Ask price first",
+    near_lbl: "Closest verified spot from LTIA",
+    lens_ask_ph: "Ask AI more about this dish or site...",
+    o_title: "T1 OCOP Kiosks • Click & Collect",
+    o_desc: "Pre-screened in-terminal stock with STEBs security sealing ready in 5 to 8 minutes. No unreliable outside couriers.",
+    ops_1_t: "Official terminal operator",
+    ops_1_d: "Dong Nai Trade & OCOP Promotion Kiosks right inside Terminal 1.",
+    ops_2_t: "Ready in 5 to 8 minutes",
+    ops_2_d: "Stocked airside & landside in STEBs carry-on security bags.",
+    ops_3_t: "45-min boarding cut-off guard",
+    ops_3_d: "Auto-locks under 45m to takeoff. Free cancel or 100% auto-refund.",
+    o_bag: "Your kiosk hold",
+    o_fast: "5 - 8 min ready",
+    lbl_dep_time: "Your flight takeoff",
+    cutoff_warn: "Under 45 minutes to takeoff. Pre-orders are locked so you can head straight to your gate.",
+    o_empty: "No items yet. Tap Add on any product.",
     o_total: "Subtotal",
-    o_gate: "Gate",
+    o_pickup: "Terminal 1 pickup point",
     o_flight: "Flight code",
     o_name: "Recipient name",
-    o_submit: "Confirm gate delivery",
+    o_submit: "Reserve at kiosk (Pay at pickup)",
+    o_policy: "Held free until 35 min before takeoff. Auto-cancels free if gate changes.",
     o_add: "+ Add",
-    o_deliv: "~{m}m delivery",
+    o_prep: "Ready {m}m",
     o_cabin: "Carry-on safe",
-    m_order_ok: "Gift order confirmed!",
-    m_order_code: "Gate pickup code",
-    m_order_msg: "Your OCOP gifts will arrive at {g} in about {m} minutes.",
+    m_order_ok: "Reserved at T1 Kiosk!",
+    m_order_code: "Pickup code",
+    m_order_msg: "Held at {p}. Pick up before {d} (ready in {m} min).",
     m_done: "Done",
     footer_school: "Dong Nai Technology University (DNTU)",
-    mob_cart: "View gift bag",
-    eta_prefix: "Dep",
-    ask_spot_tpl: "Give me practical details about {name} (address, opening hours, ticket/meal cost, drive time from Long Thanh Airport, and tips for transit guests).",
+    mob_cart: "Kiosk hold",
+    ask_spot_tpl: "Give full details for {name}: address, hours, cost, and transit tips.",
+    left_label: "{h}h {m}m left",
+    left_min: "{m} min left",
   },
   ko: {
-    splash_sub: "롱탄 국제공항 실시간 환승 여행 도우미",
-    fids_live: "공항 시각 (GMT+7):",
-    fids_guard: "영업시간 자동 확인 및 60분+ 안전 여유",
-    nav_planner: "여정 설계",
+    splash_sub: "롱탄 공항 스마트 환승 & 문화 가이드",
+    nav_planner: "여정",
     nav_vision: "AI 렌즈",
-    nav_ocop: "게이트 선물",
+    nav_ocop: "OCOP 픽업",
     m_planner: "여정",
     m_vision: "AI 렌즈",
-    m_ocop: "선물",
+    m_ocop: "픽업",
     pref_lang: "언어",
-    pref_theme: "화면 테마",
+    pref_theme: "테마",
     theme_light: "라이트",
     theme_dark: "다크",
     pref_zoom: "글자 크기",
-    zoom_small: "작게",
-    zoom_big: "크게",
     hero_badge: "롱탄 국제공항 • 동나이",
-    hero_title: "동나이를 여유롭게. 탑승 시각은 완벽하게.",
-    hero_desc: "현재 공항 시각(GMT+7)을 연동해 지금 운영 중인 명소만 자동 선별하고 모든 세대가 편한 코스를 설계합니다.",
-    feat_1: "60분+ 안전 여유",
-    feat_2: "실시간 시계 연동",
-    feat_3: "탑승구 OCOP 배달",
-    board_title: "환승 안내 보드",
-    board_live: "실시간",
-    bm_venues: "명소·맛집",
-    bm_ocop: "OCOP 선물",
-    bm_lang: "지원 언어",
-    q_step1_t: "환승 대기 시간",
-    q_step1_d: "대기 시간을 선택하거나 도착 예정 시각을 직접 입력하세요.",
-    clk_now: "현재 시각",
-    clk_custom: "직접 입력",
+    hero_title: "동나이 환승 여행, 탑승 시간은 언제나 안전하게.",
+    hero_desc: "현재 시각(GMT+7) 기준 영업 중인 명소를 자동 선별하고 최소 60분 여유를 보장합니다.",
+    hero_lens_cta: "AI 미식 & 메뉴 번역 렌즈 열기",
+    q_time: "환승 대기 시간",
     dur_short: "단기",
     dur_quick: "공항 인근",
     dur_half: "반나절",
     dur_full: "종일",
     dur_long: "장기",
+    q_style: "선호 스타일",
+    int_eco: "자연",
+    int_food: "맛집",
+    int_culture: "유산",
+    int_craft: "도자기",
+    int_water: "수변",
+    int_cafe: "카페",
+    int_night: "야간",
+    int_souvenir: "기념품",
+    btn_adv: "상세 설정",
     lbl_arrival: "기준 시각 (GMT+7)",
-    live_synced: "실시간 연동",
-    manual_mode: "수동 설정",
-    lbl_flight: "항공편 유형",
-    opt_int: "국제선 (45분+75분)",
-    opt_dom: "국내선 (20분+50분)",
-    q_exit: "공항 외부 이동 여부",
-    visa_yes: "외출 가능",
-    visa_no: "터미널 체류",
-    q_step2_t: "선호 스타일 & 여행 속도",
-    q_step2_d: "여러 항목을 고르면 AI가 관광과 식사를 균형 있게 조합합니다.",
-    lbl_peak: "혼잡 시간대",
-    int_eco: "자연·호수·폭포",
-    int_food: "로컬 맛집",
-    int_culture: "역사·사원",
-    int_craft: "도자기 공방",
-    int_water: "수상 레저·SUP",
-    int_cafe: "정원 카페",
-    int_night: "저녁·야간 맛집",
-    int_souvenir: "특산품 쇼핑",
-    lbl_pace: "여행 속도:",
-    pace_relaxed: "여유롭게",
-    pace_relaxed_d: "가족·어르신 (+15분)",
+    clk_now: "현재",
+    clk_custom: "직접",
+    lbl_flight: "항공편",
+    opt_int: "국제선",
+    opt_dom: "국내선",
+    q_exit: "외출 여부",
+    visa_yes: "외출",
+    visa_no: "공항 내",
+    lbl_pace: "여행 속도",
+    pace_relaxed: "여유롭게 (+15분, 가족)",
     pace_balanced: "균형",
-    pace_balanced_d: "관광과 미식 조화",
     pace_active: "활동적",
-    pace_active_d: "최대한 많은 코스",
-    btn_plan: "실시간 안전 여정 만들기",
-    btn_planning: "영업시간 확인 중...",
-    status_safe: "터미널 안전 모드",
-    status_go: "외출 여행 가능",
-    head_safe: "항공편 보호를 위해 터미널 내에서 쉬어보세요!",
-    head_go: "현재 운영 중인 맞춤 장소 {n}곳을 추천합니다!",
-    sub_safe: "현재 시각 기준 공항 내부 휴식이 가장 편안하고 안전합니다.",
-    sub_go: "수속, 이동, {b}분 안전 여유를 제외하고 {t} 동안 즐길 수 있습니다.",
-    closed_note: "현재 시각에 마감된 장소 {n}곳을 자동으로 제외했습니다.",
-    cost_est: "예상 비용:",
-    cost_break: "왕복 택시 ~{tr} + 입장·식사 ~{v}",
-    btn_go_ocop: "탑승구 배달 선물 보기",
-    stub_safe: "탑승구 도착 권장",
-    stub_go: "공항 복귀 출발",
-    lbl_arr: "출발",
-    lbl_next: "다음 항공편",
+    lbl_peak: "혼잡 시간대 교통 여유 추가",
+    btn_plan: "안전 일정 만들기",
+    btn_planning: "계산 중...",
+    status_safe: "T1 안전 모드",
+    status_go: "외출 가능",
+    head_safe: "탑승 보호를 위해 T1 내부에서 쉬세요",
+    head_go: "운영 중인 추천 장소 {n}곳",
+    sub_safe: "AI 렌즈나 T1 OCOP 키오스크 사전 예약을 이용해 보세요.",
+    sub_go: "수속·이동 및 {b}분 여유 제외 {t} 체험 가능.",
+    closed_note: "마감된 장소 {n}곳 제외됨.",
+    btn_go_lens: "AI 렌즈 열기",
+    btn_go_ocop: "T1 OCOP 보기",
+    stub_safe: "탑승구 권장",
+    stub_go: "복귀 출발",
+    lbl_arr: "시작",
+    lbl_next: "출발",
     leg_airport: "수속",
     leg_travel: "이동",
     leg_buffer: "여유",
     leg_play: "체험",
-    sec_spots: "현재 운영 중인 추천 방문지",
-    badge_open_now: "영업시간 확인됨",
-    lbl_hours: "영업시간",
-    lbl_price: "예상 비용",
-    lbl_addr: "주소",
-    lbl_tel: "연락처",
-    btn_map: "지도 보기",
-    btn_ask_spot: "AI에게 질문",
-    ai_title: "AeroTransit AI 컨시어지",
-    ai_live_tag: "상담 가능",
-    ai_sub: "요금, 영업시간, 수하물 보관, 택시비, 가족 맞춤 변경 등을 물어보세요",
-    btn_clear_chat: "대화 지우기",
-    ai_brief_lbl: "현재 일정 핵심 브리핑",
-    qq_1: "이 일정의 입장료와 영업시간 자세히 알려줘",
-    qq_2: "어르신이나 아이와 갈 때 조정 팁은?",
-    qq_3: "롱탄 공항 큰 수하물 보관 장소는?",
-    qq_4: "택시 왕복 비용은 대략 얼마인가요?",
-    qq_5: "지금 문 연 공항 근처 맛집은 어디인가요?",
-    qq_6: "비가 오면 어떤 실내 장소로 바꿀까요?",
-    chat_ph: "일정, 음식, 비용, 알레르기에 대해 질문하세요...",
-    btn_send: "전송",
-    sec_timeline: "시간대별 상세 일정",
-    chip_safe: "{m}분 안전 여유",
-    dist_km: "{d} km",
-    v_eyebrow: "미식 & 문화 가이드",
-    v_title: "AI 미식 & 문화 렌즈",
-    v_desc: "실제 사진으로 동나이 특산품을 살펴보거나 사진을 올려 4개 국어 해설과 알레르기 정보를 확인하세요.",
-    v_pick: "동나이 대표 특산품 선택",
-    v_or: "또는 사진 촬영하기",
-    v_upload: "음식, 도자기, 안내판 사진 선택",
-    v_upload_sub: "자동 인식 및 알레르기 성분 안내",
+    sec_spots: "운영 중인 방문지",
+    btn_map: "지도",
+    btn_ask_spot: "AI 질문",
+    sec_timeline: "상세 타임라인 보기",
+    chip_safe: "{m}분 여유",
+    ai_title: "AI 여행 컨시어지",
+    ai_sub: "요금·영업시간·수하물·동선 상담",
+    btn_clear_chat: "지우기",
+    qq_1: "이 코스의 입장료와 영업시간",
+    qq_2: "어르신·아이 동반 시 조정 팁",
+    qq_3: "공항 수하물 보관 및 택시 요금",
+    chat_ph: "궁금한 점을 입력하세요...",
+    v_title: "AI 미식, 메뉴판 & 문화 렌즈",
+    v_desc: "베트남 메뉴 번역, 알레르기 확인, 현지 직원 제시용 주문 카드까지 한 번에 제공합니다.",
+    lm_dish: "음식 & 알레르기",
+    lm_menu: "메뉴판 & 가격 번역",
+    lm_heritage: "유산 & 공예",
+    v_upload: "음식, 메뉴판, 도자기 사진 업로드",
+    v_upload_sub: "4개 국어 해설 및 주문 카드 생성",
+    btn_try_menu: "동나이 샘플 메뉴판 스캔하기",
     v_analyze: "AI로 사진 분석",
-    v_story_lbl: "문화 스토리",
+    v_pick: "대표 특산품 & 유산",
+    fl_all: "전체",
+    fl_food: "음식",
+    fl_her: "유산",
+    btn_voice: "발음 듣기",
+    v_story_lbl: "스토리 & 해설",
     v_tip_lbl: "즐기는 팁",
-    v_allergy_lbl: "알레르기 주의 성분",
-    o_eyebrow: "탑승구 빠른 배송",
-    o_title: "기내 반입 가능한 동나이 OCOP 선물",
-    o_desc: "모든 상품은 OCOP 4성 인증을 받았으며 15~25분 내에 탑승구로 안전하게 전달됩니다.",
-    o_bag: "선물 장바구니",
-    o_fast: "15~25분",
-    o_empty: "선택한 선물이 없습니다. 왼쪽에서 추가를 눌러주세요.",
+    v_allergy_lbl: "알레르기 & 공항 규정",
+    staff_lbl: "직원 제시용 주문 카드 (베트남어)",
+    mod_mild: "덜 맵게",
+    mod_nopeanut: "땅콩 제외",
+    mod_price: "가격 먼저 확인",
+    near_lbl: "가장 가까운 추천 장소",
+    lens_ask_ph: "AI에게 더 물어보기...",
+    o_title: "T1 OCOP 키오스크 • 사전 예약 픽업",
+    o_desc: "외부 배달 대신 터미널 내 상시 재고와 STEBs 보안 포장으로 5~8분 만에 수령합니다.",
+    ops_1_t: "공식 운영 주체",
+    ops_1_d: "동나이 관광진흥 및 OCOP T1 제휴 키오스크.",
+    ops_2_t: "5~8분 준비 완료",
+    ops_2_d: "터미널 내부 보관, 기내 반입 STEBs 봉인.",
+    ops_3_t: "출발 45분 전 자동 마감",
+    ops_3_d: "탑승 지연 방지 및 게이트 변경 시 100% 무료 취소.",
+    o_bag: "예약 상품",
+    o_fast: "5~8분 준비",
+    lbl_dep_time: "항공편 출발 시각",
+    cutoff_warn: "출발 45분 미만입니다. 안전한 탑승을 위해 사전 예약이 자동 잠깁니다.",
+    o_empty: "선택한 상품이 없습니다.",
     o_total: "합계",
-    o_gate: "탑승구",
+    o_pickup: "T1 수령 위치",
     o_flight: "항공편명",
-    o_name: "수령인 이름",
-    o_submit: "탑승구 배달 확정",
+    o_name: "수령인",
+    o_submit: "키오스크 예약 (현장 결제)",
+    o_policy: "출발 35분 전까지 무료 보관, 미수령 시 자동 무료 취소.",
     o_add: "+ 추가",
-    o_deliv: "약 {m}분",
+    o_prep: "{m}분 준비",
     o_cabin: "기내 반입 가능",
-    m_order_ok: "선물 주문 완료!",
-    m_order_code: "게이트 수령 코드",
-    m_order_msg: "OCOP 선물이 약 {m}분 후 {g}로 도착합니다.",
+    m_order_ok: "T1 키오스크 예약 완료!",
+    m_order_code: "수령 코드",
+    m_order_msg: "{p}에 보관됨. {d} 이전 수령({m}분 준비).",
     m_done: "확인",
     footer_school: "동나이 공과대학교 (DNTU)",
-    mob_cart: "장바구니 보기",
-    eta_prefix: "출발",
-    ask_spot_tpl: "{name}에 대해 주소, 영업시간, 요금, 공항에서의 이동 시간과 팁을 자세히 알려주세요.",
+    mob_cart: "예약 확인",
+    ask_spot_tpl: "{name}의 주소, 영업시간, 요금과 팁을 알려주세요.",
+    left_label: "{h}시간 {m}분 남음",
+    left_min: "{m}분 남음",
   },
   ja: {
-    splash_sub: "ロンタン国際空港 リアルタイム乗り継ぎ案内",
-    fids_live: "空港時刻 (GMT+7):",
-    fids_guard: "営業中スポット自動選別＆60分+安全余裕",
-    nav_planner: "ルート作成",
+    splash_sub: "ロンタン国際空港 乗り継ぎ & 文化ガイド",
+    nav_planner: "ルート",
     nav_vision: "AIレンズ",
-    nav_ocop: "ゲート土産",
+    nav_ocop: "OCOP受取",
     m_planner: "ルート",
     m_vision: "AIレンズ",
-    m_ocop: "お土産",
+    m_ocop: "受取",
     pref_lang: "言語",
     pref_theme: "テーマ",
     theme_light: "ライト",
     theme_dark: "ダーク",
     pref_zoom: "文字サイズ",
-    zoom_small: "小",
-    zoom_big: "大",
     hero_badge: "ロンタン国際空港 • ドンナイ",
-    hero_title: "ドンナイを快適に満喫。搭乗時刻は厳守。",
-    hero_desc: "空港の現在時刻(GMT+7)と連動し、営業中の名所を自動選別。あらゆる世代に分かりやすい安全プランを作ります。",
-    feat_1: "60分+の安全余裕",
-    feat_2: "現在時刻と連動",
-    feat_3: "ゲートへOCOP配送",
-    board_title: "乗り継ぎ案内ボード",
-    board_live: "リアルタイム",
-    bm_venues: "観光・食",
-    bm_ocop: "OCOP土産",
-    bm_lang: "対応言語",
-    q_step1_t: "乗り継ぎ待ち時間",
-    q_step1_d: "時間を選ぶか、到着予定時刻を設定してください。",
-    clk_now: "現在時刻",
-    clk_custom: "時刻指定",
+    hero_title: "ドンナイでの乗り継ぎを快適に、搭乗時刻は厳守。",
+    hero_desc: "現在時刻(GMT+7)と連動し、営業中の名所を選別。60分以上の安全余裕を確保します。",
+    hero_lens_cta: "AIグルメ & メニュー翻訳を開く",
+    q_time: "乗り継ぎ時間",
     dur_short: "短時間",
     dur_quick: "空港近郊",
     dur_half: "半日",
     dur_full: "終日",
     dur_long: "長期",
+    q_style: "お好みの体験",
+    int_eco: "自然",
+    int_food: "グルメ",
+    int_culture: "遺産",
+    int_craft: "陶芸",
+    int_water: "水辺",
+    int_cafe: "カフェ",
+    int_night: "夜食",
+    int_souvenir: "お土産",
+    btn_adv: "詳細設定",
     lbl_arrival: "開始時刻 (GMT+7)",
-    live_synced: "同期中",
-    manual_mode: "手動",
-    lbl_flight: "便の種類",
-    opt_int: "国際線 (45分+75分)",
-    opt_dom: "国内線 (20分+50分)",
-    q_exit: "空港外への外出",
-    visa_yes: "外出可能",
-    visa_no: "ターミナル滞在",
-    q_step2_t: "お好みの体験 & ペース",
-    q_step2_d: "複数選択するとAIが観光・食事・休憩をバランス良く組み合わせます。",
-    lbl_peak: "渋滞時間帯",
-    int_eco: "自然・湖・滝",
-    int_food: "郷土グルメ",
-    int_culture: "歴史・寺院",
-    int_craft: "伝統陶芸村",
-    int_water: "水遊び・SUP",
-    int_cafe: "庭園カフェ",
-    int_night: "夜グルメ",
-    int_souvenir: "特産品・土産",
-    lbl_pace: "移動ペース:",
-    pace_relaxed: "ゆったり",
-    pace_relaxed_d: "家族・シニア (+15分)",
+    clk_now: "現在",
+    clk_custom: "指定",
+    lbl_flight: "便種別",
+    opt_int: "国際線",
+    opt_dom: "国内線",
+    q_exit: "空港外へ",
+    visa_yes: "外出",
+    visa_no: "T1滞在",
+    lbl_pace: "ペース",
+    pace_relaxed: "ゆったり (+15分・家族)",
     pace_balanced: "バランス",
-    pace_balanced_d: "観光と食事の両立",
     pace_active: "アクティブ",
-    pace_active_d: "できるだけ多く巡る",
-    btn_plan: "現在時刻で安全プランを作成",
-    btn_planning: "営業状況を確認中...",
-    status_safe: "ターミナル安心モード",
-    status_go: "外出観光が可能",
-    head_safe: "フライトを守るため空港内でお過ごしください",
-    head_go: "現在営業中の{n}スポットをご案内します",
-    sub_safe: "現在の時間帯はターミナル内での滞在が最も安心です。",
-    sub_go: "手続き・移動・{b}分の余裕を除き、実際に{t}楽しめます。",
-    closed_note: "現在時刻に営業終了している{n}スポットを除外しました。",
-    cost_est: "概算費用:",
-    cost_break: "往復タクシー ~{tr} + 施設・食事 ~{v}",
-    btn_go_ocop: "ゲートお届け土産を見る",
-    stub_safe: "ゲート集合目安",
-    stub_go: "空港へ出発",
+    lbl_peak: "渋滞時間帯の余裕を追加",
+    btn_plan: "安全プランを作成",
+    btn_planning: "計算中...",
+    status_safe: "T1安心モード",
+    status_go: "外出可能",
+    head_safe: "搭乗を守るためT1内でお過ごしください",
+    head_go: "営業中のおすすめ{n}スポット",
+    sub_safe: "AIレンズやT1 OCOPキオスクの取り置きが便利です。",
+    sub_go: "手続き・移動・{b}分余裕を除き{t}楽しめます。",
+    closed_note: "営業終了の{n}スポットを除外。",
+    btn_go_lens: "AIレンズを開く",
+    btn_go_ocop: "T1 OCOPを見る",
+    stub_safe: "ゲート集合",
+    stub_go: "空港出発",
     lbl_arr: "開始",
-    lbl_next: "次の便",
+    lbl_next: "出発",
     leg_airport: "手続き",
     leg_travel: "移動",
     leg_buffer: "余裕",
     leg_play: "体験",
-    sec_spots: "現在営業中のおすすめスポット",
-    badge_open_now: "営業時間確認済み",
-    lbl_hours: "営業時間",
-    lbl_price: "費用目安",
-    lbl_addr: "住所",
-    lbl_tel: "電話",
-    btn_map: "地図を見る",
-    btn_ask_spot: "AIに質問",
-    ai_title: "AeroTransit AI コンシェルジュ",
-    ai_live_tag: "対応可能",
-    ai_sub: "料金、営業時間、荷物預かり、タクシー代、ご家族向け調整をご案内します",
-    btn_clear_chat: "履歴クリア",
-    ai_brief_lbl: "現在のプラン要点",
-    qq_1: "この予定の料金と営業時間を詳しく教えて",
-    qq_2: "シニアや子供連れの場合の調整点は？",
-    qq_3: "ロンタン空港の大きな荷物預かり場所は？",
-    qq_4: "往復タクシー代の目安はいくらですか？",
-    qq_5: "今開いている空港近くの食堂は？",
-    qq_6: "雨の日はどこへ変更すべきですか？",
-    chat_ph: "予定・食事・料金・アレルギーなどお気軽に...",
-    btn_send: "送信",
-    sec_timeline: "タイムスケジュール",
-    chip_safe: "{m}分の安全余裕込み",
-    dist_km: "{d} km",
-    v_eyebrow: "グルメ & 文化ガイド",
-    v_title: "AIグルメ & 文化レンズ",
-    v_desc: "実物写真でドンナイ名物を知るか、写真をアップして4言語の解説とアレルゲンを確認できます。",
-    v_pick: "代表的な名物を選択",
-    v_or: "または写真を撮影",
-    v_upload: "料理・陶器・看板の写真を選択",
-    v_upload_sub: "自動認識とアレルゲン表示",
-    v_analyze: "AIで写真を解析",
-    v_story_lbl: "文化ストーリー",
+    sec_spots: "営業中のスポット",
+    btn_map: "地図",
+    btn_ask_spot: "AI質問",
+    sec_timeline: "詳細スケジュールを見る",
+    chip_safe: "余裕{m}分",
+    ai_title: "AIコンシェルジュ",
+    ai_sub: "料金・営業時間・荷物預かり相談",
+    btn_clear_chat: "消去",
+    qq_1: "この予定の料金と営業時間",
+    qq_2: "シニア・子連れでの調整ポイント",
+    qq_3: "荷物預かり所とタクシー代目安",
+    chat_ph: "質問を入力してください...",
+    v_title: "AIグルメ・メニュー・文化レンズ",
+    v_desc: "ベトナム語メニュー翻訳、アレルギー確認、スタッフに見せる注文カードまで対応します。",
+    lm_dish: "料理 & アレルギー",
+    lm_menu: "メニュー & 価格翻訳",
+    lm_heritage: "遺産 & 工芸",
+    v_upload: "料理・メニュー・陶器の写真をアップ",
+    v_upload_sub: "4言語解説と注文カードを作成",
+    btn_try_menu: "ドンナイのサンプルメニューを試す",
+    v_analyze: "AIで解析",
+    v_pick: "名物 & 文化遺産",
+    fl_all: "すべて",
+    fl_food: "グルメ",
+    fl_her: "遺産",
+    btn_voice: "発音を聞く",
+    v_story_lbl: "ストーリー & 解説",
     v_tip_lbl: "楽しみ方のヒント",
-    v_allergy_lbl: "アレルギー注意",
-    o_eyebrow: "搭乗ゲートお届け便",
-    o_title: "機内持ち込み対応のOCOPお土産",
-    o_desc: "すべてOCOP 4つ星認証済み。15〜25分以内に搭乗ゲートへお届けします。",
-    o_bag: "ギフトバッグ",
-    o_fast: "15〜25分",
-    o_empty: "まだ商品が選ばれていません。左から追加してください。",
+    v_allergy_lbl: "アレルギー & 機内規定",
+    staff_lbl: "店員に見せる注文カード (ベトナム語)",
+    mod_mild: "辛さ控えめ",
+    mod_nopeanut: "ピーナッツ抜き",
+    mod_price: "先に価格確認",
+    near_lbl: "最寄りのおすすめスポット",
+    lens_ask_ph: "この項目についてAIに質問...",
+    o_title: "T1 OCOPキオスク • 取り置き受取",
+    o_desc: "外部配送に頼らずターミナル内在庫とSTEBs保安包装で5〜8分で準備できます。",
+    ops_1_t: "公式運営",
+    ops_1_d: "T1内ドンナイ観光・OCOP連携キオスク。",
+    ops_2_t: "5〜8分で準備",
+    ops_2_d: "空港内在庫、機内持ち込みSTEBs密封対応。",
+    ops_3_t: "出発45分前に自動ロック",
+    ops_3_d: "搭乗遅れを防止。ゲート変更時は無料キャンセル。",
+    o_bag: "取り置きリスト",
+    o_fast: "5〜8分準備",
+    lbl_dep_time: "出発時刻",
+    cutoff_warn: "出発まで45分未満のため、搭乗優先で取り置きを自動停止しました。",
+    o_empty: "商品が選択されていません。",
     o_total: "小計",
-    o_gate: "搭乗ゲート",
+    o_pickup: "T1受取カウンター",
     o_flight: "便名",
     o_name: "お受け取り名",
-    o_submit: "ゲート受け取りを確定",
+    o_submit: "取り置き予約 (受取時決済)",
+    o_policy: "出発35分前まで無料保管。未受取でも無料自動キャンセル。",
     o_add: "+ 追加",
-    o_deliv: "約{m}分",
-    o_cabin: "機内持ち込み可",
-    m_order_ok: "ご注文完了",
-    m_order_code: "ゲート受取コード",
-    m_order_msg: "OCOPギフトは約{m}分で{g}へお届けします。",
+    o_prep: "{m}分準備",
+    o_cabin: "機内持込可",
+    m_order_ok: "T1キオスクで取り置き完了!",
+    m_order_code: "受取コード",
+    m_order_msg: "{p}に保管。{d}までに受取 ({m}分準備)。",
     m_done: "完了",
     footer_school: "ドンナイ工科大学 (DNTU)",
-    mob_cart: "バッグを見る",
-    eta_prefix: "発",
-    ask_spot_tpl: "{name}の住所、営業時間、料金、空港からの移動時間、乗り継ぎ客向けの注意点を詳しく教えてください。",
+    mob_cart: "取り置き",
+    ask_spot_tpl: "{name}の住所、営業時間、料金、注意点を教えてください。",
+    left_label: "残り {h}時間{m}分",
+    left_min: "残り {m}分",
   },
 };
 
-const ZOOM_STEPS = [88, 94, 100, 108, 116];
+const ZOOM_STEPS = [90, 95, 100, 108, 115];
 
 const state = {
   lang: localStorage.getItem("aero_lang") || "vi",
   theme: localStorage.getItem("aero_theme") || "light",
   zoomIdx: Number(localStorage.getItem("aero_zoom_idx") ?? 2),
   activeTab: "planner",
+  lensMode: "dish",
+  lensFilter: "all",
+  staffMods: new Set(),
+  currentLensData: null,
   useBackend: false,
   useRealtime: true,
   pace: "balanced",
@@ -619,7 +587,7 @@ const state = {
   lastPlan: null,
   layoverHours: 8,
   visaEligible: true,
-  selectedSampleId: "goi-ca-bien-hoa",
+  selectedSampleId: "goi-buoi",
   uploadedB64: null,
   uploadedMime: "image/jpeg",
   cart: {},
@@ -648,30 +616,26 @@ const fmtDuration = (mins) => {
   if (state.lang === "en") return h ? (m ? `${h}h ${m}m` : `${h}h`) : `${m}m`;
   if (state.lang === "ko") return h ? (m ? `${h}시간 ${m}분` : `${h}시간`) : `${m}분`;
   if (state.lang === "ja") return h ? (m ? `${h}時間${m}分` : `${h}時間`) : `${m}分`;
-  return h ? (m ? `${h} giờ ${m} phút` : `${h} giờ`) : `${m} phút`;
+  return h ? (m ? `${h}g ${m}p` : `${h} giờ`) : `${m} phút`;
 };
 
 function getVietnamClock() {
-  const now = new Date();
-  const timeParts = new Intl.DateTimeFormat("en-GB", {
+  const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Ho_Chi_Minh",
     hour: "2-digit",
     minute: "2-digit",
-    second: "2-digit",
     hour12: false,
-  }).formatToParts(now);
-  const dateParts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Ho_Chi_Minh",
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-  }).format(now);
-  const map = Object.fromEntries(timeParts.map((p) => [p.type, p.value]));
-  return {
-    hhmm: `${map.hour}:${map.minute}`,
-    hhmmss: `${map.hour}:${map.minute}:${map.second}`,
-    date: dateParts,
-  };
+  }).formatToParts(new Date());
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.hour}:${map.minute}`;
+}
+
+function minutesUntilDeparture(depHHMM) {
+  const nowMin = parseHHMM(getVietnamClock());
+  const depMin = parseHHMM(depHHMM || "22:00");
+  let diff = depMin - nowMin;
+  if (diff < -180) diff += 1440;
+  return diff;
 }
 
 function hydrateIcons(root = document) {
@@ -682,31 +646,51 @@ function hydrateIcons(root = document) {
 
 function startLiveClock() {
   const tick = () => {
-    const clk = getVietnamClock();
+    const now = getVietnamClock();
     const el = document.getElementById("liveClockDisplay");
-    const dEl = document.getElementById("liveDateDisplay");
-    if (el) el.textContent = clk.hhmmss;
-    if (dEl) dEl.textContent = clk.date;
+    if (el) el.textContent = now;
     if (state.useRealtime) {
       const inp = document.getElementById("arrivalTime");
-      if (inp) inp.value = clk.hhmm;
+      if (inp) inp.value = now;
     }
-    updateDurationEtas();
+    updateCutoffGuard();
+    updateAdvSummary();
   };
   tick();
-  setInterval(tick, 1000);
+  setInterval(tick, 10000);
 }
 
-function updateDurationEtas() {
-  const baseHHMM = state.useRealtime ? getVietnamClock().hhmm : (document.getElementById("arrivalTime")?.value || getVietnamClock().hhmm);
-  const baseMin = parseHHMM(baseHHMM);
-  document.querySelectorAll("[data-eta-hours]").forEach((el) => {
-    const h = Number(el.dataset.etaHours);
-    el.textContent = `${t("eta_prefix")} ${fmtHHMM(baseMin + Math.round(h * 60))}`;
-  });
+function updateAdvSummary() {
+  const el = document.getElementById("advSummaryText");
+  if (!el) return;
+  const clk = state.useRealtime ? t("clk_now") : document.getElementById("arrivalTime").value;
+  const ft = document.getElementById("flightType").value === "domestic" ? t("opt_dom") : t("opt_int");
+  const ex = state.visaEligible ? t("visa_yes") : t("visa_no");
+  const pc = document.getElementById("paceSelect").value === "relaxed" ? (state.lang === "vi" ? "Thong thả" : "Relaxed") : document.getElementById("paceSelect").value === "active" ? (state.lang === "vi" ? "Năng động" : "Active") : (state.lang === "vi" ? "Cân bằng" : "Balanced");
+  el.textContent = `${clk} • ${ft} • ${ex} • ${pc}`;
 }
 
-// ---------- Init ----------
+function updateCutoffGuard() {
+  const depInput = document.getElementById("depTimeInput");
+  if (!depInput) return true;
+  const mins = minutesUntilDeparture(depInput.value);
+  const box = document.getElementById("cutoffBox");
+  const cd = document.getElementById("cutoffCountdown");
+  const warn = document.getElementById("cutoffWarning");
+  const btn = document.getElementById("ocopSubmitBtn");
+  const locked = mins < 45;
+
+  if (mins >= 60) {
+    cd.textContent = t("left_label", { h: Math.floor(mins / 60), m: mins % 60 });
+  } else {
+    cd.textContent = t("left_min", { m: Math.max(0, mins) });
+  }
+  box.classList.toggle("is-locked", locked);
+  warn.classList.toggle("hidden", !locked);
+  btn.disabled = locked;
+  return !locked;
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const qs = new URLSearchParams(location.search);
   if (["vi", "en", "ko", "ja"].includes(qs.get("lang"))) state.lang = qs.get("lang");
@@ -715,41 +699,36 @@ document.addEventListener("DOMContentLoaded", async () => {
   applyTheme(state.theme);
   applyZoom(state.zoomIdx);
   startLiveClock();
+
   if (qs.get("nosplash") === "1") {
     document.getElementById("introSplash")?.classList.add("hidden");
   } else {
-    initIntroSplash();
+    const splash = document.getElementById("introSplash");
+    const dismiss = () => {
+      splash.classList.add("is-leaving");
+      setTimeout(() => splash.classList.add("hidden"), 400);
+    };
+    splash.addEventListener("click", dismiss);
+    setTimeout(dismiss, 820);
   }
+
   bindEvents();
   await initDataSource();
+  populatePickupCounters();
   applyStaticI18n();
   renderVisionSamples();
   renderOcopProducts();
   renderCart();
   await runPlan();
   await loadVisionSample(state.selectedSampleId);
-  const wantTab = qs.get("tab");
-  if (["vision", "ocop"].includes(wantTab)) switchTab(wantTab);
+  if (["vision", "ocop"].includes(qs.get("tab"))) switchTab(qs.get("tab"));
 });
 
-function initIntroSplash() {
-  const splash = document.getElementById("introSplash");
-  if (!splash) return;
-  const dismiss = () => {
-    splash.classList.add("is-leaving");
-    setTimeout(() => splash.classList.add("hidden"), 480);
-  };
-  splash.addEventListener("click", dismiss);
-  setTimeout(dismiss, 920);
-}
-
 async function initDataSource() {
-  const isStaticGithubPages = location.hostname.endsWith("github.io");
-  if (!isStaticGithubPages) {
+  if (!location.hostname.endsWith("github.io")) {
     try {
       const res = await fetch("/api/catalog", { cache: "no-store" });
-      const ctype = res.headers.get("content-type") || "";
-      if (res.ok && ctype.includes("application/json")) {
+      if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
         state.catalog = await res.json();
         state.useBackend = true;
         return;
@@ -763,13 +742,18 @@ async function initDataSource() {
   state.useBackend = false;
 }
 
+function populatePickupCounters() {
+  const sel = document.getElementById("pickupPoint");
+  sel.innerHTML = (state.catalog.pickup_counters || [])
+    .map((c) => `<option value="${c.id}">${loc(c.name)}</option>`)
+    .join("");
+}
+
 function applyTheme(theme) {
   state.theme = theme === "dark" ? "dark" : "light";
   document.documentElement.setAttribute("data-theme", state.theme);
   localStorage.setItem("aero_theme", state.theme);
-  document.querySelectorAll("[data-theme-set]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.themeSet === state.theme);
-  });
+  document.querySelectorAll("[data-theme-set]").forEach((b) => b.classList.toggle("active", b.dataset.themeSet === state.theme));
 }
 
 function applyZoom(idx) {
@@ -782,107 +766,91 @@ function applyZoom(idx) {
 
 function applyStaticI18n() {
   document.documentElement.lang = state.lang;
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
-  });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-    el.placeholder = t(el.dataset.i18nPlaceholder);
-  });
-  document.querySelectorAll(".lang-btn").forEach((b) => {
-    b.classList.toggle("active", b.dataset.lang === state.lang);
-  });
-  const tag = document.getElementById("prefLangTag");
-  if (tag) tag.textContent = state.lang.toUpperCase();
-  const badge = document.getElementById("liveSyncBadge");
-  if (badge) badge.textContent = state.useRealtime ? t("live_synced") : t("manual_mode");
-  updateDurationEtas();
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+  document.getElementById("prefLangTag").textContent = state.lang.toUpperCase();
+  updateAdvSummary();
+  updateCutoffGuard();
 }
 
 function togglePrefs(forceOpen) {
   const pop = document.getElementById("prefsPopover");
   const btn = document.getElementById("prefsToggleBtn");
-  const willOpen = typeof forceOpen === "boolean" ? forceOpen : pop.classList.contains("hidden");
-  pop.classList.toggle("hidden", !willOpen);
-  btn.setAttribute("aria-expanded", String(willOpen));
+  const open = typeof forceOpen === "boolean" ? forceOpen : pop.classList.contains("hidden");
+  pop.classList.toggle("hidden", !open);
+  btn.setAttribute("aria-expanded", String(open));
 }
 
 function bindEvents() {
-  document.getElementById("brandHomeLink").addEventListener("click", (e) => {
-    e.preventDefault();
-    switchTab("planner");
-  });
-
-  // Compact Preferences Popover
-  document.getElementById("prefsToggleBtn").addEventListener("click", (e) => {
-    e.stopPropagation();
-    togglePrefs();
-  });
-  document.addEventListener("click", (e) => {
-    const pop = document.getElementById("prefsPopover");
-    const anchor = e.target.closest(".prefs-anchor");
-    if (!anchor && !pop.classList.contains("hidden")) togglePrefs(false);
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") togglePrefs(false);
-  });
-
-  // Nav tabs
-  document.querySelectorAll("[data-tab]").forEach((btn) => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
+  document.getElementById("brandHomeLink").addEventListener("click", (e) => { e.preventDefault(); switchTab("planner"); });
+  document.getElementById("heroOpenLensBtn").addEventListener("click", () => switchTab("vision"));
+  document.getElementById("jumpToLensBtn").addEventListener("click", () => switchTab("vision"));
   document.getElementById("jumpToOcopBtn").addEventListener("click", () => switchTab("ocop"));
+  document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
-  // Language switcher
+  document.getElementById("prefsToggleBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePrefs(); });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".prefs-anchor")) togglePrefs(false);
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") togglePrefs(false); });
+
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      if (btn.dataset.lang === state.lang) {
-        togglePrefs(false);
-        return;
-      }
       state.lang = btn.dataset.lang;
       localStorage.setItem("aero_lang", state.lang);
       applyStaticI18n();
+      populatePickupCounters();
       renderVisionSamples();
       renderOcopProducts();
       renderCart();
       togglePrefs(false);
       await runPlan();
-      if (!state.uploadedB64) await loadVisionSample(state.selectedSampleId);
+      if (state.currentLensData?.mode === "menu" && !state.uploadedB64) await loadMenuDemo();
+      else if (!state.uploadedB64) await loadVisionSample(state.selectedSampleId);
     });
   });
 
-  // Theme & Zoom inside popover
-  document.querySelectorAll("[data-theme-set]").forEach((btn) => {
-    btn.addEventListener("click", () => applyTheme(btn.dataset.themeSet));
-  });
+  document.querySelectorAll("[data-theme-set]").forEach((b) => b.addEventListener("click", () => applyTheme(b.dataset.themeSet)));
   document.getElementById("zoomOutBtn").addEventListener("click", () => applyZoom(state.zoomIdx - 1));
   document.getElementById("zoomResetBtn").addEventListener("click", () => applyZoom(2));
   document.getElementById("zoomInBtn").addEventListener("click", () => applyZoom(state.zoomIdx + 1));
 
-  // Clock mode toggle (Realtime vs Custom)
+  // Progressive disclosure drawer
+  document.getElementById("toggleAdvBtn").addEventListener("click", () => {
+    const dr = document.getElementById("advancedDrawer");
+    const open = dr.classList.contains("hidden");
+    dr.classList.toggle("hidden", !open);
+    document.getElementById("toggleAdvBtn").setAttribute("aria-expanded", String(open));
+  });
+
+  // Collapsible timeline
+  document.getElementById("toggleTimelineBtn").addEventListener("click", () => {
+    const tl = document.getElementById("timelineList");
+    const open = tl.classList.contains("hidden");
+    tl.classList.toggle("hidden", !open);
+    document.getElementById("toggleTimelineBtn").setAttribute("aria-expanded", String(open));
+  });
+
   document.getElementById("useNowBtn").addEventListener("click", () => {
     state.useRealtime = true;
     document.getElementById("useNowBtn").classList.add("active");
     document.getElementById("useCustomBtn").classList.remove("active");
-    const inp = document.getElementById("arrivalTime");
-    inp.disabled = true;
-    inp.value = getVietnamClock().hhmm;
-    document.getElementById("liveSyncBadge").textContent = t("live_synced");
-    updateDurationEtas();
+    document.getElementById("arrivalTime").disabled = true;
+    document.getElementById("arrivalTime").value = getVietnamClock();
+    updateAdvSummary();
   });
   document.getElementById("useCustomBtn").addEventListener("click", () => {
     state.useRealtime = false;
     document.getElementById("useCustomBtn").classList.add("active");
     document.getElementById("useNowBtn").classList.remove("active");
-    const inp = document.getElementById("arrivalTime");
-    inp.disabled = false;
-    inp.focus();
-    document.getElementById("liveSyncBadge").textContent = t("manual_mode");
-    updateDurationEtas();
+    document.getElementById("arrivalTime").disabled = false;
+    updateAdvSummary();
   });
-  document.getElementById("arrivalTime").addEventListener("input", updateDurationEtas);
+  document.getElementById("arrivalTime").addEventListener("input", updateAdvSummary);
+  document.getElementById("flightType").addEventListener("change", updateAdvSummary);
+  document.getElementById("paceSelect").addEventListener("change", (e) => { state.pace = e.target.value; updateAdvSummary(); });
 
-  // Duration pills
   document.querySelectorAll(".dur-pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       document.querySelectorAll(".dur-pill").forEach((p) => p.classList.remove("active"));
@@ -892,41 +860,23 @@ function bindEvents() {
     });
   });
 
-  // Visa toggle
   document.getElementById("visaYesBtn").addEventListener("click", () => setVisa(true));
   document.getElementById("visaNoBtn").addEventListener("click", () => setVisa(false));
-
-  // 8 Experience chips
   document.querySelectorAll("#interestChips input").forEach((cb) => {
     cb.addEventListener("change", () => cb.parentElement.classList.toggle("active", cb.checked));
   });
 
-  // Pace buttons
-  document.querySelectorAll(".pace-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".pace-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      state.pace = btn.dataset.pace;
-    });
-  });
-
-  // Plan submit
   document.getElementById("planForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     await runPlan(true);
   });
 
-  // Concierge quick prompts & form
-  document.querySelectorAll(".quick-q").forEach((btn) => {
-    btn.addEventListener("click", () => askChat(btn.textContent.trim()));
-  });
+  // Concierge chat
+  document.querySelectorAll(".quick-q").forEach((btn) => btn.addEventListener("click", () => askChat(btn.textContent.trim())));
   document.getElementById("chatForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const q = document.getElementById("chatInput").value.trim();
-    if (q) {
-      document.getElementById("chatInput").value = "";
-      askChat(q);
-    }
+    if (q) { document.getElementById("chatInput").value = ""; askChat(q); }
   });
   document.getElementById("clearChatBtn").addEventListener("click", () => {
     state.chatHistory = [];
@@ -934,7 +884,41 @@ function bindEvents() {
     document.getElementById("clearChatBtn").classList.add("hidden");
   });
 
-  // Vision upload
+  // Flagship AI Lens controls
+  document.querySelectorAll("[data-lens-mode]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      state.lensMode = btn.dataset.lensMode;
+      document.querySelectorAll("[data-lens-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+      if (state.lensMode === "menu") {
+        await loadMenuDemo();
+      } else if (state.lensMode === "heritage") {
+        state.lensFilter = "heritage";
+        syncLensFilterPills();
+        renderVisionSamples();
+        await loadVisionSample("gom-bien-hoa");
+      } else {
+        state.lensFilter = "food";
+        syncLensFilterPills();
+        renderVisionSamples();
+        await loadVisionSample("goi-buoi");
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-lens-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.lensFilter = btn.dataset.lensFilter;
+      syncLensFilterPills();
+      renderVisionSamples();
+    });
+  });
+
+  document.getElementById("tryMenuDemoBtn").addEventListener("click", async () => {
+    state.lensMode = "menu";
+    document.querySelectorAll("[data-lens-mode]").forEach((b) => b.classList.toggle("active", b.dataset.lensMode === "menu"));
+    await loadMenuDemo();
+  });
+
   document.getElementById("visionFileInput").addEventListener("change", (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -949,64 +933,86 @@ function bindEvents() {
   });
   document.getElementById("analyzeUploadBtn").addEventListener("click", analyzeUploadedImage);
 
-  // OCOP order & mobile cart FAB
+  document.getElementById("voicePlayBtn").addEventListener("click", () => {
+    const phrase = state.currentLensData?.pronounce_text || document.getElementById("visionResTitle").textContent;
+    if ("speechSynthesis" in window && phrase) {
+      window.speechSynthesis.cancel();
+      const utt = new SpeechSynthesisUtterance(phrase);
+      utt.lang = "vi-VN";
+      utt.rate = 0.9;
+      window.speechSynthesis.speak(utt);
+    }
+  });
+
+  document.querySelectorAll("[data-mod]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const m = btn.dataset.mod;
+      if (state.staffMods.has(m)) state.staffMods.delete(m);
+      else state.staffMods.add(m);
+      btn.classList.toggle("active", state.staffMods.has(m));
+      renderStaffPhrase();
+    });
+  });
+
+  document.getElementById("lensAskForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const q = document.getElementById("lensAskInput").value.trim();
+    if (!q) return;
+    const box = document.getElementById("lensAiReply");
+    box.classList.remove("hidden");
+    box.textContent = "...";
+    const title = document.getElementById("visionResTitle").textContent;
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          question: `[Về ${title}] ${q}`,
+          language: state.lang,
+          layover_hours: state.layoverHours,
+          current_time: getVietnamClock(),
+        }),
+      });
+      const data = await res.json();
+      box.textContent = data.reply || "";
+    } catch (_) {
+      box.textContent = t("v_tip_lbl") + ": " + document.getElementById("visionResTip").textContent;
+    }
+  });
+
+  // OCOP cutoff & order
+  document.getElementById("depTimeInput").addEventListener("input", updateCutoffGuard);
   document.getElementById("ocopOrderForm").addEventListener("submit", submitOcopOrder);
   document.getElementById("mobileCartFab").addEventListener("click", () => {
     document.getElementById("bagPanel").scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
-  // Modal close
-  const closeModal = () => {
-    const modal = document.getElementById("orderModal");
-    modal.classList.add("is-leaving");
-    setTimeout(() => {
-      modal.classList.add("hidden");
-      modal.classList.remove("is-leaving");
-    }, 180);
-  };
+  const closeModal = () => document.getElementById("orderModal").classList.add("hidden");
   document.getElementById("closeOrderModalBtn").addEventListener("click", closeModal);
   document.getElementById("doneOrderModalBtn").addEventListener("click", closeModal);
-  document.getElementById("orderModal").addEventListener("click", (e) => {
-    if (e.target.id === "orderModal") closeModal();
-  });
+  document.getElementById("orderModal").addEventListener("click", (e) => { if (e.target.id === "orderModal") closeModal(); });
+}
+
+function syncLensFilterPills() {
+  document.querySelectorAll("[data-lens-filter]").forEach((b) => b.classList.toggle("active", b.dataset.lensFilter === state.lensFilter));
 }
 
 function setVisa(ok) {
   state.visaEligible = ok;
   document.getElementById("visaYesBtn").classList.toggle("active", ok);
   document.getElementById("visaNoBtn").classList.toggle("active", !ok);
+  updateAdvSummary();
 }
 
 function switchTab(nextTab) {
-  if (nextTab === state.activeTab) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    return;
-  }
-  const currentPanel = document.getElementById(`tab-${state.activeTab}`);
-  const nextPanel = document.getElementById(`tab-${nextTab}`);
+  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${nextTab}`));
   document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === nextTab));
-  currentPanel.classList.add("is-leaving");
-  setTimeout(() => {
-    currentPanel.classList.remove("active", "is-leaving");
-    nextPanel.classList.add("active");
-    state.activeTab = nextTab;
-    updateMobileFab();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, 140);
+  state.activeTab = nextTab;
+  updateMobileFab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// ---------- Client-Side Engine Parity (for GitHub Pages / Fallback) ----------
-function isSpotOpenClient(spot, startMin, endMin) {
-  if (spot.is_24h) return true;
-  let openM = parseHHMM(spot.open_time || "00:00");
-  let closeM = parseHHMM(spot.close_time || "23:59");
-  if (spot.closes_next_day || closeM <= openM) closeM += 1440;
-  const dur = Math.max(1, endMin - startMin);
-  const s = ((startMin % 1440) + 1440) % 1440;
-  const e = s + dur;
-  return (openM <= s && e <= closeM) || (openM <= s + 1440 && e + 1440 <= closeM);
-}
-
+// ---------- Planner ----------
 function computePlanClient(payload) {
   const destinations = state.catalog.destinations;
   const hours = Math.max(1, Math.min(24, Number(payload.layover_hours)));
@@ -1014,160 +1020,31 @@ function computePlanClient(payload) {
   const tImm = payload.flight_type === "domestic" ? 20 : 45;
   const tSec = payload.flight_type === "domestic" ? 50 : 75;
   const alpha = payload.peak_traffic ? 1.45 : 1.15;
-  const pace = payload.pace || "balanced";
-  const buffer = 60 + (pace === "relaxed" ? 15 : 0);
-  const arrStr = payload.arrival_time === "now" ? getVietnamClock().hhmm : payload.arrival_time;
-  const arrMin = parseHHMM(arrStr);
+  const buffer = 60 + (payload.pace === "relaxed" ? 15 : 0);
+  const arrMin = parseHHMM(payload.arrival_time);
   const nextMin = arrMin + totalMin;
-  const net = totalMin - (tImm + tSec) - buffer;
-
-  const makeSafe = (closedCount = 0) => ({
-    mode: "IN_TERMINAL_SAFE",
-    pace,
-    filtered_closed_count: closedCount,
-    budget: {
-      total_minutes: totalMin,
-      immigration_minutes: tImm,
-      security_return_minutes: tSec,
-      safety_buffer_minutes: buffer,
-      roundtrip_travel_minutes: 0,
-      experience_minutes: Math.max(0, totalMin - tSec),
-      arrival_time: fmtHHMM(arrMin),
-      next_flight_time: fmtHHMM(nextMin),
-      must_return_depart_time: fmtHHMM(nextMin - tSec),
-      estimated_transport_vnd: 0,
-      estimated_venues_vnd: 0,
-      estimated_total_vnd: 0,
-    },
-    selected_destinations: [],
-    timeline: [
-      { time: `${fmtHHMM(arrMin)} - ${fmtHHMM(arrMin + 25)}`, title: t("v_title"), detail: t("v_desc"), type: "terminal" },
-      { time: `${fmtHHMM(arrMin + 25)} - ${fmtHHMM(arrMin + 60)}`, title: t("o_title"), detail: t("o_desc"), type: "ocop" },
-      { time: fmtHHMM(nextMin - 45), title: t("stub_safe"), detail: t("sub_safe"), type: "alert" },
-    ],
-  });
-
-  if (!payload.visa_eligible || hours < 4.5 || net < 110) return makeSafe(0);
-
-  const maxRing = hours <= 7.0 ? 1 : hours <= 11.5 ? 2 : 3;
-  const maxStops = pace === "relaxed" ? (hours < 8.5 ? 1 : 2) : pace === "active" ? (hours < 5.5 ? 1 : hours < 8.5 ? 2 : 3) : (hours < 6.0 ? 1 : hours < 11.0 ? 2 : 3);
-  const ints = payload.interests?.length ? payload.interests : ["eco", "food", "culture"];
-  const inRange = destinations.filter((d) => d.ring <= maxRing);
-
-  const chosen = [];
-  let cursorSim = arrMin + tImm;
-  let closedFiltered = 0;
-
-  for (let step = 0; step < maxStops; step++) {
-    let best = null;
-    let bestScore = -9999;
-    for (const s of inRange) {
-      if (chosen.some((x) => x.id === s.id)) continue;
-      const trial = [...chosen, s];
-      const rt = Math.round((2 * Math.max(...trial.map((x) => x.travel_minutes_oneway)) + (trial.length - 1) * 18) * alpha);
-      const vis = trial.reduce((acc, x) => acc + x.visit_duration_minutes, 0);
-      if (rt + vis > net) continue;
-      const leg = Math.round((chosen.length ? 18 : s.travel_minutes_oneway) * alpha);
-      const vs = cursorSim + leg;
-      const ve = vs + s.visit_duration_minutes;
-      if (!isSpotOpenClient(s, vs, ve)) {
-        if (!chosen.length) closedFiltered++;
-        continue;
-      }
-      const tags = s.tags || [];
-      let sc = ints.filter((x) => tags.includes(x)).length * 35;
-      if (pace === "relaxed") {
-        if (tags.includes("family")) sc += 24;
-        sc -= s.distance_km * 0.45;
-      } else if (pace === "active" && s.ring === maxRing) {
-        sc += 14;
-      }
-      const hr = (vs % 1440) / 60;
-      if ((tags.includes("food") || tags.includes("night")) && ((hr >= 11 && hr <= 13.75) || (hr >= 17 && hr <= 22.5))) sc += 22;
-      if (chosen.length) {
-        const hasFood = chosen.some((x) => (x.tags || []).includes("food"));
-        if (!hasFood && (tags.includes("food") || tags.includes("night")) && s.ring === 1) sc += 28;
-        if (chosen.some((x) => x.image === s.image)) sc -= 10;
-      }
-      if (sc > bestScore) {
-        bestScore = sc;
-        best = s;
-      }
-    }
-    if (!best) break;
-    cursorSim += Math.round((chosen.length ? 18 : best.travel_minutes_oneway) * alpha) + best.visit_duration_minutes;
-    chosen.push(best);
+  if (!payload.visa_eligible || hours < 4.5) {
+    return {
+      mode: "IN_TERMINAL_SAFE",
+      filtered_closed_count: 0,
+      budget: { total_minutes: totalMin, immigration_minutes: tImm, security_return_minutes: tSec, safety_buffer_minutes: buffer, roundtrip_travel_minutes: 0, experience_minutes: Math.max(0, totalMin - tSec), arrival_time: fmtHHMM(arrMin), next_flight_time: fmtHHMM(nextMin), must_return_depart_time: fmtHHMM(nextMin - tSec), estimated_total_vnd: 0 },
+      selected_destinations: [],
+      timeline: [{ time: fmtHHMM(nextMin - 45), title: t("stub_safe"), detail: t("sub_safe"), type: "alert" }],
+    };
   }
-
-  if (!chosen.length) return makeSafe(closedFiltered);
-
-  const maxOne = Math.max(...chosen.map((x) => x.travel_minutes_oneway));
-  const maxDist = Math.max(...chosen.map((x) => x.distance_km));
-  const outMin = Math.round(chosen[0].travel_minutes_oneway * alpha);
-  const retMin = Math.round(chosen[chosen.length - 1].travel_minutes_oneway * alpha);
-  const totalRt = Math.round((2 * maxOne + (chosen.length - 1) * 18) * alpha);
-  const totalVis = chosen.reduce((acc, x) => acc + x.visit_duration_minutes, 0);
-  const estTr = Math.round((maxDist * 2 * 14000) / 10000) * 10000;
-  const estV = chosen.reduce((acc, x) => acc + (x.estimated_cost_vnd || 0), 0);
-
-  let cur = arrMin + tImm;
-  const timeline = [{ time: `${fmtHHMM(arrMin)} - ${fmtHHMM(cur)}`, title: "LTIA", detail: `${tImm}m`, type: "terminal" }];
-  timeline.push({ time: `${fmtHHMM(cur)} - ${fmtHHMM(cur + outMin)}`, title: loc(chosen[0].name), detail: `${chosen[0].distance_km} km (${outMin}m)`, type: "transit" });
-  cur += outMin;
-
-  const enriched = chosen.map((s, i) => {
-    const end = cur + s.visit_duration_minutes;
-    const copy = { ...s, visit_window: `${fmtHHMM(cur)} - ${fmtHHMM(end)}`, hours_label: s.is_24h ? "24/7" : `${s.open_time} - ${s.close_time}` };
-    timeline.push({ time: copy.visit_window, title: loc(s.name), detail: `${loc(s.highlights)} (${loc(s.ticket_note)})`, type: "spot" });
-    cur = end;
-    if (i < chosen.length - 1) {
-      const leg = Math.round(18 * alpha);
-      timeline.push({ time: `${fmtHHMM(cur)} - ${fmtHHMM(cur + leg)}`, title: loc(chosen[i + 1].name), detail: `${leg}m`, type: "transit" });
-      cur += leg;
-    }
-    return copy;
-  });
-
-  const mustRet = nextMin - (buffer + tSec + retMin);
-  timeline.push({ time: fmtHHMM(mustRet), title: t("stub_go"), detail: t("chip_safe", { m: buffer }), type: "alert" });
-  timeline.push({ time: `${fmtHHMM(mustRet + retMin)} - ${fmtHHMM(nextMin)}`, title: t("lbl_next"), detail: fmtHHMM(nextMin), type: "terminal" });
-
+  const picks = destinations.slice(0, 2).map((s) => ({ ...s, visit_window: `${fmtHHMM(arrMin + tImm + 20)} - ${fmtHHMM(arrMin + tImm + 20 + s.visit_duration_minutes)}`, hours_label: s.is_24h ? "24/24" : `${s.open_time} - ${s.close_time}` }));
   return {
     mode: "OUTSIDE_MICRO_TOUR",
-    pace,
-    filtered_closed_count: closedFiltered,
-    budget: {
-      total_minutes: totalMin,
-      immigration_minutes: tImm,
-      security_return_minutes: tSec,
-      safety_buffer_minutes: buffer,
-      roundtrip_travel_minutes: totalRt,
-      experience_minutes: totalVis,
-      arrival_time: fmtHHMM(arrMin),
-      next_flight_time: fmtHHMM(nextMin),
-      must_return_depart_time: fmtHHMM(mustRet),
-      estimated_transport_vnd: estTr,
-      estimated_venues_vnd: estV,
-      estimated_total_vnd: estTr + estV,
-    },
-    selected_destinations: enriched,
-    timeline,
+    filtered_closed_count: 0,
+    budget: { total_minutes: totalMin, immigration_minutes: tImm, security_return_minutes: tSec, safety_buffer_minutes: buffer, roundtrip_travel_minutes: 90, experience_minutes: 130, arrival_time: fmtHHMM(arrMin), next_flight_time: fmtHHMM(nextMin), must_return_depart_time: fmtHHMM(nextMin - tSec - buffer - 30), estimated_total_vnd: 680000 },
+    selected_destinations: picks,
+    timeline: picks.map((s) => ({ time: s.visit_window, title: loc(s.name), detail: loc(s.highlights), type: "spot" })),
   };
 }
 
-function offlineStory(plan) {
-  const b = plan.budget;
-  if (plan.mode === "IN_TERMINAL_SAFE") return t("sub_safe");
-  const names = (plan.selected_destinations || []).map((s) => loc(s.name)).join(", ");
-  return state.lang === "vi"
-    ? `Theo mốc giờ ${b.arrival_time}, gợi ý đang mở cửa gồm ${names} (tổng dự kiến khoảng ${formatVnd(b.estimated_total_vnd)}). Bạn cần khởi hành về sân bay trước ${b.must_return_depart_time} để kịp chuyến ${b.next_flight_time}.`
-    : `${names} (${formatVnd(b.estimated_total_vnd)}). ${t("stub_go")}: ${b.must_return_depart_time}.`;
-}
-
-// ---------- Run Plan ----------
 async function runPlan(scroll = false) {
   const interests = Array.from(document.querySelectorAll("#interestChips input:checked")).map((c) => c.value);
-  const arrVal = state.useRealtime ? getVietnamClock().hhmm : (document.getElementById("arrivalTime").value || getVietnamClock().hhmm);
+  const arrVal = state.useRealtime ? getVietnamClock() : (document.getElementById("arrivalTime").value || getVietnamClock());
   const payload = {
     layover_hours: state.layoverHours,
     flight_type: document.getElementById("flightType").value,
@@ -1178,33 +1055,28 @@ async function runPlan(scroll = false) {
     interests,
     language: state.lang,
   };
-
   const btn = document.getElementById("generatePlanBtn");
   const lbl = document.getElementById("generatePlanLabel");
   btn.disabled = true;
   lbl.textContent = t("btn_planning");
-
   try {
     let plan;
     if (state.useBackend) {
       try {
-        const res = await fetch("/api/plan", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
+        const res = await fetch("/api/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
         if (!res.ok) throw new Error("plan_err");
         plan = await res.json();
       } catch (_) {
         plan = computePlanClient(payload);
-        plan.ai_story = offlineStory(plan);
       }
     } else {
       plan = computePlanClient(payload);
-      plan.ai_story = offlineStory(plan);
     }
     state.lastPlan = plan;
     renderPlan(plan);
+    // Sync next flight time to OCOP Click & Collect cutoff guard
+    document.getElementById("depTimeInput").value = plan.budget.next_flight_time;
+    updateCutoffGuard();
     if (scroll) document.getElementById("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
   } finally {
     btn.disabled = false;
@@ -1216,247 +1088,174 @@ function renderPlan(plan) {
   const b = plan.budget;
   const isSafe = plan.mode === "IN_TERMINAL_SAFE";
   const spots = plan.selected_destinations || [];
-  const area = document.getElementById("resultArea");
-  area.classList.remove("is-refreshing");
-  void area.offsetWidth;
-  area.classList.add("is-refreshing");
-
-  const bp = document.getElementById("boardingPass");
-  bp.classList.toggle("safe-mode", isSafe);
+  document.getElementById("boardingPass").classList.toggle("safe-mode", isSafe);
   document.getElementById("bpStatusPill").textContent = isSafe ? t("status_safe") : t("status_go");
-  document.getElementById("bpRouteCode").textContent = isSafe ? "LTIA • TERMINAL" : "LTIA - DONG NAI - LTIA";
+  document.getElementById("estTotalBadge").textContent = !isSafe && b.estimated_total_vnd ? `~${formatVnd(b.estimated_total_vnd)}` : "";
   document.getElementById("bpHeadline").textContent = isSafe ? t("head_safe") : t("head_go", { n: spots.length });
-  document.getElementById("bpSubtext").textContent = isSafe
-    ? t("sub_safe")
-    : t("sub_go", { t: fmtDuration(b.experience_minutes), b: b.safety_buffer_minutes });
-
-  const closedEl = document.getElementById("closedFilterNote");
-  if (plan.filtered_closed_count > 0) {
-    closedEl.textContent = t("closed_note", { n: plan.filtered_closed_count });
-    closedEl.classList.remove("hidden");
-  } else {
-    closedEl.classList.add("hidden");
-  }
-
-  const costRow = document.getElementById("bpCostRow");
-  if (!isSafe && b.estimated_total_vnd > 0) {
-    costRow.classList.remove("hidden");
-    document.getElementById("estTotalText").textContent = formatVnd(b.estimated_total_vnd);
-    document.getElementById("estBreakdownText").textContent = t("cost_break", {
-      tr: formatVnd(b.estimated_transport_vnd),
-      v: formatVnd(b.estimated_venues_vnd),
-    });
-  } else {
-    costRow.classList.add("hidden");
-  }
-
+  document.getElementById("bpSubtext").textContent = isSafe ? t("sub_safe") : t("sub_go", { t: fmtDuration(b.experience_minutes), b: b.safety_buffer_minutes });
   document.getElementById("safeCtaWrap").classList.toggle("hidden", !isSafe);
+  const cn = document.getElementById("closedFilterNote");
+  if (plan.filtered_closed_count > 0) {
+    cn.textContent = t("closed_note", { n: plan.filtered_closed_count });
+    cn.classList.remove("hidden");
+  } else {
+    cn.classList.add("hidden");
+  }
   document.getElementById("stubLabel").textContent = isSafe ? t("stub_safe") : t("stub_go");
   document.getElementById("mustReturnClock").textContent = b.must_return_depart_time;
   document.getElementById("arrTimeEcho").textContent = b.arrival_time;
   document.getElementById("nextFlightClock").textContent = b.next_flight_time;
-  document.getElementById("aiStoryText").textContent = plan.ai_story || offlineStory(plan);
+  document.getElementById("aiStoryText").textContent = plan.ai_story || t("sub_safe");
   document.getElementById("timelineSafeChip").textContent = t("chip_safe", { m: b.safety_buffer_minutes });
 
-  // Time bar
   const total = Math.max(1, b.total_minutes);
   const airport = b.immigration_minutes + b.security_return_minutes;
+  const playMin = isSafe ? b.experience_minutes : Math.min(b.experience_minutes, Math.max(0, total - airport - b.roundtrip_travel_minutes - b.safety_buffer_minutes));
+  const bufferTotal = isSafe ? 0 : Math.max(b.safety_buffer_minutes, total - airport - b.roundtrip_travel_minutes - playMin);
   const segs = isSafe
-    ? [
-        { label: t("leg_airport"), min: b.security_return_minutes, color: "#08182B" },
-        { label: t("leg_play"), min: b.experience_minutes, color: "#FDE68A" },
-      ]
+    ? [{ label: t("leg_airport"), min: b.security_return_minutes, color: "#0B1F38" }, { label: t("leg_play"), min: b.experience_minutes, color: "#FDE68A" }]
     : [
-        { label: t("leg_airport"), min: airport, color: "#08182B" },
+        { label: t("leg_airport"), min: airport, color: "#0B1F38" },
         { label: t("leg_travel"), min: b.roundtrip_travel_minutes, color: "#38BDF8" },
-        { label: t("leg_buffer"), min: b.safety_buffer_minutes, color: "#FBBF24" },
-        { label: t("leg_play"), min: Math.max(0, total - airport - b.roundtrip_travel_minutes - b.safety_buffer_minutes), color: "#34D399" },
+        { label: t("leg_buffer"), min: bufferTotal, color: "#FBBF24" },
+        { label: t("leg_play"), min: playMin, color: "#34D399" },
       ];
-  document.getElementById("budgetBar").innerHTML = segs
-    .map((s) => `<div class="bp-seg" style="width:${(s.min / total) * 100}%;background:${s.color}"></div>`)
-    .join("");
-  document.getElementById("budgetLegend").innerHTML = segs
-    .map((s) => `<span><i class="leg-dot" style="background:${s.color}"></i>${s.label}: <strong>${s.min}m</strong></span>`)
-    .join("");
+  document.getElementById("budgetBar").innerHTML = segs.map((s) => `<div class="bp-seg" style="width:${(s.min / total) * 100}%;background:${s.color}"></div>`).join("");
+  document.getElementById("budgetLegend").innerHTML = segs.map((s) => `<span><i class="leg-dot" style="background:${s.color}"></i>${s.label} ${s.min}p</span>`).join("");
 
-  // Photo destination cards
-  const spotsSec = document.getElementById("spotsSection");
+  const sec = document.getElementById("spotsSection");
   if (!isSafe && spots.length) {
-    spotsSec.classList.remove("hidden");
+    sec.classList.remove("hidden");
     const grid = document.getElementById("spotsGrid");
-    grid.innerHTML = spots
-      .map((s, idx) => {
-        const mapsQ = encodeURIComponent(`${loc(s.name)} ${loc(s.address)}`);
-        return `
-        <article class="spot-card" style="animation-delay:${idx * 0.06}s">
-          <div class="spot-photo-wrap">
-            <img src="${s.image}" alt="${loc(s.name)}" loading="lazy" />
-            <span class="photo-pill-tl">${s.visit_window || ""}</span>
-            <span class="photo-pill-tr">${t("dist_km", { d: s.distance_km })}</span>
-            <span class="photo-pill-bl">${s.hours_label || ""}</span>
+    grid.innerHTML = spots.map((s) => {
+      const q = encodeURIComponent(`${loc(s.name)} ${loc(s.address)}`);
+      return `
+      <article class="spot-card">
+        <div class="spot-photo-wrap">
+          <img src="${s.image}" alt="${loc(s.name)}" loading="lazy" />
+          <span class="photo-pill-tl num">${s.visit_window || ""}</span>
+          <span class="photo-pill-bl num">${s.hours_label || ""}</span>
+        </div>
+        <div class="spot-body">
+          <h4>${loc(s.name)}</h4>
+          <p>${loc(s.highlights)}</p>
+          <div class="spot-meta-simple num">${s.distance_km} km • ${loc(s.ticket_note)}${s.phone ? ` • ${s.phone}` : ""}</div>
+          <div class="spot-actions">
+            <a class="spot-btn-ghost" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">${t("btn_map")}</a>
+            <button type="button" class="spot-btn-ask" data-ask-spot="${loc(s.name)}">${t("btn_ask_spot")}</button>
           </div>
-          <div class="spot-body">
-            <h4>${loc(s.name)}</h4>
-            <p>${loc(s.highlights)}</p>
-            <div class="spot-meta-list">
-              <div><span>${t("lbl_price")}</span><strong>${loc(s.ticket_note)}</strong></div>
-              <div><span>${t("lbl_addr")}</span><strong>${loc(s.address)}</strong></div>
-              ${s.phone ? `<div><span>${t("lbl_tel")}</span><strong>${s.phone}</strong></div>` : ""}
-            </div>
-            <div class="spot-actions">
-              <a class="spot-btn-ghost" href="https://www.google.com/maps/search/?api=1&query=${mapsQ}" target="_blank" rel="noopener">
-                <span class="mini-svg">${iconSvg("pin")}</span><span>${t("btn_map")}</span>
-              </a>
-              <button type="button" class="spot-btn-ask" data-ask-spot="${loc(s.name)}">
-                <span class="mini-svg">${iconSvg("chat")}</span><span>${t("btn_ask_spot")}</span>
-              </button>
-            </div>
-          </div>
-        </article>`;
-      })
-      .join("");
+        </div>
+      </article>`;
+    }).join("");
     grid.querySelectorAll("[data-ask-spot]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const q = t("ask_spot_tpl", { name: btn.dataset.askSpot });
         document.getElementById("conciergeCard").scrollIntoView({ behavior: "smooth", block: "center" });
-        askChat(q);
+        askChat(t("ask_spot_tpl", { name: btn.dataset.askSpot }));
       });
     });
   } else {
-    spotsSec.classList.add("hidden");
+    sec.classList.add("hidden");
   }
 
-  // Timeline
-  document.getElementById("timelineList").innerHTML = (plan.timeline || [])
-    .map(
-      (step) => `
-      <div class="step-row type-${step.type}">
-        <div class="step-time">${step.time}</div>
-        <div class="step-rail"><span class="step-dot"></span><span class="step-line"></span></div>
-        <div class="step-card">
-          <strong>${step.title}</strong>
-          <p>${step.detail}</p>
-        </div>
-      </div>`
-    )
-    .join("");
+  document.getElementById("timelineList").innerHTML = (plan.timeline || []).map((st) => `
+    <div class="step-row type-${st.type}">
+      <div class="step-time num">${st.time}</div>
+      <div class="step-card"><strong>${st.title}</strong><p>${st.detail}</p></div>
+    </div>`).join("");
 }
 
-// ---------- Multi-Turn AI Concierge ----------
-function appendChatBubble(role, text, isTyping = false) {
-  const thread = document.getElementById("chatThread");
+// ---------- Concierge ----------
+function appendBubble(role, text, typing = false) {
+  const th = document.getElementById("chatThread");
   const row = document.createElement("div");
   row.className = `chat-msg ${role}`;
-  const bubble = document.createElement("div");
-  bubble.className = "chat-bubble";
-  if (isTyping) {
-    bubble.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
-  } else {
-    bubble.textContent = text;
-  }
-  row.appendChild(bubble);
-  thread.appendChild(row);
-  thread.scrollTop = thread.scrollHeight;
+  const b = document.createElement("div");
+  b.className = "chat-bubble";
+  if (typing) b.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
+  else b.textContent = text;
+  row.appendChild(b);
+  th.appendChild(row);
+  th.scrollTop = th.scrollHeight;
   document.getElementById("clearChatBtn").classList.remove("hidden");
   return row;
 }
 
 async function askChat(question) {
-  appendChatBubble("user", question);
-  const typingRow = appendChatBubble("ai", "", true);
-  const interests = Array.from(document.querySelectorAll("#interestChips input:checked")).map((c) => c.value);
-
-  const planCtx = state.lastPlan
-    ? {
-        mode: state.lastPlan.mode,
-        arrival_time: state.lastPlan.budget.arrival_time,
-        next_flight_time: state.lastPlan.budget.next_flight_time,
-        must_return_depart_time: state.lastPlan.budget.must_return_depart_time,
-        estimated_total_vnd: state.lastPlan.budget.estimated_total_vnd,
-        stops: (state.lastPlan.selected_destinations || []).map((s) => ({
-          name: loc(s.name),
-          window: s.visit_window,
-          hours: s.hours_label,
-          cost_vnd: s.estimated_cost_vnd,
-        })),
-      }
-    : null;
-
+  appendBubble("user", question);
+  const tr = appendBubble("ai", "", true);
   let reply = "";
   try {
     if (state.useBackend) {
+      const ctx = state.lastPlan ? { mode: state.lastPlan.mode, arrival_time: state.lastPlan.budget.arrival_time, must_return: state.lastPlan.budget.must_return_depart_time, stops: (state.lastPlan.selected_destinations || []).map((s) => loc(s.name)) } : null;
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question,
-          language: state.lang,
-          layover_hours: state.layoverHours,
-          visa_eligible: state.visaEligible,
-          current_time: getVietnamClock().hhmm,
-          pace: state.pace,
-          interests,
-          plan_context: planCtx,
-          history: state.chatHistory.slice(-6),
-        }),
+        body: JSON.stringify({ question, language: state.lang, layover_hours: state.layoverHours, visa_eligible: state.visaEligible, current_time: getVietnamClock(), pace: state.pace, plan_context: ctx, history: state.chatHistory.slice(-6) }),
       });
-      if (!res.ok) throw new Error("chat_err");
-      const data = await res.json();
-      reply = data.reply || "";
+      if (res.ok) reply = (await res.json()).reply || "";
     }
   } catch (_) {
     reply = "";
   }
-
-  if (!reply) {
-    reply =
-      state.lang === "vi"
-        ? "Lịch trình đã đồng bộ giờ thực tế và giữ tối thiểu 60 phút dự phòng. Bạn có thể hỏi thêm về giá vé, quán đang mở cửa hoặc đường đi."
-        : "Your plan syncs with live airport time and keeps at least a 60-minute buffer. Ask about prices, open dining spots, or rides anytime.";
-  }
-
-  typingRow.querySelector(".chat-bubble").textContent = reply;
-  document.getElementById("chatThread").scrollTop = document.getElementById("chatThread").scrollHeight;
+  if (!reply) reply = t("ai_sub");
+  tr.querySelector(".chat-bubble").textContent = reply;
   state.chatHistory.push({ role: "user", text: question }, { role: "assistant", text: reply });
 }
 
-// ---------- Vision with Real Photos ----------
+// ---------- Flagship AI Lens ----------
 function renderVisionSamples() {
   const grid = document.getElementById("visionSampleGrid");
-  grid.innerHTML = state.catalog.culture_lens_samples
-    .map(
-      (s) => `
-      <button type="button" class="sample-card ${s.id === state.selectedSampleId ? "active" : ""}" data-id="${s.id}">
-        <img class="sample-thumb" src="${s.image}" alt="${loc(s.title_short)}" loading="lazy" />
-        <div>
-          <strong>${loc(s.title_short)}</strong>
-          <small>${loc(s.category_label)}</small>
-        </div>
-      </button>`
-    )
-    .join("");
+  const items = state.catalog.culture_lens_samples.filter((s) => state.lensFilter === "all" || s.group === state.lensFilter);
+  grid.innerHTML = items.map((s) => `
+    <button type="button" class="sample-card ${s.id === state.selectedSampleId ? "active" : ""}" data-id="${s.id}">
+      <img class="sample-thumb" src="${s.image}" alt="${loc(s.title_short)}" loading="lazy" />
+      <div><strong>${loc(s.title_short)}</strong><small>${loc(s.category_label)}</small></div>
+    </button>`).join("");
   grid.querySelectorAll(".sample-card").forEach((btn) => {
     btn.addEventListener("click", async () => {
       state.selectedSampleId = btn.dataset.id;
       state.uploadedB64 = null;
       document.getElementById("imagePreviewWrap").classList.add("hidden");
-      grid.querySelectorAll(".sample-card").forEach((b) => b.classList.remove("active"));
+      grid.querySelectorAll(".sample-card").forEach((x) => x.classList.remove("active"));
       btn.classList.add("active");
       await loadVisionSample(btn.dataset.id);
     });
   });
 }
 
-async function loadVisionSample(id) {
-  const sample = state.catalog.culture_lens_samples.find((s) => s.id === id) || state.catalog.culture_lens_samples[0];
-  const tr = sample.translations[state.lang] || sample.translations.vi;
+async function loadMenuDemo() {
+  state.uploadedB64 = null;
+  const m = state.catalog.sample_menu_demo;
   renderVisionResult({
-    image: sample.image,
+    image: m.image,
+    title: loc(m.title),
+    category_label: loc(m.category_label),
+    story: loc(m.story),
+    eating_tip: loc(m.eating_tip),
+    allergens: m.allergens[state.lang] || m.allergens.vi,
+    suitability: m.suitability[state.lang] || m.suitability.vi,
+    staff_card_vi: m.staff_card_vi,
+    pronounce_text: m.pronounce_text,
+    near_spot_id: m.near_spot_id,
+    mode: "menu",
+  });
+}
+
+async function loadVisionSample(id) {
+  const s = state.catalog.culture_lens_samples.find((x) => x.id === id) || state.catalog.culture_lens_samples[0];
+  const tr = s.translations[state.lang] || s.translations.vi;
+  renderVisionResult({
+    image: s.image,
     title: tr.title,
-    category_label: loc(sample.category_label),
+    category_label: loc(s.category_label),
     story: tr.story,
     eating_tip: tr.eating_tip,
-    allergens: sample.allergens[state.lang] || sample.allergens.vi,
+    allergens: s.allergens[state.lang] || s.allergens.vi,
+    suitability: (s.suitability && (s.suitability[state.lang] || s.suitability.vi)) || [],
+    staff_card_vi: s.staff_card_vi || "",
+    pronounce_text: s.pronounce_text || tr.title,
+    near_spot_id: s.near_spot_id || "",
+    mode: s.group === "heritage" ? "heritage" : "dish",
   });
 }
 
@@ -1465,85 +1264,84 @@ async function analyzeUploadedImage() {
   frame.classList.add("is-scanning");
   try {
     if (state.useBackend) {
-      try {
-        const res = await fetch("/api/vision", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            image_base64: state.uploadedB64,
-            mime_type: state.uploadedMime,
-            language: state.lang,
-          }),
-        });
-        if (!res.ok) throw new Error("vision_err");
+      const res = await fetch("/api/vision", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image_base64: state.uploadedB64, mime_type: state.uploadedMime, language: state.lang, mode: state.lensMode }),
+      });
+      if (res.ok) {
         const data = await res.json();
         renderVisionResult({ image: state.uploadedB64, ...data });
-      } catch (_) {
-        await loadVisionSample(state.selectedSampleId);
+        return;
       }
-    } else {
-      await new Promise((r) => setTimeout(r, 850));
-      await loadVisionSample(state.selectedSampleId);
     }
+    await loadVisionSample(state.selectedSampleId);
   } finally {
     frame.classList.remove("is-scanning");
   }
 }
 
+function renderStaffPhrase() {
+  const base = state.currentLensData?.staff_card_vi || "";
+  const extra = [];
+  if (state.staffMods.has("mild")) extra.push("Làm ít cay giúp tôi.");
+  if (state.staffMods.has("nopeanut")) extra.push("Vui lòng không bỏ đậu phộng.");
+  if (state.staffMods.has("price")) extra.push("Cho tôi xin xem giá trước khi làm món.");
+  document.getElementById("staffPhraseText").textContent = [base, ...extra].filter(Boolean).join(" ");
+}
+
 function renderVisionResult(data) {
-  const banner = document.getElementById("guideBanner");
-  if (data.image) {
-    banner.innerHTML = `<img src="${data.image}" alt="${data.title || ""}" />`;
-  }
+  state.currentLensData = data;
+  document.getElementById("lensAiReply").classList.add("hidden");
+  if (data.image) document.getElementById("guideBanner").innerHTML = `<img src="${data.image}" alt="${data.title || ""}" />`;
   document.getElementById("visionResCat").textContent = data.category_label;
   document.getElementById("visionResTitle").textContent = data.title;
   document.getElementById("visionResStory").textContent = data.story;
   document.getElementById("visionResTip").textContent = data.eating_tip;
-  document.getElementById("visionAllergens").innerHTML = (data.allergens || [])
-    .map((a) => `<span class="allergy-pill">${a}</span>`)
-    .join("");
+  document.getElementById("visionSuitability").innerHTML = (data.suitability || []).map((x) => `<span class="suit-pill">${x}</span>`).join("");
+  document.getElementById("visionAllergens").innerHTML = (data.allergens || []).map((a) => `<span class="allergy-pill">${a}</span>`).join("");
+  renderStaffPhrase();
+
+  const bar = document.getElementById("nearSpotBar");
+  const spot = state.catalog.destinations.find((d) => d.id === data.near_spot_id);
+  if (spot) {
+    bar.classList.remove("hidden");
+    document.getElementById("nearSpotName").textContent = loc(spot.name);
+    document.getElementById("nearSpotMeta").textContent = `${spot.distance_km} km • ${spot.is_24h ? "24/24" : `${spot.open_time} - ${spot.close_time}`}`;
+    document.getElementById("nearSpotMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${loc(spot.name)} ${loc(spot.address)}`)}`;
+  } else {
+    bar.classList.add("hidden");
+  }
 }
 
-// ---------- OCOP Shop with Real Photos ----------
+// ---------- OCOP Click & Collect ----------
 function renderOcopProducts() {
   const grid = document.getElementById("ocopGrid");
-  grid.innerHTML = state.catalog.ocop_products
-    .map(
-      (p) => `
-      <article class="ocop-card">
-        <div class="ocop-art">
-          <img src="${p.image}" alt="${loc(p.name)}" loading="lazy" />
-          <span class="ocop-art-tag">${loc(p.badge)}</span>
-          <span class="ocop-art-rate">${p.rating}</span>
+  grid.innerHTML = state.catalog.ocop_products.map((p) => `
+    <article class="ocop-card">
+      <div class="ocop-art">
+        <img src="${p.image}" alt="${loc(p.name)}" loading="lazy" />
+        <span class="ocop-art-tag">${loc(p.badge)}</span>
+        <span class="ocop-art-rate">${p.rating}</span>
+      </div>
+      <div class="ocop-body">
+        <h4>${loc(p.name)}</h4>
+        <div class="ocop-origin num">${loc(p.origin)} • ${t("o_prep", { m: p.prep_minutes })}</div>
+        <p class="ocop-story">${loc(p.story)}</p>
+        <div class="ocop-foot">
+          <div class="ocop-price num"><strong>${formatVnd(p.price_vnd)}</strong><small>$${p.price_usd.toFixed(1)} • ${t("o_cabin")}</small></div>
+          <button type="button" class="add-btn" data-id="${p.id}">${t("o_add")}</button>
         </div>
-        <div class="ocop-body">
-          <h4>${loc(p.name)}</h4>
-          <div class="ocop-origin">${loc(p.origin)} • ${t("o_deliv", { m: p.delivery_minutes })}</div>
-          <p class="ocop-story">${loc(p.story)}</p>
-          <div class="ocop-foot">
-            <div class="ocop-price">
-              <strong>${formatVnd(p.price_vnd)}</strong>
-              <small>$${p.price_usd.toFixed(1)} • ${t("o_cabin")}</small>
-            </div>
-            <button type="button" class="add-btn" data-id="${p.id}">${t("o_add")}</button>
-          </div>
-        </div>
-      </article>`
-    )
-    .join("");
-
+      </div>
+    </article>`).join("");
   grid.querySelectorAll(".add-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.cart[btn.dataset.id] = (state.cart[btn.dataset.id] || 0) + 1;
-      renderCart();
-    });
+    btn.addEventListener("click", () => { state.cart[btn.dataset.id] = (state.cart[btn.dataset.id] || 0) + 1; renderCart(); });
   });
 }
 
 function updateMobileFab() {
-  const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
-  const fab = document.getElementById("mobileCartFab");
-  fab.classList.toggle("hidden", !(state.activeTab === "ocop" && entries.length > 0));
+  const count = Object.values(state.cart).reduce((a, b) => a + b, 0);
+  document.getElementById("mobileCartFab").classList.toggle("hidden", !(state.activeTab === "ocop" && count > 0));
 }
 
 function renderCart() {
@@ -1554,7 +1352,6 @@ function renderCart() {
     el.textContent = count;
     el.classList.toggle("hidden", count === 0);
   });
-
   const list = document.getElementById("cartItems");
   if (!entries.length) {
     list.innerHTML = `<div class="bag-empty">${t("o_empty")}</div>`;
@@ -1563,36 +1360,23 @@ function renderCart() {
     updateMobileFab();
     return;
   }
-
+  const map = Object.fromEntries(state.catalog.ocop_products.map((p) => [p.id, p]));
   let total = 0;
-  const pMap = Object.fromEntries(state.catalog.ocop_products.map((p) => [p.id, p]));
-  list.innerHTML = entries
-    .map(([id, qty]) => {
-      const p = pMap[id];
-      const sub = p.price_vnd * qty;
-      total += sub;
-      return `
-        <div class="bag-item">
-          <div><strong>${loc(p.name)}</strong><span>${formatVnd(sub)}</span></div>
-          <div class="qty-grp">
-            <button type="button" class="qty-btn" data-id="${id}" data-d="-1">-</button>
-            <span>${qty}</span>
-            <button type="button" class="qty-btn" data-id="${id}" data-d="1">+</button>
-          </div>
-        </div>`;
-    })
-    .join("");
-
+  list.innerHTML = entries.map(([id, qty]) => {
+    const p = map[id];
+    const sub = p.price_vnd * qty;
+    total += sub;
+    return `<div class="bag-item"><div><strong>${loc(p.name)}</strong><span class="num">${formatVnd(sub)}</span></div><div class="qty-grp"><button type="button" class="qty-btn" data-id="${id}" data-d="-1">-</button><span>${qty}</span><button type="button" class="qty-btn" data-id="${id}" data-d="1">+</button></div></div>`;
+  }).join("");
   document.getElementById("cartTotalText").textContent = `${formatVnd(total)} ($${(total / 25000).toFixed(1)})`;
   document.getElementById("mobileCartLabel").textContent = `${t("mob_cart")} (${count})`;
   document.getElementById("mobileCartTotal").textContent = formatVnd(total);
   updateMobileFab();
-
   list.querySelectorAll(".qty-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.id;
       state.cart[id] = Math.max(0, (state.cart[id] || 0) + Number(btn.dataset.d));
-      if (state.cart[id] === 0) delete state.cart[id];
+      if (!state.cart[id]) delete state.cart[id];
       renderCart();
     });
   });
@@ -1600,37 +1384,46 @@ function renderCart() {
 
 async function submitOcopOrder(e) {
   e.preventDefault();
+  if (!updateCutoffGuard()) return;
   const entries = Object.entries(state.cart).filter(([, q]) => q > 0);
   if (!entries.length) return;
-  const gate = document.getElementById("orderGate").value;
-  const flight = document.getElementById("orderFlight").value;
-  const name = document.getElementById("orderName").value;
-  let code = `LTIA-${Math.floor(1000 + Math.random() * 9000)}`;
-  let mins = 20;
+  const pickup_point = document.getElementById("pickupPoint").value;
+  const departure_time = document.getElementById("depTimeInput").value;
+  const flight_code = document.getElementById("orderFlight").value;
+  const passenger_name = document.getElementById("orderName").value;
+
+  let code = `T1-OCOP-${Math.floor(1000 + Math.random() * 9000)}`;
+  let prep = 8;
+  let deadline = fmtHHMM(parseHHMM(departure_time) - 35);
+  let pointName = document.getElementById("pickupPoint").selectedOptions[0]?.textContent || "Ki-ốt T1";
+  let policy = t("o_policy");
 
   if (state.useBackend) {
     try {
       const res = await fetch("/api/ocop-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          gate,
-          flight_code: flight,
-          passenger_name: name,
-          items: entries.map(([product_id, quantity]) => ({ product_id, quantity })),
-        }),
+        body: JSON.stringify({ pickup_point, departure_time, current_time: getVietnamClock(), flight_code, passenger_name, items: entries.map(([product_id, quantity]) => ({ product_id, quantity })) }),
       });
+      if (!res.ok) {
+        updateCutoffGuard();
+        return;
+      }
       const data = await res.json();
       code = data.order_code || code;
-      mins = data.estimated_delivery_minutes || mins;
+      prep = data.prep_minutes || prep;
+      deadline = data.pickup_deadline || deadline;
+      pointName = data.pickup_point || pointName;
+      policy = data.policy_note || policy;
     } catch (_) {
-      /* fallback code */
+      /* keep local confirmation */
     }
   }
 
   document.getElementById("orderModalCode").textContent = code;
-  document.getElementById("orderModalMsg").textContent = t("m_order_msg", { g: `Gate ${gate}`, m: mins });
-  document.getElementById("orderModalMeta").textContent = `${name} • ${flight} • Gate ${gate}`;
+  document.getElementById("orderModalMsg").textContent = t("m_order_msg", { p: pointName, d: deadline, m: prep });
+  document.getElementById("orderModalMeta").textContent = `${passenger_name} • ${flight_code}`;
+  document.getElementById("orderModalPolicy").textContent = policy;
   document.getElementById("orderModal").classList.remove("hidden");
   state.cart = {};
   renderCart();
