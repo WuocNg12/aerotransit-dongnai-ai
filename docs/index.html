@@ -536,18 +536,13 @@
 
       <div class="vision-grid">
         <div class="card">
-          <!-- Khu vực Chụp / Tải ảnh & Nút quét thực đơn mẫu 1 chạm -->
+          <!-- Khu vực Chụp / Tải ảnh tách biệt sạch sẽ theo đúng chế độ -->
           <label class="camera-zone" for="visionFileInput">
             <input type="file" id="visionFileInput" accept="image/*" hidden />
             <span class="cam-svg" data-icon="camera"></span>
-            <strong id="camZoneTitle" data-i18n="v_upload">Chụp hoặc chọn ảnh món ăn, thực đơn, gốm sứ</strong>
-            <small data-i18n="v_upload_sub">AI dịch 4 ngôn ngữ, kiểm tra dị ứng và tạo thẻ gọi món</small>
+            <strong id="camZoneTitle" data-i18n="v_up_dish">Chụp hoặc chọn ảnh món ăn đặc sản</strong>
+            <small id="camZoneSub" data-i18n="v_up_dish_sub">AI nhận diện, giải nghĩa 4 ngôn ngữ và cảnh báo dị ứng</small>
           </label>
-
-          <button type="button" class="demo-menu-btn" id="tryMenuDemoBtn">
-            <span class="mini-svg" data-icon="lens"></span>
-            <span data-i18n="btn_try_menu">Thử quét mẫu Thực đơn quán TP. Đồng Nai</span>
-          </button>
 
           <div class="upload-preview hidden" id="imagePreviewWrap">
             <div class="scan-frame" id="scanFrame">
@@ -559,12 +554,7 @@
           </div>
 
           <div class="filter-head">
-            <span class="card-h3" data-i18n="v_pick">Khám phá nhanh đặc sản &amp; di sản</span>
-            <div class="filter-pills" id="lensFilterPills">
-              <button type="button" class="f-pill active" data-lens-filter="all" data-i18n="fl_all">Tất cả</button>
-              <button type="button" class="f-pill" data-lens-filter="food" data-i18n="fl_food">Ẩm thực</button>
-              <button type="button" class="f-pill" data-lens-filter="heritage" data-i18n="fl_her">Di sản</button>
-            </div>
+            <span class="card-h3" id="lensSampleHeading" data-i18n="v_pick_dish">Chọn nhanh món ăn đặc sản TP. Đồng Nai</span>
           </div>
           <div class="sample-grid" id="visionSampleGrid"></div>
         </div>
@@ -572,7 +562,7 @@
         <article class="card guide-card" id="visionResultCard">
           <div class="guide-photo-wrap" id="guideBanner"></div>
 
-          <!-- Thông báo gọn gàng khi người dùng tải ảnh không liên quan (Ảnh 5) -->
+          <!-- Thông báo gọn gàng khi người dùng tải ảnh không liên quan -->
           <div class="irrelevant-notice hidden" id="visionIrrelevantBox">
             <div class="irr-ico" data-icon="lens"></div>
             <h3 data-i18n="irr_title">Ảnh chưa đúng chủ đề ẩm thực &amp; du lịch</h3>
@@ -580,6 +570,7 @@
             <label for="visionFileInput" class="spot-btn-ask irr-btn" data-i18n="irr_retry">Chọn ảnh món ăn hoặc thực đơn khác</label>
           </div>
 
+          <!-- Chế độ 1 & 3: Món ăn & Dị ứng / Di sản & Làng nghề -->
           <div class="guide-body" id="visionRelevantBody">
             <div class="guide-title-row">
               <div>
@@ -588,7 +579,7 @@
               </div>
               <button type="button" class="voice-btn" id="voicePlayBtn">
                 <span class="mini-svg" data-icon="volume"></span>
-                <span data-i18n="btn_voice">Nghe phát âm</span>
+                <span id="voicePlayLabel" data-i18n="btn_voice">Nghe phát âm</span>
               </button>
             </div>
 
@@ -625,6 +616,56 @@
               <button type="submit" class="send-btn" aria-label="Gửi"><span class="mini-svg" data-icon="send"></span></button>
             </form>
             <div class="lens-ai-reply hidden" id="lensAiReply"></div>
+          </div>
+
+          <!-- Chế độ 2: Dịch Thực đơn & Biển giá Song ngữ + Quy đổi ngoại tệ + Gọi món giọng Việt -->
+          <div class="guide-body menu-translator-body hidden" id="visionMenuBody">
+            <div class="menu-trans-head">
+              <div>
+                <span class="soft-chip" data-i18n="mt_badge">Bản dịch thực đơn song ngữ &amp; quy đổi giá</span>
+                <h3 id="menuResTitle"></h3>
+              </div>
+            </div>
+
+            <div class="menu-price-banner">
+              <span class="mini-svg" data-icon="shield"></span>
+              <span id="menuPriceBadge"></span>
+            </div>
+
+            <div class="menu-target-bar" id="menuTargetLangBar">
+              <span class="mt-label" data-i18n="mt_translate_to">Dịch &amp; quy đổi sang:</span>
+              <div class="mt-pills">
+                <button type="button" class="mt-pill active" data-menu-target="en">English • USD ($)</button>
+                <button type="button" class="mt-pill" data-menu-target="ko">한국어 • KRW (₩)</button>
+                <button type="button" class="mt-pill" data-menu-target="ja">日本語 • JPY (¥)</button>
+              </div>
+            </div>
+
+            <div class="menu-translated-list" id="menuTranslatedList"></div>
+
+            <p class="menu-dining-note" id="menuDiningNote"></p>
+
+            <!-- Thanh tạo câu gọi món Tiếng Việt & đọc giọng Việt tự động -->
+            <div class="menu-order-builder" id="menuOrderBuilder">
+              <div class="mob-top">
+                <strong data-i18n="mt_order_title">Câu gọi món đưa hoặc đọc cho nhân viên (Tiếng Việt)</strong>
+                <span class="mob-total num" id="menuOrderTotal">0đ</span>
+              </div>
+              <p class="mob-sentence" id="menuOrderSentence"></p>
+              <button type="button" class="voice-btn voice-btn-primary" id="speakOrderBtn">
+                <span class="mini-svg" data-icon="volume"></span>
+                <span data-i18n="mt_speak_order">Đọc câu gọi món (Giọng Việt)</span>
+              </button>
+            </div>
+
+            <div class="near-spot-bar hidden" id="menuNearSpotBar">
+              <div>
+                <small data-i18n="near_lbl">Quán gần sân bay tham khảo</small>
+                <strong id="menuNearSpotName"></strong>
+                <span class="num" id="menuNearSpotMeta"></span>
+              </div>
+              <a class="spot-btn-ghost" id="menuNearSpotMapLink" target="_blank" rel="noopener" data-i18n="btn_map">Xem bản đồ</a>
+            </div>
           </div>
         </article>
       </div>
@@ -711,8 +752,52 @@
                     <button type="button" class="pay-opt active" data-pay="pay_at_kiosk" data-i18n="pay_kiosk">Thanh toán khi nhận tại Ki-ốt</button>
                     <button type="button" class="pay-opt" data-pay="prepay_qr" data-i18n="pay_qr">VietQR / Thẻ quốc tế (Hoàn 100% nếu trễ)</button>
                   </div>
-                  <div class="prepay-note hidden" id="prepayNote" data-i18n="pay_qr_note">
-                    Giữ lệnh tạm ứng qua VietQR/Stripe: tự động hoàn tiền 100% về nguồn nếu bạn đổi cổng bay hoặc không kịp ghé quầy trước giờ đóng cửa.
+                  <!-- Khung thanh toán VietQR Napas 247 cụ thể -->
+                  <div class="vietqr-panel hidden" id="vietQrPanel">
+                    <div class="vietqr-head">
+                      <span class="vietqr-brand">VIETQR • NAPAS 247</span>
+                      <span class="vietqr-safe">
+                        <span class="mini-svg" data-icon="shield"></span>
+                        <span data-i18n="qr_refund_badge">Hoàn 100% nếu hủy</span>
+                      </span>
+                    </div>
+                    <div class="vietqr-grid">
+                      <div class="vietqr-code-card">
+                        <div class="vietqr-svg" id="liveVietQrSvg" aria-hidden="true"></div>
+                        <small data-i18n="qr_scan_hint">Quét bằng App Ngân hàng</small>
+                      </div>
+                      <div class="vietqr-meta">
+                        <div class="vqr-row">
+                          <span data-i18n="qr_beneficiary">Đơn vị nhận</span>
+                          <strong>TT XUC TIEN DU LICH &amp; OCOP TP DONG NAI</strong>
+                        </div>
+                        <div class="vqr-row">
+                          <span data-i18n="qr_bank">Ngân hàng</span>
+                          <strong>Vietcombank • CN Long Thành</strong>
+                        </div>
+                        <div class="vqr-row">
+                          <span data-i18n="qr_acc">Số tài khoản</span>
+                          <div class="vqr-copy-line">
+                            <strong class="num" id="vietQrAccText">1028 6868 9999</strong>
+                            <button type="button" class="mini-copy-btn" id="copyBankAccBtn" data-i18n="btn_copy">Chép</button>
+                          </div>
+                        </div>
+                        <div class="vqr-row">
+                          <span data-i18n="qr_amount">Số tiền tạm ứng</span>
+                          <strong class="num vqr-amount" id="vietQrAmountText">0đ</strong>
+                        </div>
+                        <div class="vqr-row">
+                          <span data-i18n="qr_memo">Nội dung tự động</span>
+                          <div class="vqr-copy-line">
+                            <strong class="num" id="vietQrMemoText">OCOP T1 VN128</strong>
+                            <button type="button" class="mini-copy-btn" id="copyQrMemoBtn" data-i18n="btn_copy">Chép</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <button type="button" class="vietqr-confirm-btn" id="confirmVietQrPaidBtn" data-i18n="qr_confirm_demo">
+                      Xác nhận đã quét mã tạm ứng (Demo 1 chạm)
+                    </button>
                   </div>
                 </div>
               </div>
@@ -724,7 +809,13 @@
           </form>
 
           <div class="saved-orders-box hidden" id="savedOrdersBox">
-            <h4 data-i18n="saved_orders_title">Đơn giữ gần đây của bạn</h4>
+            <div class="saved-orders-head">
+              <h4 data-i18n="saved_orders_title">Đơn giữ gần đây của bạn</h4>
+              <button type="button" class="clear-cancelled-btn hidden" id="clearCancelledOrdersBtn">
+                <span class="mini-svg" data-icon="trash"></span>
+                <span id="clearCancelledLabel" data-i18n="btn_clear_cancelled">Xóa đơn đã hủy</span>
+              </button>
+            </div>
             <div class="saved-orders-list" id="savedOrdersList"></div>
           </div>
         </aside>
@@ -941,7 +1032,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span><strong>AeroTransit DongNai AI</strong> • Team AEROTRANSIT • TP. Đồng Nai</span>
-      <span data-i18n="footer_school">Đại học Công nghệ Đồng Nai (DNTU)</span>
+      <span class="footer-right">
+        <a href="./aero-logo.svg" download="AeroTransit_DongNai_Logo.svg" class="footer-logo-link" data-i18n="footer_dl_logo">Tải Logo dự án (.SVG)</a>
+        <span data-i18n="footer_school">Đại học Công nghệ Đồng Nai (DNTU)</span>
+      </span>
     </div>
   </footer>
 

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Máy chủ FastAPI v6.0 cho AeroTransit DongNai AI (Đội AEROTRANSIT, DNTU).
-Tích hợp Ống kính Đa phương thức xử lý tạm RAM (không lưu ảnh lên máy chủ),
-chống nghẽn AI khi hỏi liên tục, và Quầy OCOP Nhà ga T1 Click & Collect
-kèm theo dõi đơn 4 bước và khóa an toàn < 45 phút trước giờ bay.
+Máy chủ FastAPI v9.0 cho AeroTransit DongNai AI (Đội AEROTRANSIT, DNTU).
+Tích hợp Ống kính Đa phương thức (Dịch thực đơn từng món & quy đổi ngoại tệ),
+phát âm giọng Tiếng Việt tự nhiên (/api/tts), Quầy OCOP Nhà ga T1 Click & Collect
+kèm thanh toán VietQR cụ thể, theo dõi đơn 4 bước và khóa an toàn < 45 phút trước giờ bay.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import os
 import random
 import re
 import string
+import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -21,6 +22,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -39,9 +41,20 @@ VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 
 app = FastAPI(
     title="AeroTransit DongNai AI",
-    description="Trợ lý quá cảnh thông minh và Ống kính Ẩm thực/Văn hóa AI tại Cảng HKQT Long Thành",
-    version="8.0.0",
+    description="Trợ lý quá cảnh thông minh, Ống kính Ẩm thực/Thực đơn AI và Quầy OCOP T1 tại Cảng HKQT Long Thành",
+    version="9.0.0",
 )
+
+_TTS_CACHE: Dict[str, bytes] = {}
+_TTS_MAX_CACHE = 64
+
+VIETQR_BANK_INFO = {
+    "bank_name": "Vietcombank",
+    "bank_branch": "CN Long Thành",
+    "account_number": "1028 6868 9999",
+    "account_name": "TT XUC TIEN DU LICH & OCOP TP DONG NAI",
+    "napas_code": "VCB",
+}
 
 app.add_middleware(
     CORSMiddleware,
@@ -95,6 +108,7 @@ class OcopOrderRequest(BaseModel):
     flight_code: str = Field(default="VN128")
     email: str = Field(default="")
     payment_method: str = Field(default="pay_at_kiosk")
+    prepaid_confirmed: bool = Field(default=False)
     items: List[OcopOrderItem]
 
 
@@ -125,11 +139,50 @@ def _minutes_until(now_hhmm: str, dep_hhmm: str) -> int:
 async def health_check():
     return {
         "status": "ok",
-        "version": "8.0.0",
+        "version": "9.0.0",
         "ai_configured": bool(_get_api_key()),
         "primary_model": PRIMARY_MODEL,
         "server_time_vn": datetime.now(VN_TZ).strftime("%H:%M:%S"),
     }
+
+
+@app.get("/api/tts")
+async def text_to_speech(text: str, lang: str = "vi"):
+    clean_text = re.sub(r"\s+", " ", (text or "").strip())[:180]
+    if not clean_text:
+        raise HTTPException(status_code=400, detail="Nội dung phát âm trống.")
+    tl = lang.lower() if lang.lower() in ("vi", "en", "ko", "ja") else "vi"
+    cache_key = f"{tl}:{clean_text}"
+    cached = _TTS_CACHE.get(cache_key)
+    if cached:
+        return Response(
+            content=cached,
+            media_type="audio/mpeg",
+            headers={"Cache-Control": "public, max-age=86400", "X-TTS-Cache": "HIT"},
+        )
+
+    tts_url = f"https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl={tl}&q={quote(clean_text)}"
+    client_kwargs: Dict[str, Any] = {"timeout": 8.0, "follow_redirects": True}
+    if sys.platform == "win32":
+        client_kwargs["transport"] = httpx.AsyncHTTPTransport(local_address="0.0.0.0")
+    try:
+        async with httpx.AsyncClient(**client_kwargs) as client:
+            resp = await client.get(tts_url, headers={"User-Agent": "Mozilla/5.0"})
+        if resp.status_code != 200 or not resp.content:
+            raise HTTPException(status_code=502, detail="Không tải được giọng đọc.")
+        audio_bytes = resp.content
+        if len(_TTS_CACHE) >= _TTS_MAX_CACHE:
+            _TTS_CACHE.pop(next(iter(_TTS_CACHE)))
+        _TTS_CACHE[cache_key] = audio_bytes
+        return Response(
+            content=audio_bytes,
+            media_type="audio/mpeg",
+            headers={"Cache-Control": "public, max-age=86400", "X-TTS-Cache": "MISS"},
+        )
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=502, detail="Dịch vụ phát âm tạm bận.")
 
 
 @app.get("/api/catalog")
@@ -228,11 +281,20 @@ async def create_ocop_order(req: OcopOrderRequest):
     now_dt = datetime.strptime(now_hhmm, "%H:%M")
     ready_at = (now_dt + timedelta(minutes=prep_minutes)).strftime("%H:%M")
     pay_method = "prepay_qr" if req.payment_method == "prepay_qr" else "pay_at_kiosk"
-    pay_label = (
-        "Thanh toán giữ ưu tiên qua VietQR / Thẻ quốc tế"
-        if pay_method == "prepay_qr"
-        else "Thanh toán tại Ki-ốt T1 khi nhận hàng"
-    )
+    clean_flight = re.sub(r"[^A-Za-z0-9]", "", (req.flight_code or "VN128").upper())[:12] or "VN128"
+    transfer_memo = f"OCOP T1 {clean_flight}"
+    prepaid_ok = bool(pay_method == "prepay_qr" and req.prepaid_confirmed)
+    if pay_method == "prepay_qr":
+        pay_label = (
+            "Đã tạm ứng VietQR (Ưu tiên đóng gói)"
+            if prepaid_ok
+            else "Chờ quét VietQR Napas 247"
+        )
+        pay_status = "prepaid_demo" if prepaid_ok else "awaiting_qr"
+    else:
+        pay_label = "Thanh toán tại Ki-ốt T1 khi nhận hàng"
+        pay_status = "pay_at_kiosk"
+
     email_clean = req.email.strip()
     suffix = "".join(random.choices(string.digits, k=4))
     return {
@@ -247,13 +309,17 @@ async def create_ocop_order(req: OcopOrderRequest):
         "ready_at": ready_at,
         "pickup_deadline": pickup_deadline,
         "payment_method": pay_method,
+        "payment_status": pay_status,
+        "prepaid_confirmed": prepaid_ok,
         "payment_label": pay_label,
+        "transfer_memo": transfer_memo,
+        "bank_info": VIETQR_BANK_INFO if pay_method == "prepay_qr" else None,
         "email": email_clean,
         "email_sent": bool(email_clean),
         "total_vnd": total_vnd,
         "total_usd": round(total_vnd / 25000.0, 2),
-        "operator": "Quầy Liên kết Trung tâm Xúc tiến Du lịch & OCOP Đồng Nai (Nhà ga T1 LTIA)",
-        "policy_note": "Thanh toán QR khi nhận tại Ki-ốt. Miễn phí hủy hoặc hoàn tự động 100% nếu đổi cổng bay hoặc lên máy bay sớm.",
+        "operator": "Quầy Liên kết Trung tâm Xúc tiến Du lịch & OCOP TP. Đồng Nai (Nhà ga T1 LTIA)",
+        "policy_note": "Thanh toán tại Ki-ốt hoặc VietQR tạm ứng. Miễn phí hủy và hoàn tự động 100% nếu đổi cổng bay hoặc lên máy bay sớm.",
         "items": items_out,
     }
 

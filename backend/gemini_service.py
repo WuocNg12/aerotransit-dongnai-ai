@@ -232,24 +232,23 @@ async def analyze_culture_image(
     catalog = load_catalog()
     samples = catalog["culture_lens_samples"]
 
-    # Built-in 1-tap sample menu demo
-    if sample_id == "sample-menu" and not image_base64:
-        m = catalog["sample_menu_demo"]
-        return {
-            "image": m["image"],
-            "category_label": _localize(m["category_label"], lang),
-            "title": _localize(m["title"], lang),
-            "story": _localize(m["story"], lang),
-            "eating_tip": _localize(m["eating_tip"], lang),
-            "allergens": m["allergens"].get(lang, m["allergens"]["vi"]),
-            "suitability": m["suitability"].get(lang, m["suitability"]["vi"]),
-            "staff_card_vi": m["staff_card_vi"],
-            "pronounce_text": m["pronounce_text"],
-            "near_spot_id": m["near_spot_id"],
-            "mode": "menu",
-            "is_relevant": True,
-            "ai_live": False,
-        }
+    # Built-in sample menus (supports 3 distinct Dong Nai printed menus)
+    sample_menus = catalog.get("sample_menus", [])
+    if not image_base64 and sample_id and (sample_id == "sample-menu" or sample_id.startswith("menu-")):
+        m = next((x for x in sample_menus if x["id"] == sample_id), sample_menus[0] if sample_menus else None)
+        if m:
+            return {
+                "id": m["id"],
+                "image": m["image"],
+                "title": _localize(m["title"], lang),
+                "price_badge": _localize(m["price_badge"], lang),
+                "dining_note": _localize(m["dining_note"], lang),
+                "menu_items": m["items"],
+                "near_spot_id": m.get("near_spot_id", ""),
+                "mode": "menu",
+                "is_relevant": True,
+                "ai_live": False,
+            }
 
     if sample_id and not image_base64:
         sample = next((s for s in samples if s["id"] == sample_id), samples[0])
@@ -273,12 +272,77 @@ async def analyze_culture_image(
         lang_names = {"vi": "Vietnamese", "en": "English", "ko": "Korean", "ja": "Japanese"}
         clean_b64 = image_base64.split(",", 1)[1] if "," in image_base64 else image_base64
         if mode == "menu":
-            role_inst = (
-                "Translate this Vietnamese restaurant menu or price sign into the target language. "
-                "List key dishes with prices, highlight the best mild/popular pick, check fair pricing, "
-                "flag potential allergens, and provide one polite Vietnamese ordering phrase in staff_card_vi."
+            prompt = (
+                f"STEP 1: Check whether this image actually shows a restaurant/cafe menu, price list, food signboard, or dishes with text. "
+                f"If NOT (for example: video games, memes, code/app screens, selfies, or unrelated objects), respond strictly as raw JSON: "
+                f'{{"is_relevant": false, "notice": "<1 short polite sentence in {lang_names.get(lang, "Vietnamese")} saying this photo is not a menu or price board and inviting them to pick another photo>"}}.\n'
+                f"STEP 2: Extract up to 8 visible menu items and translate each item into English, Korean, and Japanese. "
+                f"Never use em-dash characters or markdown. Respond strictly as raw JSON with keys:\n"
+                f'"is_relevant": true,\n'
+                f'"title": "<Restaurant/menu title in {lang_names.get(lang, "Vietnamese")}>",\n'
+                f'"price_badge": "<1 short price fairness note in {lang_names.get(lang, "Vietnamese")}>",\n'
+                f'"dining_note": "<1 concise ordering/dietary tip in {lang_names.get(lang, "Vietnamese")}>",\n'
+                f'"menu_items": [{{"vi_name": "<exact Vietnamese name>", "price_vnd": <integer VND or 0>, "en_name": "<English>", "ko_name": "<Korean>", "ja_name": "<Japanese>", "tag": "<short spice/allergen/style note in English>", "recommended": <true/false>}}]'
             )
-        elif mode == "heritage":
+            raw, model_used = await _call_gemini(
+                [{"text": prompt}, {"inline_data": {"mime_type": mime_type, "data": clean_b64}}],
+                max_tokens=1400,
+            )
+            if raw:
+                try:
+                    parsed = json.loads(raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip())
+                    if parsed.get("is_relevant") is False:
+                        fallback_notice = {
+                            "vi": "Ảnh này không phải thực đơn hay biển giá quán ăn. Bạn hãy chọn ảnh rõ chữ hơn nhé!",
+                            "en": "This photo does not appear to be a menu or price board. Please try another photo.",
+                            "ko": "이 사진은 메뉴판이나 가격표가 아닙니다. 다른 사진을 선택해 주세요.",
+                            "ja": "この写真はメニューや価格表ではないようです。別の写真をお選びください。",
+                        }.get(lang, "Ảnh này không phải thực đơn hay biển giá quán ăn.")
+                        return {
+                            "is_relevant": False,
+                            "notice": _clean_text(str(parsed.get("notice") or fallback_notice)),
+                            "mode": "menu",
+                            "ai_live": bool(model_used),
+                            "ai_model": model_used,
+                        }
+                    cleaned_items = []
+                    for idx, it in enumerate(parsed.get("menu_items") or []):
+                        if not isinstance(it, dict):
+                            continue
+                        vi_n = _clean_text(str(it.get("vi_name", "")))
+                        if not vi_n:
+                            continue
+                        raw_price = it.get("price_vnd", 0)
+                        try:
+                            price_int = max(0, int(raw_price))
+                        except Exception:
+                            price_int = 0
+                        tag_str = _clean_text(str(it.get("tag", "")))
+                        cleaned_items.append({
+                            "id": f"ai-item-{idx}",
+                            "vi_name": vi_n,
+                            "price_vnd": price_int,
+                            "en_name": _clean_text(str(it.get("en_name") or vi_n)),
+                            "ko_name": _clean_text(str(it.get("ko_name") or vi_n)),
+                            "ja_name": _clean_text(str(it.get("ja_name") or vi_n)),
+                            "tag": {"vi": tag_str, "en": tag_str, "ko": tag_str, "ja": tag_str},
+                            "recommended": bool(it.get("recommended", idx == 0)),
+                        })
+                    if cleaned_items:
+                        return {
+                            "is_relevant": True,
+                            "title": _clean_text(str(parsed.get("title") or "Thực đơn vừa quét")),
+                            "price_badge": _clean_text(str(parsed.get("price_badge") or "Đã trích xuất giá niêm yết từ ảnh thực đơn")),
+                            "dining_note": _clean_text(str(parsed.get("dining_note") or "Chạm chọn món để tạo câu gọi món tiếng Việt.")),
+                            "menu_items": cleaned_items,
+                            "mode": "menu",
+                            "ai_live": bool(model_used),
+                            "ai_model": model_used,
+                        }
+                except Exception:
+                    pass
+
+        if mode == "heritage":
             role_inst = (
                 "Decode this Vietnamese temple, ceramic craft, souvenir, or historic landmark. "
                 "Explain its origin/cultural significance, etiquette/photography tip, and one polite Vietnamese phrase in staff_card_vi."

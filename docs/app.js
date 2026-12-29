@@ -33,6 +33,7 @@ const AERO_ICONS = {
   plane: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor" fill-opacity="0.16"/></svg>`,
   bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" fill="currentColor" fill-opacity="0.14"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
   sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg>`,
 };
 
 const iconSvg = (k) => AERO_ICONS[k] || AERO_ICONS.compass;
@@ -242,6 +243,43 @@ const I18N = {
     status_active: "Đang chuẩn bị",
     status_ready: "Sẵn sàng nhận",
     status_cancelled_short: "Đã hủy",
+    v_up_dish: "Chụp hoặc chọn ảnh món ăn đặc sản",
+    v_up_dish_sub: "AI nhận diện, giải nghĩa 4 ngôn ngữ và cảnh báo dị ứng",
+    v_up_menu: "Chụp thực đơn hoặc bảng giá quán ăn",
+    v_up_menu_sub: "AI tách từng món, dịch Anh - Hàn - Nhật và quy đổi ngoại tệ",
+    v_up_her: "Chụp di tích, gốm sứ hoặc làng nghề",
+    v_up_her_sub: "AI kể chuyện văn hóa và gợi ý tham quan gần sân bay",
+    v_pick_dish: "Chọn nhanh món ăn đặc sản TP. Đồng Nai",
+    v_pick_menu: "Thực đơn mẫu quanh Sân bay Long Thành",
+    v_pick_her: "Di sản & làng nghề tiêu biểu TP. Đồng Nai",
+    mt_badge: "Bản dịch thực đơn song ngữ & quy đổi giá",
+    mt_translate_to: "Dịch & quy đổi sang:",
+    mt_order_title: "Câu gọi món đưa hoặc đọc cho nhân viên (Tiếng Việt)",
+    mt_speak_order: "Đọc câu gọi món (Giọng Việt)",
+    mt_pick_btn: "+ Chọn",
+    mt_picked_btn: "Đã chọn",
+    mt_best: "Gợi ý",
+    mt_empty_order: "Chạm + Chọn ở một hoặc nhiều món để AI tạo câu gọi món Tiếng Việt tự động.",
+    btn_voice_playing: "Đang đọc...",
+    btn_clear_cancelled: "Xóa đơn đã hủy",
+    clear_cancelled_tpl: "Xóa đơn đã hủy ({n})",
+    toast_cleared_cancelled: "Đã xóa toàn bộ các đơn đã hủy.",
+    toast_no_vi_voice: "Thiết bị chưa cài gói giọng đọc Tiếng Việt.",
+    qr_refund_badge: "Hoàn 100% nếu hủy",
+    qr_scan_hint: "Quét bằng App Ngân hàng",
+    qr_beneficiary: "Đơn vị nhận",
+    qr_bank: "Ngân hàng",
+    qr_acc: "Số tài khoản",
+    qr_amount: "Số tiền tạm ứng",
+    qr_memo: "Nội dung tự động",
+    btn_copy: "Chép",
+    toast_copied: "Đã sao chép: {v}",
+    qr_confirm_demo: "Xác nhận đã quét mã tạm ứng (Demo 1 chạm)",
+    qr_confirmed_demo: "Đã xác nhận tạm ứng VietQR • Ưu tiên đóng gói",
+    qr_empty_amt: "0đ (Chọn món quà ở bên trái)",
+    o_submit_qr_wait: "Tạo đơn & giữ mã thanh toán VietQR",
+    o_submit_qr_paid: "Hoàn tất giữ hàng (Đã tạm ứng VietQR)",
+    footer_dl_logo: "Tải Logo dự án (.SVG)",
   },
   en: {
     splash_sub: "Smart Layover & Cultural Guide at Long Thanh Airport",
@@ -388,6 +426,43 @@ const I18N = {
     ask_spot_tpl: "Give full details for {name}: address, hours, cost, and transit tips.",
     left_label: "{h}h {m}m left",
     left_min: "{m} min left",
+    v_up_dish: "Snap or upload a local dish photo",
+    v_up_dish_sub: "AI explains flavors, 4 languages & allergen alerts",
+    v_up_menu: "Snap a Vietnamese menu or price board",
+    v_up_menu_sub: "AI translates every dish with live USD / KRW / JPY conversion",
+    v_up_her: "Snap a temple, ceramic piece, or landmark",
+    v_up_her_sub: "AI shares history, etiquette & nearby route tips",
+    v_pick_dish: "Sample Dong Nai signature dishes",
+    v_pick_menu: "Sample menus near Long Thanh Airport",
+    v_pick_her: "Signature heritage & craft sites",
+    mt_badge: "Bilingual menu translation & currency converter",
+    mt_translate_to: "Translate & convert to:",
+    mt_order_title: "Show or speak to restaurant staff (Vietnamese)",
+    mt_speak_order: "Speak order in Vietnamese",
+    mt_pick_btn: "+ Pick",
+    mt_picked_btn: "Picked",
+    mt_best: "Top Pick",
+    mt_empty_order: "Tap + Pick on any dish to build a polite Vietnamese order.",
+    btn_voice_playing: "Playing...",
+    btn_clear_cancelled: "Clear cancelled",
+    clear_cancelled_tpl: "Clear cancelled ({n})",
+    toast_cleared_cancelled: "All cancelled orders removed.",
+    toast_no_vi_voice: "Vietnamese voice pack is not available offline on this device.",
+    qr_refund_badge: "100% auto-refund",
+    qr_scan_hint: "Scan with Banking App",
+    qr_beneficiary: "Beneficiary",
+    qr_bank: "Bank",
+    qr_acc: "Account number",
+    qr_amount: "Deposit amount",
+    qr_memo: "Auto transfer memo",
+    btn_copy: "Copy",
+    toast_copied: "Copied: {v}",
+    qr_confirm_demo: "Confirm VietQR deposit scanned (Demo)",
+    qr_confirmed_demo: "VietQR deposit confirmed • Priority packing",
+    qr_empty_amt: "0đ (Add gifts on the left)",
+    o_submit_qr_wait: "Create order with VietQR payment code",
+    o_submit_qr_paid: "Complete hold (VietQR prepaid)",
+    footer_dl_logo: "Download Logo (.SVG)",
   },
   ko: {
     splash_sub: "롱탄 공항 스마트 환승 & 문화 가이드",
@@ -534,6 +609,40 @@ const I18N = {
     ask_spot_tpl: "{name}의 주소, 영업시간, 요금과 팁을 알려주세요.",
     left_label: "{h}시간 {m}분 남음",
     left_min: "{m}분 남음",
+    v_up_dish: "현지 음식 사진 촬영 또는 업로드",
+    v_up_dish_sub: "AI가 맛·유래와 알레르기를 분석합니다",
+    v_up_menu: "베트남어 메뉴판·가격표 촬영",
+    v_up_menu_sub: "메뉴별 번역, 원화 환산 및 베트남어 주문 문장 생성",
+    v_up_her: "유적지·도자기 사진 촬영",
+    v_up_her_sub: "문화 해설 및 공항 인근 방문 팁 안내",
+    v_pick_dish: "동나이 대표 음식 샘플",
+    v_pick_menu: "롱탄 공항 인근 샘플 메뉴판",
+    v_pick_her: "대표 문화유산 및 공예",
+    mt_badge: "이중언어 메뉴 번역 및 환율 계산",
+    mt_translate_to: "번역 및 환산 언어:",
+    mt_order_title: "직원에게 보여주거나 들려주는 주문 문장 (베트남어)",
+    mt_speak_order: "베트남어로 주문 문장 듣기",
+    mt_pick_btn: "+ 선택",
+    mt_picked_btn: "선택됨",
+    mt_best: "추천",
+    mt_empty_order: "메뉴를 선택하면 베트남어 주문 문장이 자동 생성됩니다.",
+    btn_voice_playing: "재생 중...",
+    btn_clear_cancelled: "취소 내역 삭제",
+    clear_cancelled_tpl: "취소 내역 삭제 ({n})",
+    toast_cleared_cancelled: "취소된 주문을 모두 삭제했습니다.",
+    qr_refund_badge: "취소 시 100% 환불",
+    qr_scan_hint: "은행 앱으로 스캔",
+    qr_beneficiary: "수취 기관",
+    qr_bank: "은행",
+    qr_acc: "계좌번호",
+    qr_amount: "예약 금액",
+    qr_memo: "자동 입금 메모",
+    btn_copy: "복사",
+    qr_confirm_demo: "VietQR 입금 확인 (데모)",
+    qr_confirmed_demo: "VietQR 확인 완료 • 우선 포장",
+    o_submit_qr_wait: "VietQR 결제 코드로 예약 생성",
+    o_submit_qr_paid: "예약 완료 (VietQR 결제됨)",
+    footer_dl_logo: "로고 다운로드 (.SVG)",
   },
   ja: {
     splash_sub: "ロンタン国際空港 乗り継ぎ & 文化ガイド",
@@ -680,6 +789,40 @@ const I18N = {
     ask_spot_tpl: "{name}の住所、営業時間、料金、注意点を教えてください。",
     left_label: "残り {h}時間{m}分",
     left_min: "残り {m}分",
+    v_up_dish: "料理の写真を撮影・アップロード",
+    v_up_dish_sub: "AIが解説とアレルギー情報を案内",
+    v_up_menu: "ベトナム語メニュー・価格表を撮影",
+    v_up_menu_sub: "各品を翻訳し日本円換算と注文音声を生成",
+    v_up_her: "遺跡・陶器の写真を撮影",
+    v_up_her_sub: "歴史解説と見学マナーをご案内",
+    v_pick_dish: "ドンナイ名物料理サンプル",
+    v_pick_menu: "ロンタン空港周辺のメニュー見本",
+    v_pick_her: "代表的な遺産・工芸",
+    mt_badge: "メニュー翻訳・通貨換算",
+    mt_translate_to: "翻訳・換算先:",
+    mt_order_title: "店員に見せる・聞かせる注文フレーズ (ベトナム語)",
+    mt_speak_order: "ベトナム語で注文を読み上げる",
+    mt_pick_btn: "+ 選択",
+    mt_picked_btn: "選択中",
+    mt_best: "おすすめ",
+    mt_empty_order: "料理を選ぶとベトナム語の注文フレーズが自動生成されます。",
+    btn_voice_playing: "再生中...",
+    btn_clear_cancelled: "キャンセル削除",
+    clear_cancelled_tpl: "キャンセル削除 ({n})",
+    toast_cleared_cancelled: "キャンセル済み注文を削除しました。",
+    qr_refund_badge: "キャンセル時100%返金",
+    qr_scan_hint: "銀行アプリでスキャン",
+    qr_beneficiary: "受取先",
+    qr_bank: "銀行",
+    qr_acc: "口座番号",
+    qr_amount: "お支払い額",
+    qr_memo: "自動振込メモ",
+    btn_copy: "コピー",
+    qr_confirm_demo: "VietQR支払確認 (デモ)",
+    qr_confirmed_demo: "VietQR確認済み • 優先梱包",
+    o_submit_qr_wait: "VietQRコードを発行して予約",
+    o_submit_qr_paid: "取り置き完了 (VietQR済)",
+    footer_dl_logo: "ロゴ (.SVG)",
   },
 };
 
@@ -711,7 +854,13 @@ const state = {
   zoomIdx: Number(localStorage.getItem("aero_zoom_idx") ?? 2),
   activeTab: "planner",
   lensMode: "dish",
-  lensFilter: "all",
+  selectedMenuId: "menu-san-vuon",
+  selectedHeritageId: "gom-bien-hoa",
+  menuTargetLang: "en",
+  menuPickedIds: new Set(),
+  currentMenuData: null,
+  activeAudio: null,
+  activeAudioBtn: null,
   staffMods: new Set(),
   currentLensData: null,
   useBackend: false,
@@ -729,6 +878,7 @@ const state = {
   chatBusy: false,
   lensBusy: false,
   paymentMethod: "pay_at_kiosk",
+  qrPrepaidConfirmed: false,
   orders: loadSavedOrders(),
   activeOrder: null,
   detailProductId: null,
@@ -955,11 +1105,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   await initDataSource();
   populatePickupCounters();
   applyStaticI18n();
+  syncMenuTargetLangFromSite();
   renderVisionSamples();
   renderOcopProducts();
   renderCart();
   renderSavedOrders();
-  await loadVisionSample(state.selectedSampleId);
+  syncOcopSubmitLabel();
+  await switchLensMode("dish", true);
   if (["vision", "ocop"].includes(qs.get("tab"))) switchTab(qs.get("tab"), true);
 });
 
@@ -1077,14 +1229,18 @@ function bindEvents() {
     btn.addEventListener("click", async () => {
       state.lang = btn.dataset.lang;
       localStorage.setItem("aero_lang", state.lang);
+      syncMenuTargetLangFromSite();
       applyStaticI18n();
       populatePickupCounters();
       renderVisionSamples();
       renderOcopProducts();
       renderCart();
+      renderSavedOrders();
+      syncOcopSubmitLabel();
       togglePrefs(false);
       if (state.lastPlan) await runPlan(false);
-      if (state.currentLensData?.mode === "menu" && !state.uploadedB64) await loadMenuDemo();
+      if (state.lensMode === "menu" && !state.uploadedB64) await loadMenuDemo(state.selectedMenuId);
+      else if (state.lensMode === "heritage" && !state.uploadedB64) await loadVisionSample(state.selectedHeritageId);
       else if (!state.uploadedB64) await loadVisionSample(state.selectedSampleId);
     });
   });
@@ -1168,39 +1324,26 @@ function bindEvents() {
     document.getElementById("clearChatBtn").classList.add("hidden");
   });
 
-  // Flagship AI Lens controls
+  // Flagship AI Lens controls (strict per-mode isolation: zero sticky buttons or bleed)
   document.querySelectorAll("[data-lens-mode]").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      state.lensMode = btn.dataset.lensMode;
-      document.querySelectorAll("[data-lens-mode]").forEach((b) => b.classList.toggle("active", b === btn));
-      if (state.lensMode === "menu") {
-        await loadMenuDemo();
-      } else if (state.lensMode === "heritage") {
-        state.lensFilter = "heritage";
-        syncLensFilterPills();
-        renderVisionSamples();
-        await loadVisionSample("gom-bien-hoa");
-      } else {
-        state.lensFilter = "food";
-        syncLensFilterPills();
-        renderVisionSamples();
-        await loadVisionSample("goi-buoi");
-      }
+      await switchLensMode(btn.dataset.lensMode, false);
     });
   });
 
-  document.querySelectorAll("[data-lens-filter]").forEach((btn) => {
+  document.querySelectorAll("[data-menu-target]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.lensFilter = btn.dataset.lensFilter;
-      syncLensFilterPills();
-      renderVisionSamples();
+      state.menuTargetLang = btn.dataset.menuTarget;
+      syncMenuTargetPills();
+      if (state.currentMenuData) renderMenuTranslator(state.currentMenuData);
     });
   });
 
-  document.getElementById("tryMenuDemoBtn").addEventListener("click", async () => {
-    state.lensMode = "menu";
-    document.querySelectorAll("[data-lens-mode]").forEach((b) => b.classList.toggle("active", b.dataset.lensMode === "menu"));
-    await loadMenuDemo();
+  document.getElementById("speakOrderBtn")?.addEventListener("click", function () {
+    const phrase = document.getElementById("menuOrderSentence")?.textContent || "";
+    if (phrase && state.menuPickedIds.size > 0) {
+      playVietnamesePronunciation(phrase, this);
+    }
   });
 
   document.getElementById("visionFileInput").addEventListener("change", async (e) => {
@@ -1231,15 +1374,9 @@ function bindEvents() {
   });
   document.getElementById("analyzeUploadBtn").addEventListener("click", analyzeUploadedImage);
 
-  document.getElementById("voicePlayBtn").addEventListener("click", () => {
+  document.getElementById("voicePlayBtn").addEventListener("click", function () {
     const phrase = state.currentLensData?.pronounce_text || document.getElementById("visionResTitle").textContent;
-    if ("speechSynthesis" in window && phrase) {
-      window.speechSynthesis.cancel();
-      const utt = new SpeechSynthesisUtterance(phrase);
-      utt.lang = "vi-VN";
-      utt.rate = 0.9;
-      window.speechSynthesis.speak(utt);
-    }
+    playVietnamesePronunciation(phrase, this);
   });
 
   document.getElementById("lensAskForm").addEventListener("submit", async (e) => {
@@ -1280,13 +1417,36 @@ function bindEvents() {
     }
   });
 
-  // OCOP payment toggle, cutoff, tracker & modals
+  // OCOP payment toggle, concrete VietQR, clear cancelled orders & modals
   document.querySelectorAll("#payMethodGroup .pay-opt").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.paymentMethod = btn.dataset.pay;
       document.querySelectorAll("#payMethodGroup .pay-opt").forEach((b) => b.classList.toggle("active", b === btn));
-      document.getElementById("prepayNote").classList.toggle("hidden", state.paymentMethod !== "prepay_qr");
+      const qrPanel = document.getElementById("vietQrPanel");
+      if (qrPanel) qrPanel.classList.toggle("hidden", state.paymentMethod !== "prepay_qr");
+      if (state.paymentMethod === "prepay_qr") updateVietQrPreview();
+      syncOcopSubmitLabel();
     });
+  });
+
+  document.getElementById("orderFlight")?.addEventListener("input", updateVietQrPreview);
+  document.getElementById("copyBankAccBtn")?.addEventListener("click", () => copyTextToClipboard("102868689999"));
+  document.getElementById("copyQrMemoBtn")?.addEventListener("click", () => {
+    copyTextToClipboard(document.getElementById("vietQrMemoText")?.textContent || "OCOP T1 VN128");
+  });
+  document.getElementById("confirmVietQrPaidBtn")?.addEventListener("click", () => {
+    state.qrPrepaidConfirmed = !state.qrPrepaidConfirmed;
+    syncVietQrConfirmBtn();
+    syncOcopSubmitLabel();
+  });
+  document.getElementById("clearCancelledOrdersBtn")?.addEventListener("click", () => {
+    const before = state.orders.length;
+    state.orders = state.orders.filter((o) => o.status !== "cancelled");
+    if (state.orders.length !== before) {
+      saveOrders();
+      renderSavedOrders();
+      showAeroToast(t("toast_cleared_cancelled"));
+    }
   });
 
   document.getElementById("openTrackerBtn").addEventListener("click", () => {
@@ -1332,8 +1492,109 @@ function bindEvents() {
   document.getElementById("timeWheelModal").addEventListener("click", (e) => { if (e.target.id === "timeWheelModal") closeTimeWheel(); });
 }
 
-function syncLensFilterPills() {
-  document.querySelectorAll("[data-lens-filter]").forEach((b) => b.classList.toggle("active", b.dataset.lensFilter === state.lensFilter));
+function syncMenuTargetLangFromSite() {
+  if (["en", "ko", "ja"].includes(state.lang)) state.menuTargetLang = state.lang;
+  else if (!["en", "ko", "ja"].includes(state.menuTargetLang)) state.menuTargetLang = "en";
+  syncMenuTargetPills();
+}
+
+function syncMenuTargetPills() {
+  document.querySelectorAll("[data-menu-target]").forEach((b) => {
+    b.classList.toggle("active", b.dataset.menuTarget === state.menuTargetLang);
+  });
+}
+
+function stopActiveAudio() {
+  if (state.activeAudio) {
+    try { state.activeAudio.pause(); state.activeAudio.currentTime = 0; } catch (_) {}
+    state.activeAudio = null;
+  }
+  if (state.activeAudioBtn) {
+    state.activeAudioBtn.classList.remove("is-playing");
+    if (state.activeAudioBtn.dataset.origLabel) {
+      const span = state.activeAudioBtn.querySelector("span:last-child");
+      if (span) span.textContent = state.activeAudioBtn.dataset.origLabel;
+    }
+    state.activeAudioBtn = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+}
+
+async function playVietnamesePronunciation(phrase, btnEl = null) {
+  const clean = String(phrase || "").trim();
+  if (!clean) return;
+
+  // Toggle off if clicking the currently playing button
+  if (state.activeAudioBtn && state.activeAudioBtn === btnEl && state.activeAudio) {
+    stopActiveAudio();
+    return;
+  }
+  stopActiveAudio();
+
+  const setBtnPlaying = (on) => {
+    if (!btnEl) return;
+    btnEl.classList.toggle("is-playing", on);
+    const labelSpan = btnEl.querySelector("span:last-child");
+    if (labelSpan && btnEl.id !== "") {
+      if (on) {
+        if (!btnEl.dataset.origLabel) btnEl.dataset.origLabel = labelSpan.textContent;
+        labelSpan.textContent = t("btn_voice_playing");
+      } else if (btnEl.dataset.origLabel) {
+        labelSpan.textContent = btnEl.dataset.origLabel;
+      }
+    }
+  };
+
+  state.activeAudioBtn = btnEl;
+  setBtnPlaying(true);
+
+  // Try native Vietnamese MP3 audio from FastAPI /api/tts first (works identically on Windows/iOS/Android!)
+  if (state.useBackend) {
+    try {
+      const audio = new Audio(`/api/tts?lang=vi&text=${encodeURIComponent(clean)}`);
+      state.activeAudio = audio;
+      audio.onended = () => stopActiveAudio();
+      audio.onerror = () => {
+        stopActiveAudio();
+        fallbackNativeVietnameseSpeech(clean);
+      };
+      await audio.play();
+      return;
+    } catch (_) {
+      stopActiveAudio();
+    }
+  }
+  fallbackNativeVietnameseSpeech(clean);
+}
+
+function fallbackNativeVietnameseSpeech(phrase) {
+  if (!("speechSynthesis" in window)) {
+    showAeroToast(t("toast_no_vi_voice"));
+    return;
+  }
+  const voices = window.speechSynthesis.getVoices() || [];
+  const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi"));
+  if (!viVoice) {
+    // STRICTLY never let an English voice read Vietnamese text!
+    showAeroToast(t("toast_no_vi_voice"));
+    return;
+  }
+  const utt = new SpeechSynthesisUtterance(phrase);
+  utt.voice = viVoice;
+  utt.lang = viVoice.lang || "vi-VN";
+  utt.rate = 0.92;
+  window.speechSynthesis.speak(utt);
+}
+
+async function copyTextToClipboard(val) {
+  try {
+    if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(val);
+    showAeroToast(t("toast_copied", { v: val }));
+  } catch (_) {
+    showAeroToast(val);
+  }
 }
 
 function setVisa(ok) {
@@ -1578,20 +1839,93 @@ async function askChat(question) {
   }
 }
 
-// ---------- Flagship AI Lens ----------
+// ---------- Flagship AI Lens (Strict Mode Isolation + Interactive Bilingual Menu Translator) ----------
+const FX_RATES = {
+  en: { fn: (v) => `$${(v / 25000).toFixed(2)}` },
+  ko: { fn: (v) => `${Math.round(v * 0.055).toLocaleString("en-US")}₩` },
+  ja: { fn: (v) => `${Math.round(v * 0.006).toLocaleString("en-US")}¥` },
+};
+
+function formatFxPrice(vnd, targetLang) {
+  if (!vnd || vnd <= 0) return "";
+  const cfg = FX_RATES[targetLang] || FX_RATES.en;
+  return cfg.fn(vnd);
+}
+
+async function switchLensMode(mode, instant = false) {
+  stopActiveAudio();
+  state.lensMode = mode;
+  document.querySelectorAll("[data-lens-mode]").forEach((b) => b.classList.toggle("active", b.dataset.lensMode === mode));
+
+  // Clear stale upload preview from previous mode
+  state.uploadedB64 = null;
+  const fileInp = document.getElementById("visionFileInput");
+  if (fileInp) fileInp.value = "";
+  document.getElementById("imagePreviewWrap")?.classList.add("hidden");
+
+  // Update upload box & sample heading strictly for current mode
+  const titleEl = document.getElementById("camZoneTitle");
+  const subEl = document.getElementById("camZoneSub");
+  const headEl = document.getElementById("lensSampleHeading");
+  if (mode === "menu") {
+    if (titleEl) titleEl.textContent = t("v_up_menu");
+    if (subEl) subEl.textContent = t("v_up_menu_sub");
+    if (headEl) headEl.textContent = t("v_pick_menu");
+    renderVisionSamples();
+    await loadMenuDemo(state.selectedMenuId);
+  } else if (mode === "heritage") {
+    if (titleEl) titleEl.textContent = t("v_up_her");
+    if (subEl) subEl.textContent = t("v_up_her_sub");
+    if (headEl) headEl.textContent = t("v_pick_her");
+    renderVisionSamples();
+    await loadVisionSample(state.selectedHeritageId);
+  } else {
+    if (titleEl) titleEl.textContent = t("v_up_dish");
+    if (subEl) subEl.textContent = t("v_up_dish_sub");
+    if (headEl) headEl.textContent = t("v_pick_dish");
+    renderVisionSamples();
+    await loadVisionSample(state.selectedSampleId);
+  }
+}
+
 function renderVisionSamples() {
   const grid = document.getElementById("visionSampleGrid");
-  const items = state.catalog.culture_lens_samples.filter((s) => state.lensFilter === "all" || s.group === state.lensFilter);
+  if (!grid || !state.catalog) return;
+
+  if (state.lensMode === "menu") {
+    const menus = state.catalog.sample_menus || [];
+    grid.innerHTML = menus.map((m) => `
+      <button type="button" class="sample-card ${m.id === state.selectedMenuId ? "active" : ""}" data-menu-id="${m.id}">
+        <img class="sample-thumb" src="${m.image}" alt="${loc(m.title_short)}" loading="lazy" />
+        <div><strong>${loc(m.title_short)}</strong><small>${loc(m.subtitle)}</small></div>
+      </button>`).join("");
+    grid.querySelectorAll(".sample-card").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        state.selectedMenuId = btn.dataset.menuId;
+        state.uploadedB64 = null;
+        document.getElementById("imagePreviewWrap")?.classList.add("hidden");
+        grid.querySelectorAll(".sample-card").forEach((x) => x.classList.remove("active"));
+        btn.classList.add("active");
+        await loadMenuDemo(btn.dataset.menuId);
+      });
+    });
+    return;
+  }
+
+  const groupTarget = state.lensMode === "heritage" ? "heritage" : "food";
+  const activeId = state.lensMode === "heritage" ? state.selectedHeritageId : state.selectedSampleId;
+  const items = state.catalog.culture_lens_samples.filter((s) => s.group === groupTarget);
   grid.innerHTML = items.map((s) => `
-    <button type="button" class="sample-card ${s.id === state.selectedSampleId ? "active" : ""}" data-id="${s.id}">
+    <button type="button" class="sample-card ${s.id === activeId ? "active" : ""}" data-id="${s.id}">
       <img class="sample-thumb" src="${s.image}" alt="${loc(s.title_short)}" loading="lazy" />
       <div><strong>${loc(s.title_short)}</strong><small>${loc(s.category_label)}</small></div>
     </button>`).join("");
   grid.querySelectorAll(".sample-card").forEach((btn) => {
     btn.addEventListener("click", async () => {
-      state.selectedSampleId = btn.dataset.id;
+      if (state.lensMode === "heritage") state.selectedHeritageId = btn.dataset.id;
+      else state.selectedSampleId = btn.dataset.id;
       state.uploadedB64 = null;
-      document.getElementById("imagePreviewWrap").classList.add("hidden");
+      document.getElementById("imagePreviewWrap")?.classList.add("hidden");
       grid.querySelectorAll(".sample-card").forEach((x) => x.classList.remove("active"));
       btn.classList.add("active");
       await loadVisionSample(btn.dataset.id);
@@ -1599,22 +1933,123 @@ function renderVisionSamples() {
   });
 }
 
-async function loadMenuDemo() {
+async function loadMenuDemo(menuId = null) {
+  const menus = state.catalog?.sample_menus || [];
+  const m = menus.find((x) => x.id === (menuId || state.selectedMenuId)) || menus[0];
+  if (!m) return;
+  state.selectedMenuId = m.id;
   state.uploadedB64 = null;
-  const m = state.catalog.sample_menu_demo;
-  renderVisionResult({
+  const payload = {
     image: m.image,
     title: loc(m.title),
-    category_label: loc(m.category_label),
-    story: loc(m.story),
-    eating_tip: loc(m.eating_tip),
-    allergens: m.allergens[state.lang] || m.allergens.vi,
-    suitability: m.suitability[state.lang] || m.suitability.vi,
-    staff_card_vi: m.staff_card_vi,
-    pronounce_text: m.pronounce_text,
-    near_spot_id: m.near_spot_id,
+    price_badge: loc(m.price_badge),
+    dining_note: loc(m.dining_note),
+    menu_items: m.items || [],
+    near_spot_id: m.near_spot_id || "",
     mode: "menu",
+    is_relevant: true,
+  };
+  // Pre-select the first recommended dish so the order builder immediately demonstrates its value
+  state.menuPickedIds = new Set();
+  const firstRec = (m.items || []).find((x) => x.recommended) || (m.items || [])[0];
+  if (firstRec) state.menuPickedIds.add(firstRec.id);
+  renderMenuTranslator(payload);
+}
+
+function renderMenuTranslator(data) {
+  state.currentMenuData = data;
+  state.currentLensData = data;
+  document.getElementById("visionIrrelevantBox")?.classList.add("hidden");
+  document.getElementById("visionRelevantBody")?.classList.add("hidden");
+  document.getElementById("visionMenuBody")?.classList.remove("hidden");
+
+  if (data.image) {
+    document.getElementById("guideBanner").innerHTML = `<img src="${data.image}" alt="${data.title || ""}" />`;
+  }
+  document.getElementById("menuResTitle").textContent = data.title || "";
+  document.getElementById("menuPriceBadge").textContent = data.price_badge || "";
+  document.getElementById("menuDiningNote").textContent = data.dining_note || "";
+  syncMenuTargetPills();
+
+  const tg = state.menuTargetLang || "en";
+  const items = data.menu_items || [];
+  const listEl = document.getElementById("menuTranslatedList");
+  listEl.innerHTML = items.map((it) => {
+    const trName = tg === "ko" ? (it.ko_name || it.en_name) : tg === "ja" ? (it.ja_name || it.en_name) : (it.en_name || it.vi_name);
+    const tagTxt = it.tag && typeof it.tag === "object" ? (it.tag[tg] || it.tag.vi || "") : (it.tag || "");
+    const fxTxt = formatFxPrice(it.price_vnd, tg);
+    const vndTxt = it.price_vnd > 0 ? formatVnd(it.price_vnd) : "";
+    const picked = state.menuPickedIds.has(it.id);
+    return `
+      <div class="menu-row ${picked ? "is-picked" : ""}" data-mid="${it.id}">
+        <div class="mr-info">
+          <div class="mr-title-line">
+            <strong>${trName}</strong>
+            ${it.recommended ? `<span class="mr-best">${t("mt_best")}</span>` : ""}
+          </div>
+          <div class="mr-vi-line">
+            <span>${it.vi_name}</span>
+            <button type="button" class="mr-spk-btn" data-say="${it.vi_name.replace(/"/g, "&quot;")}" aria-label="Nghe tiếng Việt">${iconSvg("volume")}</button>
+          </div>
+          ${tagTxt ? `<span class="mr-tag">${tagTxt}</span>` : ""}
+        </div>
+        <div class="mr-right">
+          ${fxTxt ? `<strong class="mr-fx num">${fxTxt}</strong>` : ""}
+          ${vndTxt ? `<span class="mr-vnd num">${vndTxt}</span>` : ""}
+          <button type="button" class="mr-pick-btn" data-pick-id="${it.id}">${picked ? t("mt_picked_btn") : t("mt_pick_btn")}</button>
+        </div>
+      </div>`;
+  }).join("");
+
+  listEl.querySelectorAll(".mr-spk-btn").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playVietnamesePronunciation(btn.dataset.say, btn);
+    });
   });
+
+  listEl.querySelectorAll(".mr-pick-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.pickId;
+      if (state.menuPickedIds.has(id)) state.menuPickedIds.delete(id);
+      else state.menuPickedIds.add(id);
+      renderMenuTranslator(data);
+    });
+  });
+
+  updateMenuOrderBuilder(data);
+
+  const bar = document.getElementById("menuNearSpotBar");
+  const spot = state.catalog?.destinations.find((d) => d.id === data.near_spot_id);
+  if (spot && bar) {
+    bar.classList.remove("hidden");
+    document.getElementById("menuNearSpotName").textContent = loc(spot.name);
+    document.getElementById("menuNearSpotMeta").textContent = `${spot.distance_km} km • ${spot.is_24h ? "24/24" : `${spot.open_time} - ${spot.close_time}`}`;
+    document.getElementById("menuNearSpotMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${loc(spot.name)} ${loc(spot.address)}`)}`;
+  } else if (bar) {
+    bar.classList.add("hidden");
+  }
+}
+
+function updateMenuOrderBuilder(data) {
+  const tg = state.menuTargetLang || "en";
+  const pickedItems = (data.menu_items || []).filter((it) => state.menuPickedIds.has(it.id));
+  const totalEl = document.getElementById("menuOrderTotal");
+  const sentEl = document.getElementById("menuOrderSentence");
+  const spkBtn = document.getElementById("speakOrderBtn");
+
+  if (!pickedItems.length) {
+    totalEl.textContent = "0đ";
+    sentEl.textContent = t("mt_empty_order");
+    if (spkBtn) spkBtn.disabled = true;
+    return;
+  }
+  const sumVnd = pickedItems.reduce((a, b) => a + (b.price_vnd || 0), 0);
+  const fxSum = sumVnd > 0 ? ` (~${formatFxPrice(sumVnd, tg)})` : "";
+  totalEl.textContent = sumVnd > 0 ? `${formatVnd(sumVnd)}${fxSum}` : `${pickedItems.length}`;
+  const listNames = pickedItems.map((it) => `1 ${it.vi_name}`).join(", ");
+  sentEl.textContent = `Cho tôi gọi: ${listNames}. Làm ít cay giúp tôi nhé. Cảm ơn!`;
+  if (spkBtn) spkBtn.disabled = false;
 }
 
 async function loadVisionSample(id) {
@@ -1681,11 +2116,22 @@ async function analyzeUploadedImage() {
       });
       if (res.ok) {
         const data = await res.json();
-        renderVisionResult({ image: state.uploadedB64, ...data });
+        if (data.is_relevant === false) {
+          renderVisionResult({ image: state.uploadedB64, ...data });
+        } else if (state.lensMode === "menu" && Array.isArray(data.menu_items) && data.menu_items.length) {
+          state.menuPickedIds = new Set();
+          const firstRec = data.menu_items.find((x) => x.recommended) || data.menu_items[0];
+          if (firstRec) state.menuPickedIds.add(firstRec.id);
+          renderMenuTranslator({ image: state.uploadedB64, ...data });
+        } else {
+          renderVisionResult({ image: state.uploadedB64, ...data });
+        }
         return;
       }
     }
-    await loadVisionSample(state.selectedSampleId);
+    if (state.lensMode === "menu") await loadMenuDemo(state.selectedMenuId);
+    else if (state.lensMode === "heritage") await loadVisionSample(state.selectedHeritageId);
+    else await loadVisionSample(state.selectedSampleId);
   } finally {
     frame.classList.remove("is-scanning");
     await new Promise((r) => setTimeout(r, 800));
@@ -1697,6 +2143,7 @@ async function analyzeUploadedImage() {
 function renderVisionResult(data) {
   state.currentLensData = data;
   document.getElementById("lensAiReply").classList.add("hidden");
+  document.getElementById("visionMenuBody")?.classList.add("hidden");
   if (data.image) document.getElementById("guideBanner").innerHTML = `<img src="${data.image}" alt="${data.title || ""}" />`;
 
   const irrBox = document.getElementById("visionIrrelevantBox");
@@ -1915,6 +2362,48 @@ function updateCartTotalsInPlace() {
   document.getElementById("mobileCartLabel").textContent = `${t("mob_cart")} (${count})`;
   document.getElementById("mobileCartTotal").textContent = formatVnd(total);
   updateMobileFab();
+  updateVietQrPreview();
+}
+
+function getCartTotalVnd() {
+  if (!state.catalog) return 0;
+  const map = Object.fromEntries(state.catalog.ocop_products.map((p) => [p.id, p]));
+  return Object.entries(state.cart).reduce((sum, [id, q]) => sum + (map[id]?.price_vnd || 0) * Math.max(0, q), 0);
+}
+
+function getTransferMemo() {
+  const raw = (document.getElementById("orderFlight")?.value || "VN128").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12) || "VN128";
+  return `OCOP T1 ${raw}`;
+}
+
+function updateVietQrPreview() {
+  const qrBox = document.getElementById("liveVietQrSvg");
+  const amtEl = document.getElementById("vietQrAmountText");
+  const memoEl = document.getElementById("vietQrMemoText");
+  if (!qrBox || !amtEl || !memoEl) return;
+  const total = getCartTotalVnd();
+  const memo = getTransferMemo();
+  memoEl.textContent = memo;
+  amtEl.textContent = total > 0 ? `${formatVnd(total)} ($${(total / 25000).toFixed(2)})` : t("qr_empty_amt");
+  qrBox.innerHTML = generateQrSvg(`VIETQR|VCB|102868689999|${total}|${memo}`);
+  syncVietQrConfirmBtn();
+}
+
+function syncVietQrConfirmBtn() {
+  const btn = document.getElementById("confirmVietQrPaidBtn");
+  if (!btn) return;
+  btn.classList.toggle("is-paid", state.qrPrepaidConfirmed);
+  btn.textContent = state.qrPrepaidConfirmed ? t("qr_confirmed_demo") : t("qr_confirm_demo");
+}
+
+function syncOcopSubmitLabel() {
+  const btn = document.getElementById("ocopSubmitBtn");
+  if (!btn) return;
+  if (state.paymentMethod === "prepay_qr") {
+    btn.textContent = state.qrPrepaidConfirmed ? t("o_submit_qr_paid") : t("o_submit_qr_wait");
+  } else {
+    btn.textContent = t("o_submit");
+  }
 }
 
 function renderCart(forceRebuild = true) {
@@ -1996,19 +2485,44 @@ function renderSavedOrders() {
   const lbl = document.getElementById("openTrackerLabel");
   const box = document.getElementById("savedOrdersBox");
   const list = document.getElementById("savedOrdersList");
+  const clearBtn = document.getElementById("clearCancelledOrdersBtn");
+  const clearLbl = document.getElementById("clearCancelledLabel");
   const n = state.orders.length;
   btn.classList.toggle("hidden", n === 0);
   box.classList.toggle("hidden", n === 0);
   if (!n) return;
+
+  const cancelledCount = state.orders.filter((o) => o.status === "cancelled").length;
+  if (clearBtn) {
+    clearBtn.classList.toggle("hidden", cancelledCount === 0);
+    if (clearLbl) clearLbl.textContent = t("clear_cancelled_tpl", { n: cancelledCount });
+  }
+
   lbl.textContent = t("tracker_btn_lbl", { n });
-  list.innerHTML = state.orders.slice(0, 4).map((o, idx) => {
+  list.innerHTML = state.orders.slice(0, 6).map((o, idx) => {
     const cancelled = o.status === "cancelled";
     const stage = computeOrderStage(o);
     const stText = cancelled ? t("status_cancelled_short") : (stage >= 2 ? t("status_ready") : t("status_active"));
-    return `<button type="button" class="saved-order-row" data-order-idx="${idx}"><div><strong class="num">${o.order_code} • ${formatVnd(o.total_vnd)}</strong><small>${o.flight_code} • ${o.pickup_deadline}</small></div><span class="so-status ${cancelled ? "is-cancelled" : ""}">${stText}</span></button>`;
+    return `
+      <div class="saved-order-wrap">
+        <button type="button" class="saved-order-row" data-order-idx="${idx}">
+          <div><strong class="num">${o.order_code} • ${formatVnd(o.total_vnd)}</strong><small>${o.flight_code} • ${o.pickup_deadline}</small></div>
+          <span class="so-status ${cancelled ? "is-cancelled" : ""}">${stText}</span>
+        </button>
+        ${cancelled ? `<button type="button" class="saved-order-del" data-del-code="${o.order_code}" aria-label="Xóa đơn">&times;</button>` : ""}
+      </div>`;
   }).join("");
   list.querySelectorAll(".saved-order-row").forEach((b) => {
     b.addEventListener("click", () => openOrderTracker(state.orders[Number(b.dataset.orderIdx)]));
+  });
+  list.querySelectorAll(".saved-order-del").forEach((d) => {
+    d.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const code = d.dataset.delCode;
+      state.orders = state.orders.filter((o) => o.order_code !== code);
+      saveOrders();
+      renderSavedOrders();
+    });
   });
 }
 
@@ -2108,7 +2622,7 @@ function downloadPickupPassPng(order) {
   ctx.fillStyle = "#334155";
   ctx.fillText(`Diem nhan: ${order.pickup_point}`.slice(0, 56), 56, 294);
   ctx.fillText(`Han nhan truoc: ${order.pickup_deadline}  |  San sang: ~${order.prep_minutes} phut`, 56, 324);
-  ctx.fillText(`Tong tien: ${formatVnd(order.total_vnd)}  |  ${order.payment_method === "prepay_qr" ? "VietQR/Card" : "Thanh toan tai Ki-ot"}`, 56, 354);
+  ctx.fillText(`Tong tien: ${formatVnd(order.total_vnd)}  |  ${order.payment_method === "prepay_qr" ? (order.prepaid_confirmed ? "DA TAM UNG VIETQR" : "CHO QUET VIETQR") : "Thanh toan tai Ki-ot"}`, 56, 354);
   ctx.fillStyle = "#0F766E";
   ctx.font = "bold 15px 'Be Vietnam Pro', Arial, sans-serif";
   ctx.fillText("Mien phi huy hoac hoan 100% neu doi cong bay hoac len may bay som.", 56, 405);
@@ -2150,6 +2664,8 @@ async function submitOcopOrder(e) {
   const passenger_name = document.getElementById("orderName").value;
   const email = (document.getElementById("orderEmail").value || "").trim();
   const payment_method = state.paymentMethod;
+  const prepaid_confirmed = Boolean(payment_method === "prepay_qr" && state.qrPrepaidConfirmed);
+  const transfer_memo = getTransferMemo();
   const nowStr = getVietnamClock();
 
   const map = Object.fromEntries(state.catalog.ocop_products.map((p) => [p.id, p]));
@@ -2172,7 +2688,9 @@ async function submitOcopOrder(e) {
     ready_at: fmtHHMM(parseHHMM(nowStr) + 8),
     pickup_deadline: fmtHHMM(parseHHMM(departure_time) - 35),
     payment_method,
-    payment_label: payment_method === "prepay_qr" ? t("pay_qr") : t("pay_kiosk"),
+    prepaid_confirmed,
+    transfer_memo,
+    payment_label: payment_method === "prepay_qr" ? (prepaid_confirmed ? t("qr_confirmed_demo") : t("pay_qr")) : t("pay_kiosk"),
     email,
     total_vnd,
     total_usd: roundUsd(total_vnd),
@@ -2195,6 +2713,7 @@ async function submitOcopOrder(e) {
           passenger_name,
           email,
           payment_method,
+          prepaid_confirmed,
           items: entries.map(([product_id, quantity]) => ({ product_id, quantity })),
         }),
       });
@@ -2214,6 +2733,9 @@ async function submitOcopOrder(e) {
   renderSavedOrders();
   openOrderTracker(orderObj);
   state.cart = {};
+  state.qrPrepaidConfirmed = false;
+  syncVietQrConfirmBtn();
+  syncOcopSubmitLabel();
   renderCart(true);
 }
 

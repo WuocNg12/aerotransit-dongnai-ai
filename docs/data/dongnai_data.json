@@ -40,7 +40,11 @@
       "distance_km": 10,
       "travel_minutes_oneway": 16,
       "visit_duration_minutes": 70,
-      "tags": ["food", "night", "family"],
+      "tags": [
+        "food",
+        "night",
+        "family"
+      ],
       "icon_key": "dining",
       "image": "./images/dest-lt-cuong-de.jpg",
       "open_time": "11:00",
@@ -81,7 +85,11 @@
       "distance_km": 11,
       "travel_minutes_oneway": 18,
       "visit_duration_minutes": 55,
-      "tags": ["food", "family", "cafe"],
+      "tags": [
+        "food",
+        "family",
+        "cafe"
+      ],
       "icon_key": "dining",
       "image": "./images/dest-lt-quan.jpg",
       "open_time": "06:00",
@@ -122,7 +130,12 @@
       "distance_km": 12,
       "travel_minutes_oneway": 20,
       "visit_duration_minutes": 65,
-      "tags": ["food", "cafe", "night", "family"],
+      "tags": [
+        "food",
+        "cafe",
+        "night",
+        "family"
+      ],
       "icon_key": "cafe",
       "image": "./images/dest-lt-hem-khoi.jpg",
       "open_time": "10:00",
@@ -163,7 +176,10 @@
       "distance_km": 12,
       "travel_minutes_oneway": 20,
       "visit_duration_minutes": 60,
-      "tags": ["food", "night"],
+      "tags": [
+        "food",
+        "night"
+      ],
       "icon_key": "night",
       "image": "./images/dest-lt-bo-nuong.jpg",
       "open_time": "16:00",
@@ -204,7 +220,11 @@
       "distance_km": 18,
       "travel_minutes_oneway": 26,
       "visit_duration_minutes": 110,
-      "tags": ["eco", "water", "family"],
+      "tags": [
+        "eco",
+        "water",
+        "family"
+      ],
       "icon_key": "water",
       "image": "./images/dest-son-tien.jpg",
       "open_time": "08:00",
@@ -245,7 +265,11 @@
       "distance_km": 22,
       "travel_minutes_oneway": 32,
       "visit_duration_minutes": 95,
-      "tags": ["eco", "water", "family"],
+      "tags": [
+        "eco",
+        "water",
+        "family"
+      ],
       "icon_key": "water",
       "image": "./images/dest-bo-cap-vang.jpg",
       "open_time": "00:00",
@@ -286,7 +310,12 @@
       "distance_km": 24,
       "travel_minutes_oneway": 34,
       "visit_duration_minutes": 90,
-      "tags": ["eco", "cafe", "family", "food"],
+      "tags": [
+        "eco",
+        "cafe",
+        "family",
+        "food"
+      ],
       "icon_key": "eco",
       "image": "./images/dest-vuon-xoai.jpg",
       "open_time": "00:00",
@@ -327,7 +356,11 @@
       "distance_km": 26,
       "travel_minutes_oneway": 38,
       "visit_duration_minutes": 95,
-      "tags": ["eco", "water", "family"],
+      "tags": [
+        "eco",
+        "water",
+        "family"
+      ],
       "icon_key": "eco",
       "image": "./images/dest-giang-dien.jpg",
       "open_time": "07:00",
@@ -368,7 +401,11 @@
       "distance_km": 34,
       "travel_minutes_oneway": 48,
       "visit_duration_minutes": 65,
-      "tags": ["culture", "family", "cafe"],
+      "tags": [
+        "culture",
+        "family",
+        "cafe"
+      ],
       "icon_key": "culture",
       "image": "./images/dest-chua-ong.jpg",
       "open_time": "06:00",
@@ -409,7 +446,12 @@
       "distance_km": 35,
       "travel_minutes_oneway": 50,
       "visit_duration_minutes": 75,
-      "tags": ["craft", "culture", "souvenir", "family"],
+      "tags": [
+        "craft",
+        "culture",
+        "souvenir",
+        "family"
+      ],
       "icon_key": "craft",
       "image": "./images/dest-bien-hoa-pottery.jpg",
       "open_time": "07:30",
@@ -450,7 +492,11 @@
       "distance_km": 36,
       "travel_minutes_oneway": 52,
       "visit_duration_minutes": 60,
-      "tags": ["culture", "family", "eco"],
+      "tags": [
+        "culture",
+        "family",
+        "eco"
+      ],
       "icon_key": "culture",
       "image": "./images/dest-tran-bien-temple.jpg",
       "open_time": "07:00",
@@ -491,7 +537,11 @@
       "distance_km": 38,
       "travel_minutes_oneway": 54,
       "visit_duration_minutes": 85,
-      "tags": ["eco", "cafe", "family"],
+      "tags": [
+        "eco",
+        "cafe",
+        "family"
+      ],
       "icon_key": "cafe",
       "image": "./images/dest-cao-minh.jpg",
       "open_time": "07:00",
@@ -532,7 +582,11 @@
       "distance_km": 39,
       "travel_minutes_oneway": 56,
       "visit_duration_minutes": 95,
-      "tags": ["eco", "family", "cafe"],
+      "tags": [
+        "eco",
+        "family",
+        "cafe"
+      ],
       "icon_key": "eco",
       "image": "./images/dest-buu-long.jpg",
       "open_time": "07:00",
@@ -573,7 +627,12 @@
       "distance_km": 42,
       "travel_minutes_oneway": 60,
       "visit_duration_minutes": 85,
-      "tags": ["food", "souvenir", "eco", "family"],
+      "tags": [
+        "food",
+        "souvenir",
+        "eco",
+        "family"
+      ],
       "icon_key": "gift",
       "image": "./images/dest-tan-trieu.jpg",
       "open_time": "07:30",
@@ -614,7 +673,11 @@
       "distance_km": 50,
       "travel_minutes_oneway": 75,
       "visit_duration_minutes": 150,
-      "tags": ["eco", "water", "cafe"],
+      "tags": [
+        "eco",
+        "water",
+        "cafe"
+      ],
       "icon_key": "eco",
       "image": "./images/dest-tri-an.jpg",
       "open_time": "05:30",
@@ -655,7 +718,10 @@
       "distance_km": 58,
       "travel_minutes_oneway": 82,
       "visit_duration_minutes": 140,
-      "tags": ["eco", "culture"],
+      "tags": [
+        "eco",
+        "culture"
+      ],
       "icon_key": "compass",
       "image": "./images/dest-chua-chan.jpg",
       "open_time": "06:00",
@@ -1168,16 +1234,44 @@
       "ja": "辛さ控えめやピーナッツ抜き対応可。少人数の場合は鍋サイズをご確認ください。"
     },
     "allergens": {
-      "vi": ["Hải sản/Tôm (Gỏi bưởi)", "Cá nước ngọt (Gỏi cá)", "Đậu phộng rang"],
-      "en": ["Shellfish (Pomelo Salad)", "Freshwater fish (Fish Salad)", "Peanuts"],
-      "ko": ["갑각류 (자몽 샐러드)", "민물 생선 (생선 샐러드)", "땅콩"],
-      "ja": ["甲殻類 (ポメロサラダ)", "川魚 (魚サラダ)", "ピーナッツ"]
+      "vi": [
+        "Hải sản/Tôm (Gỏi bưởi)",
+        "Cá nước ngọt (Gỏi cá)",
+        "Đậu phộng rang"
+      ],
+      "en": [
+        "Shellfish (Pomelo Salad)",
+        "Freshwater fish (Fish Salad)",
+        "Peanuts"
+      ],
+      "ko": [
+        "갑각류 (자몽 샐러드)",
+        "민물 생선 (생선 샐러드)",
+        "땅콩"
+      ],
+      "ja": [
+        "甲殻類 (ポメロサラダ)",
+        "川魚 (魚サラダ)",
+        "ピーナッツ"
+      ]
     },
     "suitability": {
-      "vi": ["Có giá niêm yết minh bạch", "Hợp khách quốc tế & gia đình"],
-      "en": ["Transparent fixed prices", "International & family friendly"],
-      "ko": ["투명한 정가제", "외국인·가족 추천"],
-      "ja": ["明朗な定価表示", "海外旅行客・家族向け"]
+      "vi": [
+        "Có giá niêm yết minh bạch",
+        "Hợp khách quốc tế & gia đình"
+      ],
+      "en": [
+        "Transparent fixed prices",
+        "International & family friendly"
+      ],
+      "ko": [
+        "투명한 정가제",
+        "외국인·가족 추천"
+      ],
+      "ja": [
+        "明朗な定価表示",
+        "海外旅行客・家族向け"
+      ]
     },
     "staff_card_vi": "Cho tôi gọi 1 phần Gỏi bưởi Tân Triều và 1 phần Lẩu lá khổ qua rừng nhỏ. Làm ít cay giúp tôi nhé. Cảm ơn!",
     "pronounce_text": "Gỏi bưởi Tân Triều, Lẩu lá khổ qua rừng",
@@ -1203,16 +1297,44 @@
         "ja": "名物郷土料理"
       },
       "suitability": {
-        "vi": ["Vị chua ngọt dễ cuốn", "Không phù hợp người ăn chay"],
-        "en": ["Fresh herb flavor", "Contains raw/fresh fish"],
-        "ko": ["상큼한 허브 향", "생선 포함 (비채식)"],
-        "ja": ["爽やかな香味", "魚使用 (非ベジ)"]
+        "vi": [
+          "Vị chua ngọt dễ cuốn",
+          "Không phù hợp người ăn chay"
+        ],
+        "en": [
+          "Fresh herb flavor",
+          "Contains raw/fresh fish"
+        ],
+        "ko": [
+          "상큼한 허브 향",
+          "생선 포함 (비채식)"
+        ],
+        "ja": [
+          "爽やかな香味",
+          "魚使用 (非ベジ)"
+        ]
       },
       "allergens": {
-        "vi": ["Cá nước ngọt", "Đậu phộng rang", "Ớt / Sả"],
-        "en": ["Freshwater fish", "Roasted peanuts", "Chili / Lemongrass"],
-        "ko": ["민물 생선", "땅콩", "고추 / 레몬그라스"],
-        "ja": ["川魚", "ピーナッツ", "唐辛子 / レモングラス"]
+        "vi": [
+          "Cá nước ngọt",
+          "Đậu phộng rang",
+          "Ớt / Sả"
+        ],
+        "en": [
+          "Freshwater fish",
+          "Roasted peanuts",
+          "Chili / Lemongrass"
+        ],
+        "ko": [
+          "민물 생선",
+          "땅콩",
+          "고추 / 레몬그라스"
+        ],
+        "ja": [
+          "川魚",
+          "ピーナッツ",
+          "唐辛子 / レモングラス"
+        ]
       },
       "staff_card_vi": "Cho tôi 1 phần Gỏi cá Biên Hòa tươi, để riêng ớt giúp tôi. Cảm ơn!",
       "pronounce_text": "Gỏi cá Biên Hòa",
@@ -1258,16 +1380,44 @@
         "ja": "代表郷土料理"
       },
       "suitability": {
-        "vi": ["Hợp mọi lứa tuổi", "Thanh mát, dễ tiêu hóa"],
-        "en": ["Family & senior friendly", "Light & refreshing"],
-        "ko": ["전 세대 추천", "상큼하고 가벼운 식사"],
-        "ja": ["全世代におすすめ", "さっぱりして食べやすい"]
+        "vi": [
+          "Hợp mọi lứa tuổi",
+          "Thanh mát, dễ tiêu hóa"
+        ],
+        "en": [
+          "Family & senior friendly",
+          "Light & refreshing"
+        ],
+        "ko": [
+          "전 세대 추천",
+          "상큼하고 가벼운 식사"
+        ],
+        "ja": [
+          "全世代におすすめ",
+          "さっぱりして食べやすい"
+        ]
       },
       "allergens": {
-        "vi": ["Tôm / Hải sản", "Đậu phộng rang", "Nước mắm"],
-        "en": ["Shrimp / Shellfish", "Peanuts", "Fish sauce"],
-        "ko": ["새우 / 갑각류", "땅콩", "피시소스"],
-        "ja": ["海老 / 甲殻類", "ピーナッツ", "魚醤"]
+        "vi": [
+          "Tôm / Hải sản",
+          "Đậu phộng rang",
+          "Nước mắm"
+        ],
+        "en": [
+          "Shrimp / Shellfish",
+          "Peanuts",
+          "Fish sauce"
+        ],
+        "ko": [
+          "새우 / 갑각류",
+          "땅콩",
+          "피시소스"
+        ],
+        "ja": [
+          "海老 / 甲殻類",
+          "ピーナッツ",
+          "魚醤"
+        ]
       },
       "staff_card_vi": "Cho tôi 1 phần Gỏi bưởi Tân Triều, ít cay, để riêng đậu phộng nhé. Cảm ơn!",
       "pronounce_text": "Gỏi bưởi Tân Triều",
@@ -1313,16 +1463,40 @@
         "ja": "空港周辺グルメ"
       },
       "suitability": {
-        "vi": ["Mở khuya tới 1h sáng", "Hợp nhóm 2 đến 6 người"],
-        "en": ["Open until 1 AM", "Great for small groups"],
-        "ko": ["새벽 1시까지 영업", "소그룹 식사 추천"],
-        "ja": ["深夜1時まで営業", "グループに最適"]
+        "vi": [
+          "Mở khuya tới 1h sáng",
+          "Hợp nhóm 2 đến 6 người"
+        ],
+        "en": [
+          "Open until 1 AM",
+          "Great for small groups"
+        ],
+        "ko": [
+          "새벽 1시까지 영업",
+          "소그룹 식사 추천"
+        ],
+        "ja": [
+          "深夜1時まで営業",
+          "グループに最適"
+        ]
       },
       "allergens": {
-        "vi": ["Chao (đậu nành)", "Sả gừng / Ớt"],
-        "en": ["Fermented tofu (soy)", "Lemongrass & chili"],
-        "ko": ["발효 두부 소스 (대두)", "레몬그라스 / 고추"],
-        "ja": ["腐乳タレ (大豆)", "レモングラス / 唐辛子"]
+        "vi": [
+          "Chao (đậu nành)",
+          "Sả gừng / Ớt"
+        ],
+        "en": [
+          "Fermented tofu (soy)",
+          "Lemongrass & chili"
+        ],
+        "ko": [
+          "발효 두부 소스 (대두)",
+          "레몬그라스 / 고추"
+        ],
+        "ja": [
+          "腐乳タレ (大豆)",
+          "レモングラス / 唐辛子"
+        ]
       },
       "staff_card_vi": "Cho tôi 1 phần dê hấp gừng sả và báo giá trước khi làm món giúp tôi. Cảm ơn!",
       "pronounce_text": "Dê hấp gừng sả",
@@ -1368,16 +1542,40 @@
         "ja": "ご当地健康鍋"
       },
       "suitability": {
-        "vi": ["Ít dầu mỡ, hồi sức sau bay", "Rất hợp người lớn tuổi"],
-        "en": ["Restorative & light", "Ideal for seniors"],
-        "ko": ["비행 후 회복식", "어르신 추천"],
-        "ja": ["長旅の疲れ回復", "シニアにも好評"]
+        "vi": [
+          "Ít dầu mỡ, hồi sức sau bay",
+          "Rất hợp người lớn tuổi"
+        ],
+        "en": [
+          "Restorative & light",
+          "Ideal for seniors"
+        ],
+        "ko": [
+          "비행 후 회복식",
+          "어르신 추천"
+        ],
+        "ja": [
+          "長旅の疲れ回復",
+          "シニアにも好評"
+        ]
       },
       "allergens": {
-        "vi": ["Cá / Nước mắm", "Ớt tươi (tùy chọn)"],
-        "en": ["Fish / Fish sauce", "Optional chili"],
-        "ko": ["생선 / 피시소스", "고추 (선택)"],
-        "ja": ["魚 / 魚醤", "唐辛子 (お好み)"]
+        "vi": [
+          "Cá / Nước mắm",
+          "Ớt tươi (tùy chọn)"
+        ],
+        "en": [
+          "Fish / Fish sauce",
+          "Optional chili"
+        ],
+        "ko": [
+          "생선 / 피시소스",
+          "고추 (선택)"
+        ],
+        "ja": [
+          "魚 / 魚醤",
+          "唐辛子 (お好み)"
+        ]
       },
       "staff_card_vi": "Cho tôi 1 nồi nhỏ Lẩu khổ qua rừng chả cá, không bỏ ớt. Cảm ơn!",
       "pronounce_text": "Lẩu lá khổ qua rừng",
@@ -1423,16 +1621,36 @@
         "ja": "家族向け名物"
       },
       "suitability": {
-        "vi": ["Không cay, hợp trẻ em", "Dễ ăn cho người nước ngoài"],
-        "en": ["Zero spice, kid friendly", "Easy for first-timers"],
-        "ko": ["맵지 않아 아이 추천", "외국인 인기 메뉴"],
-        "ja": ["辛さゼロ・子供向け", "初めての方にも好評"]
+        "vi": [
+          "Không cay, hợp trẻ em",
+          "Dễ ăn cho người nước ngoài"
+        ],
+        "en": [
+          "Zero spice, kid friendly",
+          "Easy for first-timers"
+        ],
+        "ko": [
+          "맵지 않아 아이 추천",
+          "외국인 인기 메뉴"
+        ],
+        "ja": [
+          "辛さゼロ・子供向け",
+          "初めての方にも好評"
+        ]
       },
       "allergens": {
-        "vi": ["Không chứa đậu phộng hay hải sản"],
-        "en": ["Peanut-free & shellfish-free"],
-        "ko": ["땅콩·갑각류 없음"],
-        "ja": ["ピーナッツ・甲殻類不使用"]
+        "vi": [
+          "Không chứa đậu phộng hay hải sản"
+        ],
+        "en": [
+          "Peanut-free & shellfish-free"
+        ],
+        "ko": [
+          "땅콩·갑각류 없음"
+        ],
+        "ja": [
+          "ピーナッツ・甲殻類不使用"
+        ]
       },
       "staff_card_vi": "Cho tôi đặt 1 con Gà ta hấp bưởi ít muối, kèm xôi. Báo giúp tôi thời gian chờ nhé!",
       "pronounce_text": "Gà hấp bưởi Tân Triều",
@@ -1478,16 +1696,36 @@
         "ja": "季節の特産品"
       },
       "suitability": {
-        "vi": ["Thuần thực vật (chay)", "Không mang sầu riêng tươi lên máy bay"],
-        "en": ["100% plant-based", "No fresh durian on flights"],
-        "ko": ["100% 비건", "생 두리안 기내 반입 금지"],
-        "ja": ["植物性100%", "生ドリアンは機内持込不可"]
+        "vi": [
+          "Thuần thực vật (chay)",
+          "Không mang sầu riêng tươi lên máy bay"
+        ],
+        "en": [
+          "100% plant-based",
+          "No fresh durian on flights"
+        ],
+        "ko": [
+          "100% 비건",
+          "생 두리안 기내 반입 금지"
+        ],
+        "ja": [
+          "植物性100%",
+          "生ドリアンは機内持込不可"
+        ]
       },
       "allergens": {
-        "vi": ["Lưu ý quy định mùi sầu riêng tại sân bay"],
-        "en": ["Check airline odor rules for durian"],
-        "ko": ["두리안 기내 냄새 규정 주의"],
-        "ja": ["ドリアンの機内持込制限注意"]
+        "vi": [
+          "Lưu ý quy định mùi sầu riêng tại sân bay"
+        ],
+        "en": [
+          "Check airline odor rules for durian"
+        ],
+        "ko": [
+          "두리안 기내 냄새 규정 주의"
+        ],
+        "ja": [
+          "ドリアンの機内持込制限注意"
+        ]
       },
       "staff_card_vi": "Cho tôi chọn mít và chôm chôm tươi ăn tại chỗ, đóng hộp riêng nhé.",
       "pronounce_text": "Trái cây vườn Long Khánh",
@@ -1533,16 +1771,36 @@
         "ja": "伝統工芸遺産"
       },
       "suitability": {
-        "vi": ["Xưởng có mái che", "Phù hợp đi cả ngày mưa"],
-        "en": ["Covered workshop", "Rainy-day friendly"],
-        "ko": ["실내 체험 가능", "우천 시 추천"],
-        "ja": ["屋根付き工房", "雨の日でも安心"]
+        "vi": [
+          "Xưởng có mái che",
+          "Phù hợp đi cả ngày mưa"
+        ],
+        "en": [
+          "Covered workshop",
+          "Rainy-day friendly"
+        ],
+        "ko": [
+          "실내 체험 가능",
+          "우천 시 추천"
+        ],
+        "ja": [
+          "屋根付き工房",
+          "雨の日でも安心"
+        ]
       },
       "allergens": {
-        "vi": ["Không có chất gây dị ứng thực phẩm"],
-        "en": ["No food allergens"],
-        "ko": ["식품 알레르기 없음"],
-        "ja": ["食物アレルゲンなし"]
+        "vi": [
+          "Không có chất gây dị ứng thực phẩm"
+        ],
+        "en": [
+          "No food allergens"
+        ],
+        "ko": [
+          "식품 알레르기 없음"
+        ],
+        "ja": [
+          "食物アレルゲンなし"
+        ]
       },
       "staff_card_vi": "Tôi muốn mua chén gốm nhỏ có bọc chống sốc để xách tay lên máy bay. Cảm ơn!",
       "pronounce_text": "Gốm mỹ nghệ Biên Hòa",
@@ -1588,16 +1846,36 @@
         "ja": "歴史文化遺産"
       },
       "suitability": {
-        "vi": ["Vào cửa miễn phí", "Mặc trang phục lịch sự"],
-        "en": ["Free entry", "Dress modestly"],
-        "ko": ["무료 입장", "단정한 복장 권장"],
-        "ja": ["入場無料", "落ち着いた服装推奨"]
+        "vi": [
+          "Vào cửa miễn phí",
+          "Mặc trang phục lịch sự"
+        ],
+        "en": [
+          "Free entry",
+          "Dress modestly"
+        ],
+        "ko": [
+          "무료 입장",
+          "단정한 복장 권장"
+        ],
+        "ja": [
+          "入場無料",
+          "落ち着いた服装推奨"
+        ]
       },
       "allergens": {
-        "vi": ["Lưu ý khói nhang nhẹ trong chính điện"],
-        "en": ["Light incense smoke inside hall"],
-        "ko": ["법당 내 향 연기 참고"],
-        "ja": ["本堂内の線香の煙にご注意"]
+        "vi": [
+          "Lưu ý khói nhang nhẹ trong chính điện"
+        ],
+        "en": [
+          "Light incense smoke inside hall"
+        ],
+        "ko": [
+          "법당 내 향 연기 참고"
+        ],
+        "ja": [
+          "本堂内の線香の煙にご注意"
+        ]
       },
       "staff_card_vi": "Xin hỏi khu vực nào được phép chụp ảnh lưu niệm ạ? Cảm ơn!",
       "pronounce_text": "Thất Phủ Cổ Miếu Biên Hòa",
@@ -1623,6 +1901,359 @@
           "eating_tip": "涼しい午前中や午後の早い時間帯の参拝がおすすめです。"
         }
       }
+    }
+  ],
+  "sample_menus": [
+    {
+      "id": "menu-san-vuon",
+      "image": "./images/sample-menu-dongnai.jpg",
+      "near_spot_id": "lt-hem-khoi",
+      "title_short": {
+        "vi": "Quán Sân vườn Long Thành",
+        "en": "Long Thanh Garden Eatery",
+        "ko": "롱탄 가든 식당",
+        "ja": "ロンタン庭園食堂"
+      },
+      "subtitle": {
+        "vi": "6 món • 15k - 320k",
+        "en": "6 dishes • $0.60 - $12.80",
+        "ko": "6개 메뉴 • 825₩ - 17,600₩",
+        "ja": "6品 • 90¥ - 1,920¥"
+      },
+      "title": {
+        "vi": "Thực đơn Quán ăn Sân vườn Long Thành",
+        "en": "Long Thanh Garden Eatery Menu",
+        "ko": "롱탄 가든 식당 메뉴판",
+        "ja": "ロンタン庭園食堂メニュー"
+      },
+      "price_badge": {
+        "vi": "Giá niêm yết chuẩn địa phương (15.000đ - 320.000đ)",
+        "en": "Fair local listed pricing (15k - 320k VND, no tourist markup)",
+        "ko": "합리적인 정가제 (15k - 320k VND)",
+        "ja": "明朗な地元定価 (15k - 320k VND)"
+      },
+      "dining_note": {
+        "vi": "Quán nhận chỉnh ít cay hoặc để riêng đậu phộng. Chạm + Chọn món bên dưới để tạo câu gọi món Tiếng Việt tự động.",
+        "en": "Staff gladly adjust spice or omit peanuts. Tap + Pick below to build a ready-to-speak Vietnamese order.",
+        "ko": "덜 맵게 또는 땅콩 제외 가능. 아래에서 메뉴를 선택하면 베트남어 주문 문장이 완성됩니다.",
+        "ja": "辛さ控えめやピーナッツ抜き可。下の料理を選ぶとベトナム語の注文フレーズが完成します。"
+      },
+      "items": [
+        {
+          "id": "sv-1",
+          "vi_name": "Gỏi bưởi Tân Triều tôm thịt",
+          "price_vnd": 160000,
+          "en_name": "Tan Trieu Pomelo Salad with Shrimp & Pork",
+          "ko_name": "탄찌에우 자몽 새우 돼지고기 샐러드",
+          "ja_name": "タンチエウ産ポメロと海老豚サラダ",
+          "tag": {
+            "vi": "Ít cay • Có tôm & đậu phộng",
+            "en": "Mild • Shellfish & peanuts",
+            "ko": "순한맛 • 갑각류/땅콩",
+            "ja": "辛さ控えめ • 海老・落花生"
+          },
+          "recommended": true
+        },
+        {
+          "id": "sv-2",
+          "vi_name": "Gỏi cá Biên Hòa rau rừng",
+          "price_vnd": 195000,
+          "en_name": "Bien Hoa River Fish Salad with Wild Herbs",
+          "ko_name": "비엔호아 민물 생선 샐러드",
+          "ja_name": "ビエンホア川魚と野草のサラダ",
+          "tag": {
+            "vi": "Đặc sản • Cá sống trộn thính",
+            "en": "Signature • Freshwater fish",
+            "ko": "대표메뉴 • 민물 생선",
+            "ja": "名物 • 川魚使用"
+          },
+          "recommended": false
+        },
+        {
+          "id": "sv-3",
+          "vi_name": "Lẩu lá khổ qua rừng cá thác lác",
+          "price_vnd": 240000,
+          "en_name": "Wild Bitter-Melon Leaf & Fishcake Hotpot",
+          "ko_name": "야생 여주잎 어묵 전골",
+          "ja_name": "野生ゴーヤの葉と魚すり身鍋",
+          "tag": {
+            "vi": "Không cay • Thanh nhiệt sau bay",
+            "en": "Non-spicy • Soothing soup",
+            "ko": "안매움 • 회복 전골",
+            "ja": "辛くない • さっぱり鍋"
+          },
+          "recommended": true
+        },
+        {
+          "id": "sv-4",
+          "vi_name": "Dê tươi hấp gừng sả",
+          "price_vnd": 260000,
+          "en_name": "Steamed Fresh Goat with Ginger & Lemongrass",
+          "ko_name": "생강 레몬그라스 염소 찜",
+          "ja_name": "生姜とレモングラスのヤギ蒸し",
+          "tag": {
+            "vi": "Ít béo • Chấm chao (đậu nành)",
+            "en": "Light • Fermented tofu dip",
+            "ko": "담백함 • 대두 소스",
+            "ja": "あっさり • 腐乳タレ"
+          },
+          "recommended": false
+        },
+        {
+          "id": "sv-5",
+          "vi_name": "Gà ta hấp bưởi nguyên con",
+          "price_vnd": 320000,
+          "en_name": "Whole Free-Range Chicken Steamed in Pomelo",
+          "ko_name": "통 자몽 토종닭 찜",
+          "ja_name": "丸鶏のポメロ蒸し",
+          "tag": {
+            "vi": "Không cay • Hợp gia đình 3-4 người",
+            "en": "No spice • Serves 3-4",
+            "ko": "순한맛 • 3-4인 가족",
+            "ja": "辛さゼロ • 3-4名向け"
+          },
+          "recommended": false
+        },
+        {
+          "id": "sv-6",
+          "vi_name": "Bánh phồng tôm / Trà đá",
+          "price_vnd": 15000,
+          "en_name": "Crispy Shrimp Crackers / Iced Tea",
+          "ko_name": "새우 칩 / 아이스티",
+          "ja_name": "えびせんべい / アイスティー",
+          "tag": {
+            "vi": "Món kèm • Có thể bỏ tôm",
+            "en": "Side • Optional tea only",
+            "ko": "사이드 • 차 선택 가능",
+            "ja": "サイド • お茶のみ可"
+          },
+          "recommended": false
+        }
+      ]
+    },
+    {
+      "id": "menu-de-loc-an",
+      "image": "./images/sample-menu-de.jpg",
+      "near_spot_id": "lt-cuong-de",
+      "title_short": {
+        "vi": "Đặc sản Dê tươi Lộc An",
+        "en": "Loc An Fresh Goat House",
+        "ko": "록안 신선 염소 전문점",
+        "ja": "ロックアン ヤギ料理店"
+      },
+      "subtitle": {
+        "vi": "5 món • 85k - 340k",
+        "en": "5 dishes • $3.40 - $13.60",
+        "ko": "5개 메뉴 • 4,675₩ - 18,700₩",
+        "ja": "5品 • 510¥ - 2,040¥"
+      },
+      "title": {
+        "vi": "Thực đơn Đặc sản Dê tươi Lộc An",
+        "en": "Loc An Fresh Goat Specialty Menu",
+        "ko": "록안 신선 염소 요리 메뉴",
+        "ja": "ロックアン名物ヤギ料理メニュー"
+      },
+      "price_badge": {
+        "vi": "Mặt bằng chuẩn quán địa phương quanh Long Thành (85k - 340k)",
+        "en": "Standard Long Thanh local pricing (85k - 340k VND)",
+        "ko": "롱탄 현지 정가 기준 (85k - 340k VND)",
+        "ja": "ロンタン地元適正価格 (85k - 340k VND)"
+      },
+      "dining_note": {
+        "vi": "Cách sân bay 10 km, mở khuya tới 01:00. Hợp ăn tối hoặc quá cảnh đêm.",
+        "en": "10 km from LTIA, open until 1:00 AM. Ideal for dinner or late-night layovers.",
+        "ko": "공항에서 10km 거리, 새벽 1시까지 영업하여 야간 환승객에게 좋습니다.",
+        "ja": "空港から10km、深夜1時まで営業。夜間乗り継ぎの夕食に便利です。"
+      },
+      "items": [
+        {
+          "id": "de-1",
+          "vi_name": "Dê hấp gừng sả chấm chao",
+          "price_vnd": 260000,
+          "en_name": "Ginger-Lemongrass Steamed Goat with Soy Dip",
+          "ko_name": "생강 레몬그라스 염소 찜",
+          "ja_name": "生姜・レモングラスのヤギ蒸し",
+          "tag": {
+            "vi": "Không cay • Hợp người lớn tuổi",
+            "en": "Non-spicy • Tender & light",
+            "ko": "안매움 • 담백한 맛",
+            "ja": "辛くない • 食べやすい"
+          },
+          "recommended": true
+        },
+        {
+          "id": "de-2",
+          "vi_name": "Dê nướng mọi lá lốt",
+          "price_vnd": 280000,
+          "en_name": "Charcoal-Grilled Goat in Betel Leaf",
+          "ko_name": "숯불 베텔잎 염소 구이",
+          "ja_name": "ヤギ肉のロット葉炭火焼き",
+          "tag": {
+            "vi": "Thơm dịu • Để riêng ớt",
+            "en": "Smoky • Chili on the side",
+            "ko": "숯불 향 • 고추 별도",
+            "ja": "炭火香 • 唐辛子別添え"
+          },
+          "recommended": false
+        },
+        {
+          "id": "de-3",
+          "vi_name": "Lẩu dê thuốc bắc nồi nhỏ",
+          "price_vnd": 340000,
+          "en_name": "Herbal Goat Hotpot (Small, for 2)",
+          "ko_name": "한약재 염소 전골 (소, 2인)",
+          "ja_name": "漢方ヤギ鍋 (小・2人前)",
+          "tag": {
+            "vi": "Ấm bụng • Phần 2 người ăn",
+            "en": "Warming • Serves 2",
+            "ko": "보양식 • 2인분",
+            "ja": "薬膳風味 • 2名向け"
+          },
+          "recommended": true
+        },
+        {
+          "id": "de-4",
+          "vi_name": "Cà ri dê chấm bánh mì",
+          "price_vnd": 210000,
+          "en_name": "Mild Coconut Goat Curry with Baguette",
+          "ko_name": "코코넛 염소 카레 & 바게트",
+          "ja_name": "ココナッツヤギカレー＆パン",
+          "tag": {
+            "vi": "Ít cay • Có nước cốt dừa",
+            "en": "Mild spice • Coconut milk",
+            "ko": "순한맛 • 코코넛 밀크",
+            "ja": "マイルド • ココナッツ"
+          },
+          "recommended": false
+        },
+        {
+          "id": "de-5",
+          "vi_name": "Rau rừng luộc kho quẹt",
+          "price_vnd": 85000,
+          "en_name": "Boiled Wild Greens with Caramelized Dip",
+          "ko_name": "데친 야생 채소와 조림 소스",
+          "ja_name": "茹で野草と甘辛ディップ",
+          "tag": {
+            "vi": "Dễ ăn • Nước chấm cá/mắm",
+            "en": "Light • Fish-sauce dip",
+            "ko": "가벼운 반찬 • 피시소스",
+            "ja": "さっぱり • 魚醤ディップ"
+          },
+          "recommended": false
+        }
+      ]
+    },
+    {
+      "id": "menu-cafe-vuon",
+      "image": "./images/sample-menu-cafe.jpg",
+      "near_spot_id": "cao-minh",
+      "title_short": {
+        "vi": "Cà phê Vườn & Nước mát",
+        "en": "Garden Cafe & Fresh Drinks",
+        "ko": "가든 카페 & 로컬 음료",
+        "ja": "庭園カフェ＆ご当地ドリンク"
+      },
+      "subtitle": {
+        "vi": "5 món • 30k - 45k",
+        "en": "5 drinks • $1.20 - $1.80",
+        "ko": "5개 음료 • 1,650₩ - 2,475₩",
+        "ja": "5品 • 180¥ - 270¥"
+      },
+      "title": {
+        "vi": "Thực đơn Cà phê Vườn & Nước mát TP. Đồng Nai",
+        "en": "Dong Nai Garden Cafe & Coolers Menu",
+        "ko": "동나이 가든 카페 메뉴",
+        "ja": "ドンナイ庭園カフェメニュー"
+      },
+      "price_badge": {
+        "vi": "Giá đồ uống chuẩn địa phương (30.000đ - 45.000đ)",
+        "en": "Great local cafe value (30k - 45k VND per drink)",
+        "ko": "합리적인 로컬 카페 가격 (30k - 45k VND)",
+        "ja": "お手頃な地元価格 (30k - 45k VND)"
+      },
+      "dining_note": {
+        "vi": "Có thể chọn 30% đến 50% đường và làm ly mang đi trước khi quay lại sân bay.",
+        "en": "Ask for 30% or 50% sugar and takeaway cups for the ride back to LTIA.",
+        "ko": "당도 30%-50% 조절 및 공항 복귀용 테이크아웃이 가능합니다.",
+        "ja": "甘さ30%〜50%調整可。空港への移動用にテイクアウトもできます。"
+      },
+      "items": [
+        {
+          "id": "cf-1",
+          "vi_name": "Trà bưởi Tân Triều mật ong",
+          "price_vnd": 45000,
+          "en_name": "Tan Trieu Pomelo Honey Iced Tea",
+          "ko_name": "탄찌에우 자몽 꿀 아이스티",
+          "ja_name": "タンチエウ産ポメロ蜂蜜ティー",
+          "tag": {
+            "vi": "Chay • Ít ngọt thanh mát",
+            "en": "Refreshing • Low sugar",
+            "ko": "상큼함 • 저당 가능",
+            "ja": "爽やか • 甘さ控えめ"
+          },
+          "recommended": true
+        },
+        {
+          "id": "cf-2",
+          "vi_name": "Cà phê phin rang mộc Long Khánh",
+          "price_vnd": 35000,
+          "en_name": "Long Khanh Roasted Drip Coffee (Hot/Iced)",
+          "ko_name": "롱카인 로스팅 핀 커피",
+          "ja_name": "ロンカイン産焙煎ドリップコーヒー",
+          "tag": {
+            "vi": "Không sữa • Đậm vị cà phê",
+            "en": "Bold roast • Hot or iced",
+            "ko": "진한 맛 • 핫/아이스",
+            "ja": "濃厚 • ホット/アイス"
+          },
+          "recommended": true
+        },
+        {
+          "id": "cf-3",
+          "vi_name": "Nước mía sầu riêng Cù lao Phố",
+          "price_vnd": 40000,
+          "en_name": "Sugarcane Juice with Durian Cream",
+          "ko_name": "두리안 사탕수수 주스",
+          "ja_name": "ドリアン入りサトウキビジュース",
+          "tag": {
+            "vi": "Có mùi sầu riêng đặc trưng",
+            "en": "Contains durian aroma",
+            "ko": "두리안 향 주의",
+            "ja": "ドリアンの香りあり"
+          },
+          "recommended": false
+        },
+        {
+          "id": "cf-4",
+          "vi_name": "Sữa chua mít tươi đất đỏ",
+          "price_vnd": 45000,
+          "en_name": "Fresh Jackfruit Yogurt Bowl",
+          "ko_name": "신선 잭프루트 요거트",
+          "ja_name": "生ジャックフルーツヨーグルト",
+          "tag": {
+            "vi": "Có sữa • Hợp trẻ em",
+            "en": "Dairy • Kid friendly",
+            "ko": "유제품 • 아이 추천",
+            "ja": "乳製品 • お子様向け"
+          },
+          "recommended": false
+        },
+        {
+          "id": "cf-5",
+          "vi_name": "Dừa xiêm tươi ướp lạnh",
+          "price_vnd": 30000,
+          "en_name": "Chilled Whole Fresh Coconut",
+          "ko_name": "시원한 통 코코넛 워터",
+          "ja_name": "冷やしフレッシュココナッツ",
+          "tag": {
+            "vi": "Thuần chay • Ngọt tự nhiên",
+            "en": "Vegan • Natural electrolytes",
+            "ko": "비건 • 수분 보충",
+            "ja": "ヴィーガン • 水分補給"
+          },
+          "recommended": false
+        }
+      ]
     }
   ]
 }
