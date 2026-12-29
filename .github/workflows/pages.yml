@@ -1,4 +1,4 @@
-name: Deploy AeroTransit DongNai AI to GitHub Pages
+name: Deploy AeroTransit DongNai to GitHub Pages
 
 on:
   push:

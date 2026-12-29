@@ -1,8 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Dịch vụ AI trung tâm v5.0 (Gemini 4 Neon -> Gemini 3.1 Flash Lite -> Gemini 4 Helium, thinkingLevel="low").
-Tích hợp Ống kính Đa phương thức (Món ăn/Dị ứng, Dịch Thực đơn & Biển giá, Giải mã Di sản)
-và Trợ lý Concierge đa lượt gắn liền dữ liệu thực tế Đồng Nai.
+Dịch vụ kết nối Gemini API phục vụ phân tích ảnh món ăn/thực đơn/di sản và trợ lý hỏi đáp lịch trình.
+Có cơ chế trả lời dự phòng khi chưa cấu hình khóa API hoặc gián đoạn mạng.
 """
 
 from __future__ import annotations
@@ -242,7 +241,7 @@ async def analyze_culture_image(
     catalog = load_catalog()
     samples = catalog["culture_lens_samples"]
 
-    # Built-in sample menus (supports 3 distinct Dong Nai printed menus)
+    # Các mẫu thực đơn song ngữ có sẵn
     sample_menus = catalog.get("sample_menus", [])
     if not image_base64 and sample_id and (sample_id == "sample-menu" or sample_id.startswith("menu-")):
         m = next((x for x in sample_menus if x["id"] == sample_id), sample_menus[0] if sample_menus else None)

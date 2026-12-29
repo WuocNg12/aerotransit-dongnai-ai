@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>AeroTransit DongNai AI</title>
+  <title>AeroTransit DongNai</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2307203F'/%3E%3Cstop offset='.55' stop-color='%230284C7'/%3E%3Cstop offset='1' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M12 45c9-10 21-15 40-16' fill='none' stroke='%23FBBF24' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M14 40 50 18 39 42l-7-7-10 4 4-8-12 9Z' fill='%23fff'/%3E%3C/svg%3E" />
-  <meta name="description" content="Trợ lý quá cảnh, Ống kính Ẩm thực và Văn hóa AI, và dịch vụ giữ quà OCOP tại Nhà ga T1 Cảng HKQT Long Thành." />
+  <meta name="description" content="Nền tảng Web hỗ trợ hành khách quá cảnh tại Sân bay Long Thành khám phá TP. Đồng Nai." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Cinematic 3-Photo 4K Welcome Portal: TP. Đồng Nai & Cảng HKQT Long Thành -->
-  <div class="intro-splash" id="introSplash" role="dialog" aria-modal="true" aria-label="AeroTransit DongNai AI">
-    <!-- 3 Real 4K Slideshow Backgrounds (crossfade every 5s) -->
+  <!-- Màn hình chào mừng: TP. Đồng Nai & Cảng HKQT Long Thành -->
+  <div class="intro-splash" id="introSplash" role="dialog" aria-modal="true" aria-label="AeroTransit DongNai">
+    <!-- Ảnh nền chuyển cảnh tự động mỗi 5 giây -->
     <div class="splash-slides" id="splashSlides" aria-hidden="true">
       <div class="splash-slide active" style="background-image:url('./images/welcome-ltia.jpg')" data-caption-vi="01 • Cảng Hàng không Quốc tế Long Thành" data-caption-en="01 • Long Thanh International Airport"></div>
       <div class="splash-slide" style="background-image:url('./images/welcome-buulong.jpg')" data-caption-vi="02 • Danh thắng Bửu Long • TP. Đồng Nai" data-caption-en="02 • Buu Long Scenic Area • Dong Nai City"></div>
@@ -25,7 +25,7 @@
       <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <!-- Dramatic Takeoff Flyover Plane (plays on "Sẵn sàng khám phá" outro) -->
+    <!-- Hiệu ứng máy bay khi chuyển vào trang chính -->
     <div class="takeoff-flyover-layer" aria-hidden="true">
       <svg class="takeoff-jet-svg" viewBox="0 0 180 90" fill="none">
         <defs>
@@ -66,7 +66,7 @@
     </div>
 
     <div class="splash-card" id="splashParallaxCard">
-      <!-- Bespoke Modern 3D-Depth Brand Emblem -->
+      <!-- Biểu trưng dự án -->
       <div class="splash-emblem-wrap stagger-1" aria-hidden="true">
         <span class="emblem-halo"></span>
         <span class="emblem-halo h2"></span>
@@ -132,7 +132,7 @@
     </div>
   </div>
 
-  <!-- MỘT thanh Header duy nhất, tích hợp đồng hồ thực tế & nút tùy chỉnh gọn -->
+  <!-- Thanh tiêu đề chính tích hợp đồng hồ thực tế & nút tùy chỉnh -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand-group">
@@ -241,7 +241,7 @@
   </header>
 
   <main class="container main-shell" id="top">
-    <!-- ==================== TAB 1: LỊCH TRÌNH (GỌN GÀNG, THOÁNG MẮT) ==================== -->
+    <!-- ==================== TAB 1: LỊCH TRÌNH ==================== -->
     <section id="tab-planner" class="tab-panel active">
       <section class="hero-banner">
         <div class="hero-banner-bg" aria-hidden="true">
@@ -253,20 +253,20 @@
                 <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.45"/>
               </linearGradient>
             </defs>
-            <!-- Curved flight trajectory -->
+            <!-- Đường bay minh họa -->
             <path class="hero-arc" d="M48,144 Q230,8 402,118" stroke="url(#heroTrailGrad)" stroke-width="2.4" stroke-dasharray="8 8" />
-            <!-- Airport origin pulsing marker -->
+            <!-- Điểm xuất phát sân bay -->
             <circle class="node-pulse" cx="48" cy="144" r="14" stroke="#FDE68A" stroke-width="1.5" opacity="0.55"/>
             <circle cx="48" cy="144" r="5.5" fill="#FDE68A"/>
             <text x="20" y="172" fill="#FFFFFF" font-size="11.5" font-weight="700">LTIA (T1)</text>
-            <!-- Destination pulsing marker -->
+            <!-- Điểm đến TP. Đồng Nai -->
             <circle class="node-pulse p2" cx="402" cy="118" r="14" stroke="#5EEAD4" stroke-width="1.5" opacity="0.55"/>
             <circle cx="402" cy="118" r="5.5" fill="#5EEAD4"/>
             <text x="332" y="148" fill="#FFFFFF" font-size="11.5" font-weight="700">TP. ĐỒNG NAI</text>
-            <!-- Flight time pill badge -->
+            <!-- Nhãn thời gian di chuyển -->
             <rect x="176" y="122" width="108" height="24" rx="12" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.28)"/>
             <text x="230" y="138" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="700">15 - 45 PHÚT</text>
-            <!-- Detailed commercial jetliner vector gliding on the arc -->
+            <!-- Biểu tượng máy bay di chuyển trên đường cong -->
             <g class="hero-plane-float">
               <path d="M-26 3 Q-8 1 6 0" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round"/>
               <path d="M-12 0 L28 -2 C36 -2 40 1 40 3 C40 5 36 8 28 8 L-12 6 Z" fill="#FFFFFF"/>
@@ -296,7 +296,7 @@
         </div>
       </section>
 
-      <!-- Khung thiết lập trung tâm nổi bật (Aviation Command Deck) -->
+      <!-- Khung thiết lập lịch trình trung tâm -->
       <section class="card setup-card">
         <div class="setup-deck-head">
           <div class="setup-deck-brand">
@@ -424,7 +424,7 @@
             </div>
           </div>
 
-          <!-- Tóm tắt cấu hình & Nút Tùy chỉnh chi tiết nổi bật (Ảnh 2) -->
+          <!-- Tóm tắt cấu hình & nút tùy chỉnh chi tiết -->
           <div class="advanced-bar">
             <span class="adv-summary num" id="advSummaryText">Giờ thật • Quốc tế • Ra ngoài • Cân bằng</span>
             <button type="button" class="adv-toggle-btn" id="toggleAdvBtn" aria-expanded="false">
@@ -484,7 +484,7 @@
         </form>
       </section>
 
-      <!-- Chỉ mở khu kết quả SAU KHI người dùng bấm tạo lịch trình -->
+      <!-- Khu vực kết quả hiển thị sau khi tạo lịch trình -->
       <section id="resultArea" class="results-grid hidden">
         <div class="results-left">
           <div class="boarding-pass" id="boardingPass">
@@ -525,7 +525,7 @@
             <div class="spots-grid" id="spotsGrid"></div>
           </div>
 
-          <!-- Lịch trình chi tiết thu gọn mặc định cho đỡ rối -->
+          <!-- Lịch trình chi tiết thu gọn mặc định -->
           <div class="card timeline-card">
             <button type="button" class="collapse-head" id="toggleTimelineBtn" aria-expanded="false">
               <span data-i18n="sec_timeline">Xem chi tiết từng mốc giờ</span>
@@ -570,7 +570,7 @@
         </aside>
       </section>
 
-      <!-- Danh bạ khám phá 21 điểm đến & đặc sản TP. Đồng Nai (thu gọn mặc định, bấm mới thả ra) -->
+      <!-- Danh sách 21 điểm đến & đặc sản TP. Đồng Nai -->
       <section class="explore-catalog-section" id="exploreAllSection">
         <button type="button" class="explore-toggle-card" id="exploreToggleBtn" aria-expanded="false" aria-controls="exploreCollapsibleBody">
           <div class="explore-toggle-left">
@@ -762,7 +762,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: QUẦY OCOP NHÀ GA T1 (CLICK & COLLECT AN TOÀN) ==================== -->
+    <!-- ==================== TAB 3: QUẦY OCOP NHÀ GA T1 ==================== -->
     <section id="tab-ocop" class="tab-panel">
       <div class="tab-header">
         <h2 data-i18n="o_title">Quầy OCOP Nhà ga T1 • Đặt giữ trước &amp; Nhận nhanh</h2>
@@ -935,7 +935,7 @@
     </button>
   </nav>
 
-  <!-- Modal Theo dõi đơn giữ hàng kiểu Shopee (4 bước + QR + Tải PNG + Hủy miễn phí) -->
+  <!-- Modal theo dõi đơn giữ hàng -->
   <div class="modal-backdrop hidden" id="orderModal">
     <div class="modal-pass modal-tracker" id="orderModalCard">
       <button type="button" class="modal-close" id="closeOrderModalBtn" aria-label="Đóng">&times;</button>
@@ -1024,7 +1024,7 @@
     </div>
   </div>
 
-  <!-- Modal Con lăn chọn giờ dọc (kiểu đồng hồ Android/iOS) -->
+  <!-- Modal chọn giờ dạng cuộn dọc -->
   <div class="modal-backdrop hidden" id="timeWheelModal">
     <div class="modal-pass modal-wheel" id="timeWheelCard" role="dialog" aria-modal="true" aria-labelledby="timeWheelTitle">
       <div class="wheel-head">

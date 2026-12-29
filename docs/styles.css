@@ -1,4 +1,4 @@
-/* AeroTransit DongNai AI v7.0: Fresh Gen-Z Aviation & Travel UX + Interactive Welcome Portal */
+/* AeroTransit DongNai: Hệ thống giao diện đáp ứng đa thiết bị */
 
 :root {
   color-scheme: light;
@@ -96,7 +96,7 @@ body {
 .container { width: min(72rem, calc(100% - 2rem)); margin: 0 auto; }
 h1, h2, h3, h4 { color: var(--ink); letter-spacing: -0.02em; margin: 0; }
 
-/* ========== CINEMATIC 3-PHOTO 4K WELCOME PORTAL ========== */
+/* ========== MÀN HÌNH CHÀO MỪNG ========== */
 .intro-splash {
   position: fixed; inset: 0; z-index: 250; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -136,7 +136,7 @@ h1, h2, h3, h4 { color: var(--ink); letter-spacing: -0.02em; margin: 0; }
 .sky-particles span:nth-child(5) { left: 82%; bottom: -10px; animation-delay: 1.8s; animation-duration: 11s; }
 .sky-particles span:nth-child(6) { left: 91%; bottom: -10px; animation-delay: 4.2s; animation-duration: 10s; }
 
-/* Dramatic Jet Flyover on Takeoff Outro */
+/* Hiệu ứng máy bay chuyển cảnh */
 .takeoff-flyover-layer {
   position: fixed; inset: 0; z-index: 260; pointer-events: none; opacity: 0; overflow: hidden;
 }
@@ -242,7 +242,7 @@ h1, h2, h3, h4 { color: var(--ink); letter-spacing: -0.02em; margin: 0; }
 .splash-jet-ico { width: 1.2rem; height: 1.2rem; display: inline-flex; color: #0284C7; transition: transform 0.45s ease; }
 .splash-ready-btn:hover .splash-jet-ico { transform: translate(4px, -3px); }
 
-/* Bottom slideshow caption + 3 progress bars (5s each) */
+/* Chú thích ảnh nền và thanh tiến trình */
 .splash-slide-nav {
   position: absolute; bottom: 1.4rem; left: 50%; transform: translateX(-50%); z-index: 6;
   display: flex; flex-direction: column; align-items: center; gap: 0.48rem;
@@ -296,7 +296,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 #resultArea.is-revealing .concierge-card { animation: staggerUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
 #resultArea.is-revealing .spot-card { animation: staggerUp 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both; }
 
-/* ========== UNIFIED SINGLE HEADER ========== */
+/* ========== THANH TIÊU ĐỀ ========== */
 .topbar {
   position: sticky; top: 0; z-index: 90;
   background: var(--surface-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -391,10 +391,10 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .lang-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 .theme-opt.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
 
-/* ========== MAIN SHELL ========== */
+/* ========== KHUNG CHÍNH ========== */
 .main-shell { padding: 1.5rem 0 3.5rem; }
 
-/* ========== VIBRANT AVIATION WINDOW HERO ========== */
+/* ========== KHỐI GIỚI THIỆU ĐẦU TRANG ========== */
 .hero-banner {
   position: relative; overflow: hidden; border-radius: 1.5rem; margin-bottom: 1.35rem;
   background: var(--grad-hero); color: #fff; padding: 1.85rem 2rem;
@@ -432,7 +432,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 }
 .hero-glass-cta:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-2px); }
 
-/* ========== HEROIC AVIATION COMMAND DECK (.setup-card) ========== */
+/* ========== KHUNG THIẾT LẬP LỊCH TRÌNH (.setup-card) ========== */
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 1.3rem; padding: 1.35rem; box-shadow: var(--shadow); min-width: 0; }
 .setup-card {
   position: relative; overflow: hidden;
@@ -525,7 +525,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 [data-theme="dark"] .iq-link { background: var(--surface-alt); border-color: var(--border); }
 .iq-link:hover { background: var(--blue-soft); border-color: var(--blue); }
 
-/* 10 Crisp Single-Line Experience Capsule Pills */
+/* Danh sách 10 chủ đề trải nghiệm */
 .interest-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .interest-tile {
   display: inline-flex; align-items: center; gap: 0.44rem;
@@ -615,7 +615,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .primary-cta:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
 .cta-svg { width: 1.15rem; height: 1.15rem; display: inline-flex; }
 
-/* ========== 2-COLUMN RESULTS ========== */
+/* ========== KẾT QUẢ 2 CỘT ========== */
 .results-grid { display: grid; grid-template-columns: 1.38fr 0.92fr; gap: 1.25rem; align-items: start; }
 .results-left { display: flex; flex-direction: column; gap: 1.25rem; min-width: 0; }
 .results-right { position: sticky; top: 5rem; min-width: 0; }
@@ -657,7 +657,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .stub-meta { display: flex; flex-direction: column; gap: 0.2rem; font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.85); }
 .stub-meta i { font-style: normal; font-weight: 700; color: #fff; }
 
-/* Spots */
+/* Danh sách điểm đến */
 .section-heading { font-size: var(--fs-lg); margin-bottom: 0.75rem; }
 .spots-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr)); gap: 0.95rem; }
 .spot-card {
@@ -686,7 +686,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .spot-btn-detail:hover { border-color: var(--blue); color: var(--blue); }
 .spot-btn-ask { border: 0; background: var(--blue-soft); color: var(--blue); }
 
-/* Collapsible Explore All Destinations Accordion */
+/* Khung thả xem trọn bộ điểm đến */
 .explore-catalog-section { margin-top: 1.85rem; }
 .explore-toggle-card {
   width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 0.9rem; flex-wrap: wrap;
@@ -738,7 +738,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .spot-photo-wrap.is-clickable, .spot-body h4.is-clickable { cursor: pointer; }
 .spot-body h4.is-clickable:hover { color: var(--blue); }
 
-/* Collapsible Timeline */
+/* Mốc thời gian chi tiết */
 .timeline-card { padding: 1rem 1.2rem; }
 .collapse-head { width: 100%; border: 0; background: transparent; padding: 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--ink); font-size: var(--fs-base); font-weight: 700; }
 .safe-chip { font-size: var(--fs-xs); font-weight: 600; padding: 0.24rem 0.65rem; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
@@ -751,7 +751,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .step-card strong { display: block; color: var(--ink); font-size: var(--fs-sm); }
 .step-card p { margin: 0.1rem 0 0; color: var(--text); }
 
-/* Concierge */
+/* Khung hỏi đáp hành trình */
 .concierge-card { padding: 1.15rem; }
 .concierge-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
 .concierge-brand { display: flex; align-items: center; gap: 0.65rem; }
@@ -785,12 +785,12 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .chat-input-row { display: flex; gap: 0.45rem; }
 .send-btn { border: 0; background: var(--blue); color: #fff; padding: 0 0.95rem; border-radius: 0.78rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; flex-shrink: 0; }
 
-/* ========== TAB HEADERS ========== */
+/* ========== TIÊU ĐỀ CÁC MỤC ========== */
 .tab-header { text-align: center; max-width: 44rem; margin: 0 auto 1.25rem; }
 .tab-header h2 { font-size: var(--fs-xl); font-weight: 700; margin-bottom: 0.35rem; }
 .tab-header p { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
 
-/* ========== TAB 2: FLAGSHIP AI LENS ========== */
+/* ========== TAB 2: ỐNG KÍNH ẨM THỰC & VĂN HÓA ========== */
 .lens-mode-bar {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem;
   max-width: 48rem; margin: 0 auto 1.3rem;
@@ -829,7 +829,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .irrelevant-notice p { margin: 0; max-width: 24rem; font-size: var(--fs-sm); color: var(--muted); }
 .irr-btn { padding: 0.62rem 1.2rem; border-radius: 999px; display: inline-flex; cursor: pointer; margin-top: 0.3rem; }
 
-/* Reminder Modal & Toast */
+/* Hộp thoại nhắc hẹn và thông báo */
 .order-rem-link {
   width: 100%; margin-top: 0.48rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
   border: 1px solid var(--amber); background: var(--amber-soft); color: var(--amber);
@@ -878,7 +878,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .rem-email-ok { margin-top: 0.5rem; font-size: 0.74rem; font-weight: 600; color: var(--teal); background: var(--teal-soft); padding: 0.52rem 0.72rem; border-radius: 0.65rem; line-height: 1.45; }
 .rem-email-ok a { display: inline-block; margin-top: 0.3rem; color: var(--blue); text-decoration: underline; }
 
-/* Floating Result-Ready Quick-Jump Orb */
+/* Nút cuộn nhanh xuống kết quả */
 .result-jump-fab {
   position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%); z-index: 95;
   display: inline-flex; align-items: center; gap: 0.52rem;
@@ -964,7 +964,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
   50% { box-shadow: 0 0 0 7px rgba(2, 132, 199, 0); }
 }
 
-/* Interactive Bilingual Menu Translator */
+/* Bảng dịch thực đơn song ngữ */
 .menu-translator-body { gap: 0.72rem; }
 .menu-trans-head h3 { font-size: var(--fs-lg); margin-top: 0.12rem; }
 .menu-price-banner {
@@ -1063,7 +1063,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 
 .lens-ai-reply { padding: 0.75rem 0.9rem; border-radius: 0.8rem; background: var(--blue-soft); font-size: var(--fs-xs); color: var(--ink); white-space: pre-line; }
 
-/* ========== TAB 3: OCOP CLICK & COLLECT ========== */
+/* ========== TAB 3: QUẦY OCOP NHÀ GA T1 ========== */
 .ops-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55rem; margin-bottom: 1.35rem; }
 .ops-pill {
   display: inline-flex; align-items: center; gap: 0.4rem;
@@ -1137,7 +1137,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .cutoff-box.is-locked .cutoff-head strong { color: var(--danger); }
 .cutoff-warning { margin-top: 0.45rem; font-size: var(--fs-xs); font-weight: 600; color: var(--danger); line-height: 1.45; }
 
-/* Zero-jump cart grid & fixed quantity counter width */
+/* Bố cục giỏ hàng cố định chiều rộng bộ đếm */
 .bag-list { display: flex; flex-direction: column; gap: 0.45rem; max-height: 14rem; overflow-y: auto; margin-bottom: 0.75rem; }
 .bag-empty { font-size: var(--fs-xs); color: var(--muted); text-align: center; padding: 0.95rem 0.5rem; background: var(--surface-alt); border-radius: 0.75rem; }
 .bag-item {
@@ -1164,7 +1164,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
   border-radius: 0.65rem; cursor: pointer;
 }
 .pay-opt.active { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
-/* Concrete VietQR Napas 247 Payment Panel */
+/* Khung thanh toán VietQR */
 .vietqr-panel {
   margin-top: 0.55rem; padding: 0.78rem; border-radius: 0.85rem;
   background: var(--surface); border: 1.5px solid var(--blue);
@@ -1239,7 +1239,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .so-status { font-size: 0.68rem; font-weight: 700; padding: 0.16rem 0.5rem; border-radius: 999px; background: var(--teal-soft); color: var(--teal); white-space: nowrap; }
 .so-status.is-cancelled { background: var(--danger-soft); color: var(--danger); }
 
-/* ========== MODALS: TRACKER, DETAIL & VERTICAL WHEEL ========== */
+/* ========== HỘP THOẠI CHI TIẾT & THEO DÕI ĐƠN ========== */
 .modal-backdrop { position: fixed; inset: 0; z-index: 180; background: rgba(7, 14, 26, 0.62); backdrop-filter: blur(6px); display: grid; place-items: center; padding: 1rem; overflow-y: auto; }
 .modal-pass { position: relative; width: min(26.5rem, 100%); background: var(--surface); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.45rem 1.35rem; text-align: center; box-shadow: 0 20px 60px rgba(7, 14, 26, 0.35); max-height: 92vh; overflow-y: auto; }
 .modal-close { position: absolute; top: 0.65rem; right: 0.85rem; z-index: 5; width: 2rem; height: 2rem; border-radius: 50%; border: 0; background: var(--surface-alt); font-size: 1.25rem; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
@@ -1281,7 +1281,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .cancel-order-btn { border: 1px solid var(--danger); background: var(--surface); color: var(--danger); }
 .cancel-order-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-/* Product Detail Modal */
+/* Chi tiết sản phẩm */
 .modal-detail { width: min(32rem, 100%); padding: 0; overflow: hidden; text-align: left; }
 .detail-photo-wrap { position: relative; aspect-ratio: 16 / 10; background: var(--surface-alt); overflow: hidden; }
 .detail-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1298,7 +1298,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .detail-qty-grp { grid-template-columns: 2rem 2.4rem 2rem; }
 .detail-qty-grp .qty-btn { width: 2rem; height: 2rem; }
 
-/* Vertical Drum Scroll-Wheel Time Picker */
+/* Bộ chọn giờ dạng cuộn dọc */
 .modal-wheel { width: min(23.5rem, 100%); padding: 1.25rem 1.2rem; }
 .wheel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
 .wheel-head strong { font-size: var(--fs-base); color: var(--ink); }
@@ -1350,14 +1350,14 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .footer { border-top: 1px solid var(--border); background: var(--surface); padding: 1.05rem 0; font-size: var(--fs-xs); color: var(--muted); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 
-/* ========== IPAD (<= 1040px) ========== */
+/* ========== MÁY TÍNH BẢNG (<= 1040px) ========== */
 @media (max-width: 1040px) {
   .results-grid, .vision-grid, .shop-grid-wrap { grid-template-columns: 1fr; }
   .results-right, .bag-panel { position: static; }
   .ops-strip { grid-template-columns: 1fr; }
 }
 
-/* ========== MOBILE (<= 768px): ZERO OVERFLOW ON CHROME/SAFARI/ZALO ========== */
+/* ========== ĐIỆN THOẠI (<= 768px) ========== */
 @media (max-width: 768px) {
   .container { width: 100%; padding: 0 0.85rem; }
   .desk-nav, .hc-code, .brand-city, .footer, .replay-intro-btn { display: none; }

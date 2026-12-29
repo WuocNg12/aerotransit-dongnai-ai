@@ -1,42 +1,34 @@
-# AeroTransit DongNai (v10.3)
+# AeroTransit DongNai
 
-Nền tảng Web thông minh hỗ trợ hành khách quá cảnh tại **Cảng Hàng không Quốc tế Long Thành (LTIA)** khám phá **Thành phố Đồng Nai** an toàn, bản địa và trọn vẹn.
+**AeroTransit DongNai: Nền tảng Web hỗ trợ hành khách quá cảnh tại Sân bay Long Thành khám phá TP. Đồng Nai**
 
-- **Trang trải nghiệm thực tế (Live 24/7):** [https://aerotransit-dongnai-ai.vercel.app](https://aerotransit-dongnai-ai.vercel.app)
+- **Trang trải nghiệm trực tiếp:** [https://aerotransit-dongnai-ai.vercel.app](https://aerotransit-dongnai-ai.vercel.app)
 - **Đội thi:** `AEROTRANSIT` (03 sinh viên năm 2 ngành Trí tuệ nhân tạo, Trường Đại học Công nghệ Đồng Nai - DNTU)
 - **Cuộc thi:** *Student Initiatives for Dong Nai - Sáng kiến sinh viên vì Đồng Nai* (2026 - 2027)
 
-## Ba phân hệ cốt lõi
+## Ba chức năng chính
 
-1. **Lập lịch trình quá cảnh an toàn (Safe-Return Planner):**
-   - Đồng bộ đồng hồ thời gian thực **GMT+7**, tự động khấu trừ thủ tục xuất nhập cảnh / soi chiếu an ninh (75 - 120 phút) và luôn giữ vùng đệm an toàn tối thiểu **60 phút** trước giờ bay.
-   - Lọc cứng theo **10 chủ đề trải nghiệm đặc trưng TP. Đồng Nai** (kiểm thử ma trận `160/160` kịch bản đạt `0` gợi ý lệch chủ đề) trên tập dữ liệu **21 địa điểm thật** có ảnh xác minh, giá vé, giờ mở cửa và khoảng cách theo 3 vành đai LTIA.
-   - Tự động xử lý chuyến bay đêm đón giờ mở cửa sáng hôm sau, hỗ trợ đặt nhắc hẹn trên thiết bị / xuất `.ICS` / gửi email phiếu hẹn tùy chọn và tích hợp **Trợ lý Hành trình** hội thoại theo ngữ cảnh.
+1. **Lập lịch trình quá cảnh an toàn:**
+   - Đồng bộ đồng hồ thực tế **GMT+7**, tự động trừ thời gian thủ tục / soi chiếu an ninh (75 - 120 phút) và luôn giữ khoảng dự phòng tối thiểu **60 phút** trước giờ bay.
+   - Lọc đúng theo **10 chủ đề trải nghiệm TP. Đồng Nai** trên dữ liệu **21 địa điểm thật** có giá vé, giờ mở cửa, khoảng cách theo 3 vành đai từ Nhà ga T1 và hình ảnh minh họa thực tế.
+   - Hỗ trợ xử lý chuyến bay đêm, đặt nhắc hẹn trên thiết bị, xuất tệp lịch `.ics` hoặc gửi phiếu hẹn qua email tùy chọn và trợ lý hỏi đáp lịch trình.
 
-2. **Ống kính Ẩm thực, Thực đơn & Văn hóa 4 ngôn ngữ (VI / EN / KO / JA):**
-   - Ba chế độ độc lập: *Món ăn & Dị ứng* (`11+` mẫu đặc sản địa phương), *Dịch Thực đơn & Biển giá* (`3` thực đơn song ngữ mẫu + tải ảnh bất kỳ, quy đổi USD/KRW/JPY, cảnh báo dị ứng, tạo câu gọi món kèm giọng đọc Tiếng Việt chuẩn MP3) và *Di sản & Làng nghề* (Văn miếu Trấn Biên 1715, Chùa Ông 1684, Gốm mỹ nghệ Biên Hòa).
-   - Tự động xóa dữ liệu GPS/EXIF ngay trên trình duyệt trước khi gửi phân tích và không lưu trữ ảnh gốc lên máy chủ.
+2. **Ống kính Ẩm thực, Thực đơn & Văn hóa (4 ngôn ngữ):**
+   - Hỗ trợ **Việt, Anh, Hàn, Nhật** với 3 chế độ tách biệt: *Món ăn & Dị ứng*, *Dịch Thực đơn & Biển giá* (quy đổi USD/KRW/JPY, cảnh báo dị ứng, đọc câu gọi món bằng tiếng Việt) và *Di sản & Làng nghề* (Văn miếu Trấn Biên 1715, Chùa Ông 1684, Gốm mỹ nghệ Biên Hòa).
+   - Ảnh chụp được xóa thông tin vị trí (GPS/EXIF) ngay trên trình duyệt trước khi gửi phân tích và không lưu trữ trên máy chủ.
 
-3. **Quầy OCOP Nhà ga T1 (Đặt giữ trước & Nhận nhanh Click & Collect):**
-   - Số hóa **08 đặc sản OCOP 4 sao TP. Đồng Nai** (Bưởi Tân Triều, Hạt điều rang muối, Chén Gốm Biên Hòa, Mít sấy Long Khánh, Rượu bưởi 100ml, Cà phê Đất Đỏ, Mật ong Trị An 2x45ml, Combo Bánh sữa Long Thành) gắn với 03 điểm nhận trong Nhà ga T1.
-   - Chuẩn bị nhanh trong **5 - 8 phút**, niêm phong túi an ninh **STEBs** với chất lỏng `<= 100 ml`, tự khóa đơn trước giờ bay **45 phút**, hỗ trợ mã thanh toán **VietQR Napas 247** và hủy/hoàn 100% nếu đổi cổng.
+3. **Quầy OCOP Nhà ga T1 (Đặt giữ trước & Nhận nhanh):**
+   - Số hóa **08 đặc sản OCOP tiêu biểu TP. Đồng Nai** tại 03 điểm nhận trong Nhà ga T1 (ki-ốt cách ly Quốc tế, ki-ốt cách ly Quốc nội và tủ giữ hàng sảnh đi).
+   - Chuẩn bị trong **5 - 8 phút**, đóng gói đúng quy định an ninh hàng không đối với đặc sản dạng lỏng, tự khóa đơn trước giờ bay **45 phút** và hỗ trợ mã thanh toán **VietQR Napas 247**.
 
-## Khả năng tiếp cận & Đa thiết bị
-- Tối ưu hiển thị mượt trên Máy tính, iPad và Điện thoại di động (`375px+`, không tràn lề ngang).
-- Hỗ trợ chuyển đổi giao diện **Sáng / Tối** và tăng giảm cỡ chữ (**A+ / A-**) phù hợp nhiều lứa tuổi.
-- Hỗ trợ 4 ngôn ngữ giao diện: **Tiếng Việt, English, 한국어, 日本語**.
+## Tài liệu kèm theo
+- Xem [TAI_LIEU_KY_THUAT.md](./TAI_LIEU_KY_THUAT.md) để nắm cấu trúc mã nguồn, công thức tính thời gian an toàn và cách chạy thử trên máy tính cục bộ.
 
-## Kiến trúc kỹ thuật
-- **Frontend:** HTML5 / CSS3 / Vanilla JavaScript (`docs/`) gọn nhẹ, tải nhanh, không cần cài ứng dụng.
-- **Backend:** FastAPI Serverless (`main.py`, `backend/engine.py`, `backend/gemini_service.py`) triển khai trên Vercel.
-- **AI & Dự phòng an toàn:** Tích hợp Google Gemini API phía máy chủ (bảo mật khóa qua biến môi trường `GEMINI_API_KEY`, không công khai trong repo), kết hợp bộ lập lịch tất định (deterministic fallback) để luôn trả kết quả an toàn khi mất kết nối AI.
-- **Dữ liệu địa phương:** `docs/data/dongnai_data.json` (21 địa điểm, 8 sản phẩm OCOP, 3 quầy T1, 11 mẫu văn hóa/ẩm thực, 3 thực đơn song ngữ).
-
-## Chạy thử trên máy tính cục bộ
+## Chạy thử nhanh
 
 ```bash
 pip install -r requirements.txt
-cp .env.example .env   # Điền GEMINI_API_KEY nếu muốn gọi trực tiếp Gemini API
+cp .env.example .env   # Tùy chọn: điền GEMINI_API_KEY
 uvicorn main:app --reload --port 8000
 ```
 

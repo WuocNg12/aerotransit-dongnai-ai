@@ -1,8 +1,5 @@
 /*
- * AeroTransit DongNai AI v5.0
- * Unified Be Vietnam Pro UI + 32 Real Distinct Photos + Flagship AI Cultural/Menu Lens
- * + Realistic In-Terminal OCOP Click & Collect with 45-min Boarding Cut-off Guard
- * Zero AI images. Zero duplicate images. Zero Unicode emojis. Zero em-dashes.
+ * AeroTransit DongNai - Xử lý giao diện, đa ngôn ngữ, ống kính ẩm thực/văn hóa và đặt giữ đặc sản OCOP.
  */
 
 const AERO_ICONS = {
@@ -1605,7 +1602,7 @@ function bindEvents() {
     document.getElementById("clearChatBtn").classList.add("hidden");
   });
 
-  // Flagship AI Lens controls (strict per-mode isolation: zero sticky buttons or bleed)
+  // Các điều khiển Ống kính Ẩm thực, Thực đơn & Văn hóa (tách riêng từng chế độ)
   document.querySelectorAll("[data-lens-mode]").forEach((btn) => {
     btn.addEventListener("click", async () => {
       await switchLensMode(btn.dataset.lensMode, false);
@@ -1698,7 +1695,7 @@ function bindEvents() {
     }
   });
 
-  // OCOP payment toggle, concrete VietQR, clear cancelled orders & modals
+  // Xử lý thanh toán OCOP, mã VietQR và dọn đơn đã hủy
   document.querySelectorAll("#payMethodGroup .pay-opt").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.paymentMethod = btn.dataset.pay;
@@ -1831,7 +1828,7 @@ async function playVietnamesePronunciation(phrase, btnEl = null) {
   state.activeAudioBtn = btnEl;
   setBtnPlaying(true);
 
-  // Try native Vietnamese MP3 audio from FastAPI /api/tts first (works identically on Windows/iOS/Android!)
+  // Ưu tiên phát âm thanh tiếng Việt từ endpoint /api/tts
   if (state.useBackend) {
     try {
       const audio = new Audio(`/api/tts?lang=vi&text=${encodeURIComponent(clean)}`);
@@ -1858,7 +1855,7 @@ function fallbackNativeVietnameseSpeech(phrase) {
   const voices = window.speechSynthesis.getVoices() || [];
   const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("vi"));
   if (!viVoice) {
-    // STRICTLY never let an English voice read Vietnamese text!
+    // Tránh dùng giọng tiếng Anh đọc văn bản tiếng Việt
     showAeroToast(t("toast_no_vi_voice"));
     return;
   }
@@ -1911,7 +1908,7 @@ function switchTab(nextTab, instant = false) {
   setTimeout(activateTarget, 140);
 }
 
-// ---------- Planner ----------
+// ---------- Lập lịch trình ----------
 function computePlanClient(payload) {
   const destinations = state.catalog.destinations;
   const hours = Math.max(1, Math.min(24, Number(payload.layover_hours)));
@@ -1992,7 +1989,7 @@ async function runPlan(scroll = false) {
     resArea.classList.remove("is-revealing");
     void resArea.offsetWidth;
     resArea.classList.add("is-revealing");
-    // Sync next flight time to OCOP Click & Collect cutoff guard
+    // Đồng bộ giờ cất cánh sang kiểm tra khóa đơn OCOP
     document.getElementById("depTimeInput").value = plan.budget.next_flight_time;
     syncTimeDisplays();
     updateCutoffGuard();
@@ -2115,7 +2112,7 @@ function renderPlan(plan) {
     </div>`).join("");
 }
 
-// ---------- Concierge ----------
+// ---------- Hỏi đáp hành trình ----------
 function appendBubble(role, text, typing = false) {
   const th = document.getElementById("chatThread");
   const row = document.createElement("div");
@@ -2167,7 +2164,7 @@ async function askChat(question) {
   }
 }
 
-// ---------- Flagship AI Lens (Strict Mode Isolation + Interactive Bilingual Menu Translator) ----------
+// ---------- Ống kính Ẩm thực, Thực đơn & Văn hóa ----------
 const FX_RATES = {
   en: { fn: (v) => `$${(v / 25000).toFixed(2)}` },
   ko: { fn: (v) => `${Math.round(v * 0.055).toLocaleString("en-US")}₩` },
@@ -2185,13 +2182,13 @@ async function switchLensMode(mode, instant = false) {
   state.lensMode = mode;
   document.querySelectorAll("[data-lens-mode]").forEach((b) => b.classList.toggle("active", b.dataset.lensMode === mode));
 
-  // Clear stale upload preview from previous mode
+  // Xóa ảnh xem trước cũ khi chuyển chế độ
   state.uploadedB64 = null;
   const fileInp = document.getElementById("visionFileInput");
   if (fileInp) fileInp.value = "";
   document.getElementById("imagePreviewWrap")?.classList.add("hidden");
 
-  // Update upload box & sample heading strictly for current mode
+  // Cập nhật nội dung khung tải ảnh theo chế độ hiện tại
   const titleEl = document.getElementById("camZoneTitle");
   const subEl = document.getElementById("camZoneSub");
   const headEl = document.getElementById("lensSampleHeading");
@@ -2279,7 +2276,7 @@ async function loadMenuDemo(menuId = null) {
     mode: "menu",
     is_relevant: true,
   };
-  // Pre-select the first recommended dish so the order builder immediately demonstrates its value
+  // Chọn sẵn món gợi ý đầu tiên để minh họa câu gọi món
   state.menuPickedIds = new Set();
   const firstRec = (m.items || []).find((x) => x.recommended) || (m.items || [])[0];
   if (firstRec) state.menuPickedIds.add(firstRec.id);
@@ -2507,7 +2504,7 @@ function renderVisionResult(data) {
   }
 }
 
-// ---------- Vertical Scroll-Wheel Time Picker ----------
+// ---------- Bộ chọn giờ cuộn dọc ----------
 const WHEEL_ROW_H = 40;
 let wheelScrollTimers = { h: null, m: null };
 
@@ -2613,7 +2610,7 @@ function confirmTimeWheel() {
   closeTimeWheel();
 }
 
-// ---------- OCOP Click & Collect, Detail Popup & Order Tracker ----------
+// ---------- Quầy OCOP Nhà ga T1 & theo dõi đơn ----------
 function renderOcopProducts() {
   const grid = document.getElementById("ocopGrid");
   grid.innerHTML = state.catalog.ocop_products.map((p) => `
@@ -3072,7 +3069,7 @@ async function submitOcopOrder(e) {
 
 const roundUsd = (vnd) => Math.round((vnd / 25000) * 100) / 100;
 
-// ---------- Smart Flight & Return Reminder (Device Chime + .ICS + Passwordless Email) ----------
+// ---------- Nhắc hẹn chuyến bay & giờ quay lại sân bay ----------
 function showAeroToast(text) {
   const el = document.getElementById("aeroToast");
   const txt = document.getElementById("aeroToastText");

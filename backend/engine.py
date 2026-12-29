@@ -1,10 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Safe-Return Time-Budget Engine v6.0 (Team AEROTRANSIT, DNTU).
-100% strict tag fidelity: never suggests an unrelated venue when selected theme venues are closed.
-Multi-window overnight-to-morning scheduling for 12h-18h+ layovers, honest CLOSED_AT_HOUR safe card
-with smart preview clock (08:00 / 15:30) for purely off-hour windows.
-Zero emojis. Zero em-dashes.
+Bộ lập lịch trình quá cảnh an toàn Safe-Return (Đội AEROTRANSIT, DNTU).
+Lọc địa điểm theo đúng chủ đề, đối chiếu khung giờ mở cửa thực tế GMT+7 và hỗ trợ nghỉ đêm đón sáng.
 """
 
 from __future__ import annotations
@@ -248,7 +245,7 @@ def _score_spot(
 ) -> float:
     tags = spot.get("tags") or []
     matched_tags = [t for t in selected_interests if t in tags]
-    # Hard filter already guarantees matched_tags is non-empty
+    # Đã lọc theo chủ đề ở bước chọn ứng viên
     score = 100.0 + (len(matched_tags) - 1) * 30.0
 
     if ("culture" in selected_interests or "craft" in selected_interests) and spot["id"] in ICONIC_HERITAGE_IDS:
@@ -440,7 +437,7 @@ def _pick_best_for_window(
         best_trial_sim = None
 
         for spot in in_range:
-            # STRICT HARD TAG FILTER: NEVER consider any destination without a matching user tag
+            # Lọc đúng theo chủ đề người dùng đã chọn
             if not any(t in (spot.get("tags") or []) for t in selected_interests):
                 continue
             if any(x["id"] == spot["id"] for x in chosen):
@@ -477,7 +474,7 @@ def _pick_best_for_window(
     if not chosen or best_sim is None:
         return None, -9999.0, closed_count, 0
 
-    matched_count = len(chosen)  # Guaranteed 100% by hard tag filter
+    matched_count = len(chosen)
     return best_sim, total_spot_score, closed_count, matched_count
 
 
@@ -556,7 +553,7 @@ def calculate_time_budget(
 
     in_range = [d for d in destinations if d["ring"] <= max_ring]
 
-    # Candidate departure times: immediate exit + every 30 min (only keep delayed windows if wait >= 60m & strictly better)
+    # Thử các mốc xuất phát: đi ngay hoặc lùi mỗi 30 phút để đón giờ mở cửa
     candidate_departs: List[datetime] = [earliest_exit]
     step_dt = earliest_exit + timedelta(minutes=60)
     while step_dt + timedelta(minutes=75) <= latest_back_dt:
@@ -591,7 +588,7 @@ def calculate_time_budget(
         adj_score = spot_score - 0.05 * wait_minutes
         rank = (matched_cnt, adj_score)
 
-        # Only adopt a delayed window if wait >= 60m AND it strictly unlocks more stops or higher score
+        # Chỉ dời giờ xuất phát khi chờ >= 60p và mở thêm được điểm phù hợp hơn
         if wait_minutes >= 60 and first_pack is not None:
             first_matched = first_pack[2]
             if matched_cnt < first_matched:
@@ -604,7 +601,7 @@ def calculate_time_budget(
             best_pack = (dep_dt, sim, matched_cnt, wait_minutes)
 
     if best_pack is None:
-        # Check if there's an afternoon-only theme like streetfood when tested early morning
+        # Xử lý trường hợp chủ đề chỉ mở buổi chiều khi kiểm tra vào sáng sớm
         preview_clock = "15:30" if (selected_interests == ["streetfood"] and arr_dt.hour < 14) else "08:00"
         closed_sub = c["closed_sub"].format(arr=_hhmm(arr_dt), next=_hhmm(next_dt), p=preview_clock)
         return _safe_terminal_response(

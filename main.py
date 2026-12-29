@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Máy chủ FastAPI v10.3 cho AeroTransit DongNai (Đội AEROTRANSIT, DNTU).
+Máy chủ FastAPI cho dự án AeroTransit DongNai (Đội AEROTRANSIT, DNTU).
 """
 
 from __future__ import annotations
@@ -37,9 +37,9 @@ DOCS_DIR = BASE_DIR / "docs"
 VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 
 app = FastAPI(
-    title="AeroTransit DongNai AI",
-    description="Trợ lý quá cảnh thông minh, Ống kính Ẩm thực/Thực đơn AI và Quầy OCOP T1 tại Cảng HKQT Long Thành",
-    version="10.3.0",
+    title="AeroTransit DongNai",
+    description="Nền tảng Web hỗ trợ hành khách quá cảnh tại Sân bay Long Thành khám phá TP. Đồng Nai",
+    version="1.0.0",
 )
 
 _TTS_CACHE: Dict[str, bytes] = {}
