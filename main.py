@@ -36,7 +36,7 @@ VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 app = FastAPI(
     title="AeroTransit DongNai AI",
     description="Trợ lý quá cảnh thông minh và Ống kính Ẩm thực/Văn hóa AI tại Cảng HKQT Long Thành",
-    version="6.0.0",
+    version="7.0.0",
 )
 
 app.add_middleware(
@@ -107,7 +107,7 @@ def _minutes_until(now_hhmm: str, dep_hhmm: str) -> int:
 async def health_check():
     return {
         "status": "ok",
-        "version": "6.0.0",
+        "version": "7.0.0",
         "ai_configured": bool(_get_api_key()),
         "primary_model": PRIMARY_MODEL,
         "server_time_vn": datetime.now(VN_TZ).strftime("%H:%M:%S"),

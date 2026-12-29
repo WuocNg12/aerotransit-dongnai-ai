@@ -30,6 +30,7 @@ const AERO_ICONS = {
   pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>`,
   chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11.2 6.5L4 20l1.4-4.2A7.5 7.5 0 1 1 20 12Z"/></svg>`,
   volume: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
+  plane: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor" fill-opacity="0.16"/></svg>`,
 };
 
 const iconSvg = (k) => AERO_ICONS[k] || AERO_ICONS.compass;
@@ -37,6 +38,19 @@ const iconSvg = (k) => AERO_ICONS[k] || AERO_ICONS.compass;
 const I18N = {
   vi: {
     splash_sub: "Trợ lý quá cảnh & Văn hóa Đồng Nai tại Sân bay Long Thành",
+    sp_kicker: "CỬA NGÕ HÀNG KHÔNG QUỐC TẾ MỚI",
+    sp_greet: "Chào mừng bạn đến với",
+    sp_place: "Sân bay Long Thành & Đồng Nai",
+    sp_sub: "Biến giờ chờ nối chuyến thành hành trình khám phá thiên nhiên, ẩm thực và di sản bản địa.",
+    sp_p1: "Lịch trình chuẩn giờ bay",
+    sp_p2: "Ống kính AI dịch ẩm thực",
+    sp_p3: "Quà OCOP nhận nhanh T1",
+    sp_ready: "Sẵn sàng khám phá",
+    v_privacy_short: "Tự động xóa GPS • Không lưu ảnh lên máy chủ",
+    ops_p1: "Ki-ốt Xúc tiến Du lịch T1",
+    ops_p2: "Túi an ninh STEBs 5 - 8 phút",
+    ops_p3: "Tự khóa < 45p • Hủy miễn phí",
+    btn_more_pay: "Tùy chọn thanh toán & nhận phiếu Email",
     nav_planner: "Lịch trình",
     nav_vision: "Ống kính AI",
     nav_ocop: "Quầy OCOP",
@@ -48,10 +62,10 @@ const I18N = {
     theme_light: "Sáng",
     theme_dark: "Tối",
     pref_zoom: "Cỡ chữ",
-    hero_badge: "Sân bay Quốc tế Long Thành • Đồng Nai",
-    hero_title: "Tận hưởng giờ chờ nối chuyến tại Đồng Nai, luôn an toàn giờ bay.",
-    hero_desc: "Tự động tính theo giờ thực tế GMT+7, lọc các điểm đang mở cửa và giữ tối thiểu 60 phút dự phòng quay về sân bay.",
-    hero_lens_cta: "Mở Ống kính Ẩm thực & Dịch Menu AI",
+    hero_badge: "GATE T1 • LONG THÀNH • ĐỒNG NAI",
+    hero_title: "Biến giờ chờ bay thành chuyến đi ngắn đáng nhớ.",
+    hero_desc: "Canh chuẩn giờ thực tế GMT+7, chỉ gợi ý điểm đang mở cửa và luôn giữ tối thiểu 60 phút dự phòng.",
+    hero_lens_cta: "Thử Ống kính Ẩm thực AI",
     q_time: "Thời gian chờ nối chuyến",
     dur_short: "Ngắn",
     dur_quick: "Gần sân bay",
@@ -82,7 +96,7 @@ const I18N = {
     pace_balanced: "Cân bằng",
     pace_active: "Năng động",
     lbl_peak: "Tính thêm dự phòng đường đông giờ cao điểm",
-    btn_plan: "Tạo lịch trình an toàn",
+    btn_plan: "Khám phá lịch trình ngay",
     btn_planning: "Đang tính toán...",
     status_safe: "Chế độ an toàn tại nhà ga",
     status_go: "Đủ thời gian an toàn",
@@ -114,7 +128,7 @@ const I18N = {
     qq_3: "Gửi hành lý lớn & gọi taxi tại sân bay",
     chat_ph: "Đặt câu hỏi cụ thể cho AI...",
     v_title: "Ống kính Ẩm thực, Thực đơn & Văn hóa AI",
-    v_desc: "Tính năng trọng tâm giúp du khách hiểu đúng văn hóa Đồng Nai, dịch thực đơn tiếng Việt, kiểm tra dị ứng và giao tiếp ngay với quán ăn.",
+    v_desc: "Chạm chọn đặc sản hoặc chụp thực đơn để AI giải nghĩa và cảnh báo dị ứng bằng 4 ngôn ngữ.",
     lm_dish: "Món ăn & Dị ứng",
     lm_menu: "Dịch Thực đơn & Biển giá",
     lm_heritage: "Di sản & Làng nghề",
@@ -137,7 +151,7 @@ const I18N = {
     near_lbl: "Gợi ý nơi thưởng thức / tham quan gần nhất",
     lens_ask_ph: "Hỏi AI thêm về cách ăn, giá cả, nguồn gốc...",
     o_title: "Quầy OCOP Nhà ga T1 • Đặt giữ trước & Nhận nhanh",
-    o_desc: "Mô hình Click & Collect lưu kho sẵn bên trong nhà ga. Không phụ thuộc người giao bên ngoài, đóng túi niêm phong an ninh STEBs trong 5 đến 8 phút.",
+    o_desc: "Đặt giữ trước đặc sản OCOP 4 sao lưu kho sẵn tại Nhà ga T1, nhận nhanh trong 5 đến 8 phút.",
     ops_1_t: "Đơn vị vận hành chính thức",
     ops_1_d: "Quầy liên kết Trung tâm Xúc tiến Du lịch & OCOP Đồng Nai tại Nhà ga T1.",
     ops_2_t: "Chuẩn bị 5 đến 8 phút tại chỗ",
@@ -205,6 +219,19 @@ const I18N = {
   },
   en: {
     splash_sub: "Smart Layover & Cultural Guide at Long Thanh Airport",
+    sp_kicker: "NEW INTERNATIONAL AVIATION GATEWAY",
+    sp_greet: "Welcome to",
+    sp_place: "Long Thanh Airport & Dong Nai",
+    sp_sub: "Turn your layover hours into a memorable journey through nature, cuisine, and heritage.",
+    sp_p1: "Flight-safe itinerary",
+    sp_p2: "AI food & menu lens",
+    sp_p3: "Fast T1 OCOP pickup",
+    sp_ready: "Ready to explore",
+    v_privacy_short: "GPS stripped • Zero server image storage",
+    ops_p1: "Official T1 Tourism Kiosk",
+    ops_p2: "STEBs sealed in 5 - 8 min",
+    ops_p3: "Locks < 45m • Free cancel",
+    btn_more_pay: "Payment options & Email receipt",
     nav_planner: "Itinerary",
     nav_vision: "AI Lens",
     nav_ocop: "OCOP Kiosk",
@@ -282,7 +309,7 @@ const I18N = {
     qq_3: "Left-luggage lockers & taxi fares",
     chat_ph: "Ask anything specific...",
     v_title: "AI Culinary, Menu & Culture Lens",
-    v_desc: "Our flagship guide decoding Dong Nai food, translating Vietnamese menus, flagging allergens, and bridging language with restaurant staff.",
+    v_desc: "Tap a local dish or snap a menu for instant 4-language translation and allergen alerts.",
     lm_dish: "Dish & Allergens",
     lm_menu: "Menu & Price Translator",
     lm_heritage: "Heritage & Craft",
@@ -305,7 +332,7 @@ const I18N = {
     near_lbl: "Closest verified spot from LTIA",
     lens_ask_ph: "Ask AI more about this dish or site...",
     o_title: "T1 OCOP Kiosks • Click & Collect",
-    o_desc: "Pre-screened in-terminal stock with STEBs security sealing ready in 5 to 8 minutes. No unreliable outside couriers.",
+    o_desc: "Pre-reserve 4-star OCOP gifts stocked inside Terminal 1, ready in 5 to 8 minutes.",
     ops_1_t: "Official terminal operator",
     ops_1_d: "Dong Nai Trade & OCOP Promotion Kiosks right inside Terminal 1.",
     ops_2_t: "Ready in 5 to 8 minutes",
@@ -338,6 +365,19 @@ const I18N = {
   },
   ko: {
     splash_sub: "롱탄 공항 스마트 환승 & 문화 가이드",
+    sp_kicker: "새로운 국제 항공 관문",
+    sp_greet: "환영합니다",
+    sp_place: "롱탄 공항 & 동나이",
+    sp_sub: "환승 대기 시간을 자연, 미식, 지역 유산 여행으로 바꿔드립니다.",
+    sp_p1: "탑승 시간 맞춤 코스",
+    sp_p2: "AI 음식·메뉴 렌즈",
+    sp_p3: "T1 OCOP 빠른 픽업",
+    sp_ready: "탐험 시작하기",
+    v_privacy_short: "GPS 자동 삭제 • 서버 미저장",
+    ops_p1: "T1 공식 관광 키오스크",
+    ops_p2: "STEBs 보안 포장 5-8분",
+    ops_p3: "45분 전 마감 • 무료 취소",
+    btn_more_pay: "결제 수단 및 이메일 영수증",
     nav_planner: "여정",
     nav_vision: "AI 렌즈",
     nav_ocop: "OCOP 픽업",
@@ -471,6 +511,19 @@ const I18N = {
   },
   ja: {
     splash_sub: "ロンタン国際空港 乗り継ぎ & 文化ガイド",
+    sp_kicker: "新しい国際航空ゲートウェイ",
+    sp_greet: "ようこそ",
+    sp_place: "ロンタン空港 & ドンナイ",
+    sp_sub: "乗り継ぎ時間を自然・グルメ・文化遺産の小さな旅に変えましょう。",
+    sp_p1: "搭乗時刻厳守ルート",
+    sp_p2: "AIグルメ・メニュー翻訳",
+    sp_p3: "T1 OCOP 5-8分受取",
+    sp_ready: "出発の準備完了",
+    v_privacy_short: "GPS自動削除 • サーバー保存なし",
+    ops_p1: "T1公式観光キオスク",
+    ops_p2: "STEBs保安包装 5-8分",
+    ops_p3: "45分前締切 • 無料キャンセル",
+    btn_more_pay: "お支払い・メール控え設定",
     nav_planner: "ルート",
     nav_vision: "AIレンズ",
     nav_ocop: "OCOP受取",
@@ -723,6 +776,8 @@ function startLiveClock() {
     const now = getVietnamClock();
     const el = document.getElementById("liveClockDisplay");
     if (el) el.textContent = now;
+    const spEl = document.getElementById("splashClockDisplay");
+    if (spEl) spEl.textContent = now;
     if (state.useRealtime) {
       const inp = document.getElementById("arrivalTime");
       if (inp) inp.value = now;
@@ -766,6 +821,25 @@ function updateCutoffGuard() {
   return !locked;
 }
 
+function openWelcomePortal() {
+  const splash = document.getElementById("introSplash");
+  if (!splash) return;
+  document.body.classList.remove("app-entering");
+  splash.classList.remove("hidden", "is-taking-off");
+  document.body.style.overflow = "hidden";
+}
+
+function dismissWelcomePortal() {
+  const splash = document.getElementById("introSplash");
+  if (!splash || splash.classList.contains("is-taking-off")) return;
+  splash.classList.add("is-taking-off");
+  document.body.style.overflow = "";
+  document.body.classList.add("app-entering");
+  setTimeout(() => {
+    splash.classList.add("hidden");
+  }, 680);
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   const qs = new URLSearchParams(location.search);
   if (["vi", "en", "ko", "ja"].includes(qs.get("lang"))) state.lang = qs.get("lang");
@@ -776,16 +850,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   initTimeWheel();
   startLiveClock();
 
+  const splash = document.getElementById("introSplash");
   if (qs.get("nosplash") === "1") {
-    document.getElementById("introSplash")?.classList.add("hidden");
+    splash?.classList.add("hidden");
   } else {
-    const splash = document.getElementById("introSplash");
-    const dismiss = () => {
-      splash.classList.add("is-leaving");
-      setTimeout(() => splash.classList.add("hidden"), 400);
-    };
-    splash.addEventListener("click", dismiss);
-    setTimeout(dismiss, 820);
+    document.body.style.overflow = "hidden";
   }
 
   bindEvents();
@@ -796,9 +865,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderOcopProducts();
   renderCart();
   renderSavedOrders();
-  await runPlan();
   await loadVisionSample(state.selectedSampleId);
-  if (["vision", "ocop"].includes(qs.get("tab"))) switchTab(qs.get("tab"));
+  if (["vision", "ocop"].includes(qs.get("tab"))) switchTab(qs.get("tab"), true);
 });
 
 async function initDataSource() {
@@ -845,7 +913,7 @@ function applyStaticI18n() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
-  document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
+  document.querySelectorAll(".lang-btn, .splash-lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === state.lang));
   document.getElementById("prefLangTag").textContent = state.lang.toUpperCase();
   updateAdvSummary();
   updateCutoffGuard();
@@ -860,11 +928,20 @@ function togglePrefs(forceOpen) {
 }
 
 function bindEvents() {
+  document.getElementById("splashReadyBtn")?.addEventListener("click", dismissWelcomePortal);
+  document.getElementById("replayIntroBtn")?.addEventListener("click", openWelcomePortal);
   document.getElementById("brandHomeLink").addEventListener("click", (e) => { e.preventDefault(); switchTab("planner"); });
   document.getElementById("heroOpenLensBtn").addEventListener("click", () => switchTab("vision"));
   document.getElementById("jumpToLensBtn").addEventListener("click", () => switchTab("vision"));
   document.getElementById("jumpToOcopBtn").addEventListener("click", () => switchTab("ocop"));
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+  document.getElementById("togglePayOptsBtn")?.addEventListener("click", () => {
+    const dr = document.getElementById("payOptsDrawer");
+    const open = dr.classList.contains("hidden");
+    dr.classList.toggle("hidden", !open);
+    document.getElementById("togglePayOptsBtn").setAttribute("aria-expanded", String(open));
+  });
 
   document.getElementById("prefsToggleBtn").addEventListener("click", (e) => { e.stopPropagation(); togglePrefs(); });
   document.addEventListener("click", (e) => {
@@ -872,7 +949,7 @@ function bindEvents() {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") togglePrefs(false); });
 
-  document.querySelectorAll(".lang-btn").forEach((btn) => {
+  document.querySelectorAll(".lang-btn, .splash-lang-btn").forEach((btn) => {
     btn.addEventListener("click", async () => {
       state.lang = btn.dataset.lang;
       localStorage.setItem("aero_lang", state.lang);
@@ -882,7 +959,7 @@ function bindEvents() {
       renderOcopProducts();
       renderCart();
       togglePrefs(false);
-      await runPlan();
+      if (state.lastPlan) await runPlan(false);
       if (state.currentLensData?.mode === "menu" && !state.uploadedB64) await loadMenuDemo();
       else if (!state.uploadedB64) await loadVisionSample(state.selectedSampleId);
     });
@@ -1043,16 +1120,6 @@ function bindEvents() {
     }
   });
 
-  document.querySelectorAll("[data-mod]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const m = btn.dataset.mod;
-      if (state.staffMods.has(m)) state.staffMods.delete(m);
-      else state.staffMods.add(m);
-      btn.classList.toggle("active", state.staffMods.has(m));
-      renderStaffPhrase();
-    });
-  });
-
   document.getElementById("lensAskForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     if (state.lensBusy) return;
@@ -1154,12 +1221,29 @@ function setVisa(ok) {
   updateAdvSummary();
 }
 
-function switchTab(nextTab) {
-  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${nextTab}`));
-  document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === nextTab));
-  state.activeTab = nextTab;
-  updateMobileFab();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function switchTab(nextTab, instant = false) {
+  if (!instant && nextTab === state.activeTab) return;
+  const current = document.querySelector(".tab-panel.active");
+  const target = document.getElementById(`tab-${nextTab}`);
+  if (!target) return;
+
+  const activateTarget = () => {
+    document.querySelectorAll(".tab-panel").forEach((p) => {
+      p.classList.remove("is-leaving");
+      p.classList.toggle("active", p === target);
+    });
+    document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === nextTab));
+    state.activeTab = nextTab;
+    updateMobileFab();
+    window.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
+  };
+
+  if (instant || !current || current === target) {
+    activateTarget();
+    return;
+  }
+  current.classList.add("is-leaving");
+  setTimeout(activateTarget, 140);
 }
 
 // ---------- Planner ----------
@@ -1223,12 +1307,17 @@ async function runPlan(scroll = false) {
       plan = computePlanClient(payload);
     }
     state.lastPlan = plan;
+    const resArea = document.getElementById("resultArea");
+    resArea.classList.remove("hidden");
     renderPlan(plan);
+    resArea.classList.remove("is-revealing");
+    void resArea.offsetWidth;
+    resArea.classList.add("is-revealing");
     // Sync next flight time to OCOP Click & Collect cutoff guard
     document.getElementById("depTimeInput").value = plan.budget.next_flight_time;
     syncTimeDisplays();
     updateCutoffGuard();
-    if (scroll) document.getElementById("resultArea").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll) resArea.scrollIntoView({ behavior: "smooth", block: "start" });
   } finally {
     btn.disabled = false;
     lbl.textContent = t("btn_plan");
@@ -1335,10 +1424,8 @@ function setChatBusy(busy) {
   state.chatBusy = busy;
   const inp = document.getElementById("chatInput");
   const send = document.getElementById("chatSendBtn");
-  const hint = document.getElementById("chatLockHint");
   if (inp) inp.disabled = busy;
   if (send) send.disabled = busy;
-  if (hint) hint.classList.toggle("hidden", !busy);
   document.querySelectorAll(".quick-q, [data-ask-spot]").forEach((b) => { b.disabled = busy; });
 }
 
@@ -1485,15 +1572,6 @@ async function analyzeUploadedImage() {
   }
 }
 
-function renderStaffPhrase() {
-  const base = state.currentLensData?.staff_card_vi || "";
-  const extra = [];
-  if (state.staffMods.has("mild")) extra.push("Làm ít cay giúp tôi.");
-  if (state.staffMods.has("nopeanut")) extra.push("Vui lòng không bỏ đậu phộng.");
-  if (state.staffMods.has("price")) extra.push("Cho tôi xin xem giá trước khi làm món.");
-  document.getElementById("staffPhraseText").textContent = [base, ...extra].filter(Boolean).join(" ");
-}
-
 function renderVisionResult(data) {
   state.currentLensData = data;
   document.getElementById("lensAiReply").classList.add("hidden");
@@ -1504,7 +1582,6 @@ function renderVisionResult(data) {
   document.getElementById("visionResTip").textContent = data.eating_tip;
   document.getElementById("visionSuitability").innerHTML = (data.suitability || []).map((x) => `<span class="suit-pill">${x}</span>`).join("");
   document.getElementById("visionAllergens").innerHTML = (data.allergens || []).map((a) => `<span class="allergy-pill">${a}</span>`).join("");
-  renderStaffPhrase();
 
   const bar = document.getElementById("nearSpotBar");
   const spot = state.catalog.destinations.find((d) => d.id === data.near_spot_id);

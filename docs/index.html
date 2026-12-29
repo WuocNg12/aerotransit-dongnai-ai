@@ -11,22 +11,53 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Intro Splash ngắn gọn -->
-  <div class="intro-splash" id="introSplash" role="dialog" aria-label="AeroTransit DongNai AI">
-    <div class="splash-inner">
-      <div class="splash-radar">
-        <span class="radar-ring r1"></span>
-        <span class="radar-ring r2"></span>
-        <div class="splash-logo">
-          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 24c4.5-10 11.5-15.5 22-17.5"/>
-            <path d="M16.5 11.2 26 6.5l-4.2 9.4-3-2.6-2.3-2.1Z" fill="currentColor" fill-opacity="0.22"/>
-            <path d="M4 26h24" stroke-opacity="0.5"/>
-          </svg>
-        </div>
+  <!-- Interactive Welcome Portal: chờ người dùng bấm "Sẵn sàng khám phá" với Intro & Takeoff Outro -->
+  <div class="intro-splash" id="introSplash" role="dialog" aria-modal="true" aria-label="AeroTransit DongNai AI">
+    <div class="splash-bg-photo" style="background-image:url('./images/dest-tri-an.jpg')" aria-hidden="true"></div>
+    <div class="splash-bg-gradient" aria-hidden="true"></div>
+    <div class="splash-ambient-glow" aria-hidden="true"></div>
+
+    <svg class="splash-flight-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="flight-arc-bg" d="M-80,720 Q460,120 1520,260" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="10 12" />
+      <path class="flight-lotus" d="M180,900 Q720,620 1260,900" stroke="rgba(125,211,252,0.22)" stroke-width="1.5" />
+      <path class="flight-lotus" d="M360,900 Q720,700 1080,900" stroke="rgba(45,212,191,0.22)" stroke-width="1.5" />
+      <g class="flight-glider">
+        <path d="M-12,-4 L14,0 L-12,4 L-7,0 Z" fill="#FFFFFF" opacity="0.92" />
+      </g>
+    </svg>
+
+    <div class="splash-topbar">
+      <div class="splash-loc-pill num">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>LTIA • LONG THÀNH</span>
+        <strong id="splashClockDisplay">--:--</strong>
       </div>
-      <div class="splash-brand">AeroTransit <span>DongNai</span></div>
-      <p class="splash-sub" data-i18n="splash_sub">Trợ lý quá cảnh &amp; Văn hóa Đồng Nai tại Sân bay Long Thành</p>
+      <div class="splash-langs" role="group" aria-label="Ngôn ngữ">
+        <button type="button" class="splash-lang-btn active" data-lang="vi">VI</button>
+        <button type="button" class="splash-lang-btn" data-lang="en">EN</button>
+        <button type="button" class="splash-lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="splash-lang-btn" data-lang="ja">JA</button>
+      </div>
+    </div>
+
+    <div class="splash-card">
+      <div class="splash-kicker stagger-1" data-i18n="sp_kicker">CỬA NGÕ HÀNG KHÔNG QUỐC TẾ MỚI</div>
+      <h1 class="splash-title stagger-2">
+        <span class="sp-greet" data-i18n="sp_greet">Chào mừng bạn đến với</span>
+        <span class="sp-place" data-i18n="sp_place">Sân bay Long Thành &amp; Đồng Nai</span>
+      </h1>
+      <p class="splash-sub stagger-3" data-i18n="sp_sub">Biến giờ chờ nối chuyến thành hành trình khám phá thiên nhiên, ẩm thực và di sản bản địa.</p>
+
+      <div class="splash-pills stagger-4">
+        <span class="sp-pill"><span class="mini-svg" data-icon="compass"></span><span data-i18n="sp_p1">Lịch trình chuẩn giờ bay</span></span>
+        <span class="sp-pill"><span class="mini-svg" data-icon="lens"></span><span data-i18n="sp_p2">Ống kính AI dịch ẩm thực</span></span>
+        <span class="sp-pill"><span class="mini-svg" data-icon="gift"></span><span data-i18n="sp_p3">Quà OCOP nhận nhanh T1</span></span>
+      </div>
+
+      <button type="button" class="splash-ready-btn stagger-5" id="splashReadyBtn">
+        <span id="splashReadyLabel" data-i18n="sp_ready">Sẵn sàng khám phá</span>
+        <span class="splash-jet-ico" data-icon="plane"></span>
+      </button>
     </div>
   </div>
 
@@ -49,6 +80,9 @@
           <span class="hc-code">LTIA</span>
           <strong id="liveClockDisplay">--:--</strong>
         </div>
+        <button type="button" class="replay-intro-btn" id="replayIntroBtn" title="Màn hình chào mừng" aria-label="Màn hình chào mừng">
+          <span class="mini-svg" data-icon="plane"></span>
+        </button>
       </div>
 
       <nav class="desk-nav" aria-label="Điều hướng chính">
@@ -117,17 +151,32 @@
   <main class="container main-shell" id="top">
     <!-- ==================== TAB 1: LỊCH TRÌNH (GỌN GÀNG, THOÁNG MẮT) ==================== -->
     <section id="tab-planner" class="tab-panel active">
-      <div class="hero-clean">
-        <div class="hero-clean-text">
-          <div class="hero-kicker" data-i18n="hero_badge">Sân bay Quốc tế Long Thành • Đồng Nai</div>
-          <h1 data-i18n="hero_title">Tận hưởng giờ chờ nối chuyến tại Đồng Nai, luôn an toàn giờ bay.</h1>
-          <p data-i18n="hero_desc">Tự động tính theo giờ thực tế GMT+7, lọc các điểm đang mở cửa và giữ tối thiểu 60 phút dự phòng quay về sân bay.</p>
+      <section class="hero-banner">
+        <div class="hero-banner-bg" aria-hidden="true">
+          <svg class="hero-route-svg" viewBox="0 0 420 180" fill="none">
+            <path class="hero-arc" d="M30,145 Q210,10 385,115" stroke="rgba(255,255,255,0.42)" stroke-width="2" stroke-dasharray="7 8" />
+            <circle cx="30" cy="145" r="5" fill="#FDE68A" />
+            <circle cx="385" cy="115" r="5" fill="#5EEAD4" />
+            <text x="16" y="166" fill="rgba(255,255,255,0.88)" font-size="11" font-weight="700">LTIA</text>
+            <text x="332" y="140" fill="rgba(255,255,255,0.88)" font-size="11" font-weight="700">ĐỒNG NAI</text>
+            <g class="hero-plane-float" transform="translate(205, 58) rotate(-8)">
+              <path d="M-12,-4 L14,0 L-12,4 L-7,0 Z" fill="#FFFFFF" />
+            </g>
+          </svg>
         </div>
-        <button type="button" class="hero-lens-link" id="heroOpenLensBtn">
-          <span class="mini-svg" data-icon="lens"></span>
-          <span data-i18n="hero_lens_cta">Mở Ống kính Ẩm thực &amp; Dịch Menu AI</span>
-        </button>
-      </div>
+        <div class="hero-banner-content">
+          <div class="hero-badge-pill">
+            <span class="mini-svg" data-icon="plane"></span>
+            <span data-i18n="hero_badge">GATE T1 • LONG THÀNH • ĐỒNG NAI</span>
+          </div>
+          <h1 data-i18n="hero_title">Biến giờ chờ bay thành chuyến đi ngắn đáng nhớ.</h1>
+          <p data-i18n="hero_desc">Canh chuẩn giờ thực tế GMT+7, chỉ gợi ý điểm đang mở cửa và luôn giữ tối thiểu 60 phút dự phòng.</p>
+          <button type="button" class="hero-glass-cta" id="heroOpenLensBtn">
+            <span class="mini-svg" data-icon="lens"></span>
+            <span data-i18n="hero_lens_cta">Thử Ống kính Ẩm thực AI</span>
+          </button>
+        </div>
+      </section>
 
       <!-- Khung thiết lập tinh gọn (Progressive Disclosure) -->
       <section class="card setup-card">
@@ -254,14 +303,14 @@
           </div>
 
           <button type="submit" class="primary-cta" id="generatePlanBtn">
-            <span class="cta-svg" data-icon="route"></span>
-            <span id="generatePlanLabel" data-i18n="btn_plan">Tạo lịch trình an toàn</span>
+            <span class="cta-svg" data-icon="plane"></span>
+            <span id="generatePlanLabel" data-i18n="btn_plan">Khám phá lịch trình ngay</span>
           </button>
         </form>
       </section>
 
-      <!-- Kết quả 2 cột trên Desktop: Trái = Kết quả + Điểm dừng | Phải = Trợ lý AI dính gọn -->
-      <section id="resultArea" class="results-grid">
+      <!-- Chỉ mở khu kết quả SAU KHI người dùng bấm tạo lịch trình -->
+      <section id="resultArea" class="results-grid hidden">
         <div class="results-left">
           <div class="boarding-pass" id="boardingPass">
             <div class="bp-main">
@@ -323,8 +372,6 @@
 
             <div class="chat-thread" id="chatThread" aria-live="polite"></div>
 
-            <div class="chat-lock-hint hidden" id="chatLockHint" data-i18n="ai_busy_hint">AI đang phản hồi, các nút gợi ý sẽ mở lại ngay sau khi trả lời xong...</div>
-
             <div class="quick-ask-list" id="quickAskRow">
               <button type="button" class="quick-q" data-i18n="qq_1">Giá vé &amp; giờ mở cửa các điểm này</button>
               <button type="button" class="quick-q" data-i18n="qq_2">Đi cùng gia đình lớn tuổi cần lưu ý gì?</button>
@@ -346,7 +393,7 @@
     <section id="tab-vision" class="tab-panel">
       <div class="tab-header">
         <h2 data-i18n="v_title">Ống kính Ẩm thực, Thực đơn &amp; Văn hóa AI</h2>
-        <p data-i18n="v_desc">Tính năng trọng tâm giúp du khách hiểu đúng văn hóa Đồng Nai, dịch thực đơn tiếng Việt, kiểm tra dị ứng và giao tiếp ngay với quán ăn.</p>
+        <p data-i18n="v_desc">Chạm chọn đặc sản hoặc chụp thực đơn để AI giải nghĩa và cảnh báo dị ứng bằng 4 ngôn ngữ.</p>
       </div>
 
       <!-- 3 Chế độ quét thông minh -->
@@ -375,9 +422,9 @@
             <small data-i18n="v_upload_sub">AI dịch 4 ngôn ngữ, kiểm tra dị ứng và tạo thẻ gọi món</small>
           </label>
 
-          <div class="privacy-banner">
-            <span class="privacy-ico" data-icon="shield"></span>
-            <span data-i18n="v_privacy">Quyền riêng tư: Ảnh tự động xóa định vị GPS/EXIF ngay trên trình duyệt, chỉ xử lý tạm trong RAM và tự hủy ngay sau khi dịch (không lưu máy chủ).</span>
+          <div class="privacy-chip">
+            <span class="mini-svg" data-icon="shield"></span>
+            <span data-i18n="v_privacy_short">Tự động xóa GPS • Không lưu ảnh lên máy chủ</span>
           </div>
 
           <button type="button" class="demo-menu-btn" id="tryMenuDemoBtn">
@@ -439,19 +486,6 @@
               <div class="tag-list" id="visionAllergens"></div>
             </div>
 
-            <!-- Thẻ song ngữ đưa thẳng cho Nhân viên quán -->
-            <div class="staff-card">
-              <div class="staff-card-head">
-                <strong data-i18n="staff_lbl">Thẻ đưa cho nhân viên quán (Tiếng Việt)</strong>
-                <div class="staff-mods">
-                  <button type="button" class="mod-pill" data-mod="mild" data-i18n="mod_mild">Ít cay</button>
-                  <button type="button" class="mod-pill" data-mod="nopeanut" data-i18n="mod_nopeanut">Không đậu phộng</button>
-                  <button type="button" class="mod-pill" data-mod="price" data-i18n="mod_price">Báo giá trước</button>
-                </div>
-              </div>
-              <p class="staff-phrase" id="staffPhraseText"></p>
-            </div>
-
             <!-- Điểm thưởng thức gần sân bay nhất -->
             <div class="near-spot-bar hidden" id="nearSpotBar">
               <div>
@@ -477,32 +511,13 @@
     <section id="tab-ocop" class="tab-panel">
       <div class="tab-header">
         <h2 data-i18n="o_title">Quầy OCOP Nhà ga T1 • Đặt giữ trước &amp; Nhận nhanh</h2>
-        <p data-i18n="o_desc">Mô hình Click &amp; Collect lưu kho sẵn bên trong nhà ga. Không phụ thuộc người giao bên ngoài, đóng túi niêm phong an ninh STEBs trong 5 đến 8 phút.</p>
+        <p data-i18n="o_desc">Đặt giữ trước đặc sản OCOP 4 sao lưu kho sẵn tại Nhà ga T1, nhận nhanh trong 5 đến 8 phút.</p>
       </div>
 
-      <!-- 3 cam kết vận hành rõ ràng giải quyết hoàn toàn nỗi lo của Giám khảo -->
-      <div class="ops-strip">
-        <div class="ops-item">
-          <span class="ops-ico" data-icon="culture"></span>
-          <div>
-            <strong data-i18n="ops_1_t">Đơn vị vận hành chính thức</strong>
-            <span data-i18n="ops_1_d">Quầy liên kết Trung tâm Xúc tiến Du lịch &amp; OCOP Đồng Nai tại Nhà ga T1.</span>
-          </div>
-        </div>
-        <div class="ops-item">
-          <span class="ops-ico" data-icon="shield"></span>
-          <div>
-            <strong data-i18n="ops_2_t">Chuẩn bị 5 đến 8 phút tại chỗ</strong>
-            <span data-i18n="ops_2_d">Hàng lưu kho sẵn sau soi chiếu, bọc túi an ninh STEBs chuẩn xách tay.</span>
-          </div>
-        </div>
-        <div class="ops-item">
-          <span class="ops-ico" data-icon="clock"></span>
-          <div>
-            <strong data-i18n="ops_3_t">Khóa đơn an toàn trước giờ bay</strong>
-            <span data-i18n="ops_3_d">Tự khóa khi còn dưới 45 phút. Miễn phí hủy hoặc hoàn 100% nếu đổi cổng bay.</span>
-          </div>
-        </div>
+      <div class="ops-pills">
+        <span class="ops-pill"><span class="mini-svg" data-icon="culture"></span><span data-i18n="ops_p1">Ki-ốt Xúc tiến Du lịch T1</span></span>
+        <span class="ops-pill"><span class="mini-svg" data-icon="shield"></span><span data-i18n="ops_p2">Túi an ninh STEBs 5 - 8 phút</span></span>
+        <span class="ops-pill"><span class="mini-svg" data-icon="clock"></span><span data-i18n="ops_p3">Tự khóa &lt; 45p • Hủy miễn phí</span></span>
       </div>
 
       <div class="shop-grid-wrap">
@@ -560,18 +575,23 @@
                 <input type="text" id="orderName" value="Nguyen Minh Anh" required />
               </div>
             </div>
-            <div class="input-group" style="margin-top:0.65rem">
-              <label for="orderEmail" data-i18n="o_email_lbl">Email nhận phiếu giữ hàng (tùy chọn)</label>
-              <input type="email" id="orderEmail" data-i18n-placeholder="o_email_ph" placeholder="Email nhận phiếu giữ hàng (tùy chọn)" />
-            </div>
-            <div class="input-group" style="margin-top:0.65rem">
-              <label data-i18n="o_pay_lbl">Hình thức thanh toán</label>
-              <div class="pay-method-group" id="payMethodGroup">
-                <button type="button" class="pay-opt active" data-pay="pay_at_kiosk" data-i18n="pay_kiosk">Thanh toán khi nhận tại Ki-ốt</button>
-                <button type="button" class="pay-opt" data-pay="prepay_qr" data-i18n="pay_qr">VietQR / Thẻ quốc tế (Hoàn 100% nếu trễ)</button>
-              </div>
-              <div class="prepay-note hidden" id="prepayNote" data-i18n="pay_qr_note">
-                Giữ lệnh tạm ứng qua VietQR/Stripe: tự động hoàn tiền 100% về nguồn nếu bạn đổi cổng bay hoặc không kịp ghé quầy trước giờ đóng cửa.
+            <div class="extra-checkout-wrap">
+              <button type="button" class="extra-toggle-btn" id="togglePayOptsBtn" aria-expanded="false" data-i18n="btn_more_pay">Tùy chọn thanh toán &amp; nhận phiếu Email</button>
+              <div class="pay-opts-drawer hidden" id="payOptsDrawer">
+                <div class="input-group">
+                  <label for="orderEmail" data-i18n="o_email_lbl">Email nhận phiếu giữ hàng (tùy chọn)</label>
+                  <input type="email" id="orderEmail" data-i18n-placeholder="o_email_ph" placeholder="Email nhận phiếu giữ hàng (tùy chọn)" />
+                </div>
+                <div class="input-group" style="margin-top:0.65rem">
+                  <label data-i18n="o_pay_lbl">Hình thức thanh toán</label>
+                  <div class="pay-method-group" id="payMethodGroup">
+                    <button type="button" class="pay-opt active" data-pay="pay_at_kiosk" data-i18n="pay_kiosk">Thanh toán khi nhận tại Ki-ốt</button>
+                    <button type="button" class="pay-opt" data-pay="prepay_qr" data-i18n="pay_qr">VietQR / Thẻ quốc tế (Hoàn 100% nếu trễ)</button>
+                  </div>
+                  <div class="prepay-note hidden" id="prepayNote" data-i18n="pay_qr_note">
+                    Giữ lệnh tạm ứng qua VietQR/Stripe: tự động hoàn tiền 100% về nguồn nếu bạn đổi cổng bay hoặc không kịp ghé quầy trước giờ đóng cửa.
+                  </div>
+                </div>
               </div>
             </div>
             <button type="submit" class="primary-cta" id="ocopSubmitBtn" style="margin-top:0.85rem" data-i18n="o_submit">
