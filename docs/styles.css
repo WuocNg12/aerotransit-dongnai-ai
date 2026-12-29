@@ -450,20 +450,67 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .dur-pill.active { background: var(--grad-sky); border-color: transparent; color: #fff; box-shadow: var(--shadow-glow); }
 .dur-pill.active span { color: rgba(255, 255, 255, 0.9); }
 
+.quick-clock-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.qc-pill {
+  display: inline-flex; align-items: center; gap: 0.36rem;
+  border: 1.5px solid var(--border); background: var(--surface-alt); color: var(--ink);
+  font-size: var(--fs-xs); font-weight: 600; padding: 0.46rem 0.82rem; border-radius: 999px; cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.qc-pill:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+.qc-pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+.qc-pill.active .live-dot { background: #34D399; }
+[data-theme="dark"] .qc-pill.active { background: var(--blue); border-color: var(--blue); color: #061322; }
+
+.field-heading-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.field-heading-row .field-heading { margin-bottom: 0; }
+.interest-quick-actions { display: inline-flex; align-items: center; gap: 0.4rem; }
+.iq-link {
+  border: 1px solid var(--border); background: var(--surface); color: var(--blue);
+  font-size: 0.72rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 999px; cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.iq-link:hover { background: var(--blue-soft); border-color: var(--blue); }
+
 .interest-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; }
 .interest-tile {
-  display: flex; align-items: center; justify-content: center; gap: 0.45rem;
-  padding: 0.65rem 0.85rem; border-radius: 999px;
+  display: flex; align-items: center; justify-content: flex-start; gap: 0.58rem;
+  padding: 0.62rem 0.72rem; border-radius: 0.9rem;
   border: 1.5px solid var(--border); background: var(--surface-alt);
-  color: var(--text); font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  color: var(--text); cursor: pointer; text-align: left; min-width: 0;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 .interest-tile:hover { transform: translateY(-2px); border-color: var(--blue); }
-.interest-tile:active { transform: scale(0.96); }
+.interest-tile:active { transform: scale(0.97); }
 .interest-tile input { display: none; }
-.tile-ico { width: 1.1rem; height: 1.1rem; color: var(--muted); display: inline-flex; flex-shrink: 0; }
-.interest-tile.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
-.interest-tile.active .tile-ico { color: var(--blue); }
+.tile-ico {
+  width: 2rem; height: 2rem; border-radius: 0.65rem;
+  background: var(--surface); border: 1px solid var(--border-soft);
+  color: var(--muted); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.tile-ico svg { width: 1.12rem; height: 1.12rem; }
+.tile-copy { display: flex; flex-direction: column; min-width: 0; gap: 0.08rem; }
+.tile-copy strong { font-size: 0.8rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
+.tile-copy small { font-size: 0.68rem; font-weight: 500; color: var(--muted); line-height: 1.28; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.interest-tile.active {
+  border-color: var(--blue); background: var(--blue-soft);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.12);
+}
+.interest-tile.active .tile-ico { background: var(--blue); border-color: var(--blue); color: #fff; }
+.interest-tile.active .tile-copy strong { color: var(--blue); }
+[data-theme="dark"] .interest-tile.active .tile-ico { color: #061322; }
+
+.bp-note-line { font-size: var(--fs-xs); line-height: 1.42; margin-top: 0.2rem; }
+.bp-note-line.is-shift { color: #CCFBF1; font-weight: 600; }
+.bp-note-line.is-daytime { color: #FEF3C7; font-weight: 600; }
+.daytime-preview-btn {
+  margin-top: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.96); color: #0B1F38;
+  font-size: var(--fs-xs); font-weight: 700; padding: 0.44rem 0.92rem;
+  border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 0.35rem;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.daytime-preview-btn:hover { transform: translateY(-1px); background: #FFFFFF; }
 
 .advanced-bar {
   display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;
@@ -1219,7 +1266,7 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
   .results-grid, .vision-grid, .shop-grid-wrap { grid-template-columns: 1fr; }
   .results-right, .bag-panel { position: static; }
   .ops-strip { grid-template-columns: 1fr; }
-  .interest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ========== MOBILE (<= 768px): ZERO OVERFLOW ON CHROME/SAFARI/ZALO ========== */
@@ -1227,6 +1274,13 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
   .container { width: 100%; padding: 0 0.85rem; }
   .desk-nav, .hc-code, .brand-city, .footer, .replay-intro-btn { display: none; }
   .mob-only-pref { display: block; }
+  .interest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+  .interest-tile { padding: 0.55rem 0.56rem; gap: 0.45rem; border-radius: 0.78rem; }
+  .tile-ico { width: 1.75rem; height: 1.75rem; border-radius: 0.52rem; }
+  .tile-ico svg { width: 0.98rem; height: 0.98rem; }
+  .tile-copy strong { font-size: 0.74rem; }
+  .tile-copy small { font-size: 0.63rem; }
+  .qc-pill { padding: 0.4rem 0.68rem; font-size: 0.72rem; }
   .topbar-inner { min-height: 3.5rem; padding: 0.35rem 0.75rem; gap: 0.35rem; }
   .brand-group { flex: 1 1 auto; min-width: 0; gap: 0.35rem; overflow: hidden; }
   .brand { flex-shrink: 0; gap: 0.38rem; }

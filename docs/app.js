@@ -34,9 +34,14 @@ const AERO_ICONS = {
   bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" fill="currentColor" fill-opacity="0.14"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
   sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>`,
   trash: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></svg>`,
+  orchard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6.2" fill="currentColor" fill-opacity="0.14"/><path d="M12 7.8c0-2.5 1.4-4 3.8-4.3"/><path d="M12.5 7.4C14.8 4.8 18 4.6 19.6 5.6c-1.4 2.3-4.2 3-7.1 1.8Z"/></svg>`,
+  spiritual: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 18 5.2-8.2 3.3 4.8 3.2-6.2L20.5 18H3.5Z" fill="currentColor" fill-opacity="0.12"/><path d="M9.5 6.8h5M10.8 4.5h2.4M12 4.5v2.3"/></svg>`,
+  streetfood: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v9M11.5 4v9M7 7h4.5M7 10.5h4.5"/><path d="M15.5 11.5a4.2 4.2 0 0 1 4.2 4.2H11.3a4.2 4.2 0 0 1 4.2-4.2Z" fill="currentColor" fill-opacity="0.14"/><path d="M4.5 19.5h15"/></svg>`,
+  family: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8.2" r="2.6" fill="currentColor" fill-opacity="0.14"/><circle cx="16.2" cy="9.6" r="2.1" fill="currentColor" fill-opacity="0.14"/><path d="M4 19.2c.4-3.6 2.2-5.7 4.5-5.7s4.1 2.1 4.5 5.7"/><path d="M13.6 19.2c.3-2.5 1.3-4.1 2.8-4.1 1.7 0 2.9 1.6 3.2 4.1"/></svg>`,
 };
 
 const iconSvg = (k) => AERO_ICONS[k] || AERO_ICONS.compass;
+const escapeHtml = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const I18N = {
   vi: {
@@ -120,15 +125,41 @@ const I18N = {
     dur_half: "Nửa ngày",
     dur_full: "Trọn ngày",
     dur_long: "Nghỉ dài",
+    q_start_preset: "Khung giờ bắt đầu",
+    qc_now: "Giờ thật",
+    qc_morn: "Sáng 08:00",
+    qc_noon: "Trưa 13:30",
+    qc_eve: "Chiều 17:00",
+    qc_custom: "Tự chọn...",
+    iq_default: "Gợi ý tiêu biểu",
+    iq_clear: "Bỏ chọn hết",
+    iq_pick_one: "Đã tự chọn gợi ý tiêu biểu vì chưa có thẻ nào được đánh dấu.",
+    btn_try_daytime: "Xem thử khung giờ ban ngày (08:00)",
     q_style: "Trải nghiệm bạn thích",
-    int_eco: "Sinh thái",
-    int_food: "Ẩm thực",
-    int_culture: "Di sản",
-    int_craft: "Làng gốm",
-    int_water: "Sông nước",
-    int_cafe: "Cà phê vườn",
-    int_night: "Ăn chiều tối",
-    int_souvenir: "Mua quà",
+    int_eco: "Thác & Sinh thái",
+    int_eco_sub: "Đá Hàn, Giang Điền, Bửu Long",
+    int_orchard: "Vườn trái cây",
+    int_orchard_sub: "Long Khánh, Làng bưởi Tân Triều",
+    int_culture: "Di tích & Văn miếu",
+    int_culture_sub: "Văn miếu Trấn Biên, Chùa Ông",
+    int_craft: "Làng nghề Gốm sứ",
+    int_craft_sub: "Xưởng gốm Biên Hòa, có mái che",
+    int_food: "Đặc sản & Quán ngon",
+    int_food_sub: "Dê Long Thành, gỏi bưởi, lẩu",
+    int_streetfood: "Ăn vặt & Đường phố",
+    int_streetfood_sub: "Chả lụi Biên Hòa, Sữa bò QL51",
+    int_water: "Hồ & Tắm suối",
+    int_water_sub: "Suối Mơ, Hồ Trị An, Bò Cạp Vàng",
+    int_spiritual: "Tâm linh & Ngắm cảnh",
+    int_spiritual_sub: "Núi Chứa Chan, Chùa Gia Lào",
+    int_cafe: "Cà phê & Check-in",
+    int_cafe_sub: "Cao Minh, Hẻm Khói, view hồ",
+    int_night: "Đi khuya & Mở đêm",
+    int_night_sub: "Cường Dê tới 1h, Bò Sữa 24/24",
+    int_souvenir: "Mua quà OCOP",
+    int_souvenir_sub: "Bánh sữa, bưởi, gốm mini",
+    int_family: "Hợp gia đình & Trẻ em",
+    int_family_sub: "Đường phẳng, ít leo, an toàn",
     btn_adv: "Tùy chỉnh chi tiết",
     lbl_arrival: "Giờ bắt đầu tính (GMT+7)",
     clk_now: "Giờ thật",
@@ -337,15 +368,41 @@ const I18N = {
     dur_half: "Half day",
     dur_full: "Full day",
     dur_long: "Extended",
+    q_start_preset: "Start time window",
+    qc_now: "Live now",
+    qc_morn: "Morning 08:00",
+    qc_noon: "Midday 13:30",
+    qc_eve: "Evening 17:00",
+    qc_custom: "Custom...",
+    iq_default: "Top picks",
+    iq_clear: "Clear all",
+    iq_pick_one: "Restored top picks because no tags were selected.",
+    btn_try_daytime: "Preview daytime window (08:00)",
     q_style: "What do you enjoy?",
-    int_eco: "Nature",
-    int_food: "Local food",
-    int_culture: "Heritage",
-    int_craft: "Pottery",
-    int_water: "Water",
-    int_cafe: "Cafes",
-    int_night: "Evening",
-    int_souvenir: "Gifts",
+    int_eco: "Waterfalls & Eco",
+    int_eco_sub: "Da Han, Giang Dien, Buu Long",
+    int_orchard: "Fruit Orchards",
+    int_orchard_sub: "Long Khanh, Tan Trieu pomelo",
+    int_culture: "Heritage & Temples",
+    int_culture_sub: "Tran Bien Temple, Chua Ong",
+    int_craft: "Pottery Villages",
+    int_craft_sub: "Bien Hoa kilns, rain-safe",
+    int_food: "Local Specialties",
+    int_food_sub: "Goat hotpot, pomelo salad",
+    int_streetfood: "Street Food & Snacks",
+    int_streetfood_sub: "Cha lui rolls, QL51 dairy",
+    int_water: "Lakes & Springs",
+    int_water_sub: "Suoi Mo, Tri An, Bo Cap Vang",
+    int_spiritual: "Pagodas & Peaks",
+    int_spiritual_sub: "Chua Chan Mt, Gia Lao Pagoda",
+    int_cafe: "Cafes & Views",
+    int_cafe_sub: "Cao Minh, garden cafes",
+    int_night: "Late-Night Open",
+    int_night_sub: "Cuong De 1 AM, QL51 24/7",
+    int_souvenir: "OCOP Gifts",
+    int_souvenir_sub: "Milk cake, pomelo, ceramics",
+    int_family: "Family & Seniors",
+    int_family_sub: "Flat walkways, easy pace",
     btn_adv: "Customize details",
     lbl_arrival: "Start time (GMT+7)",
     clk_now: "Live now",
@@ -540,15 +597,41 @@ const I18N = {
     dur_half: "반나절",
     dur_full: "종일",
     dur_long: "장기",
+    q_start_preset: "시작 시간대",
+    qc_now: "현재 시각",
+    qc_morn: "오전 08:00",
+    qc_noon: "오후 13:30",
+    qc_eve: "저녁 17:00",
+    qc_custom: "직접 선택...",
+    iq_default: "추천 선택",
+    iq_clear: "전체 해제",
+    iq_pick_one: "선택된 항목이 없어 추천 테마로 자동 설정했습니다.",
+    btn_try_daytime: "오전 08:00 일정 미리보기",
     q_style: "선호 스타일",
-    int_eco: "자연",
-    int_food: "맛집",
-    int_culture: "유산",
-    int_craft: "도자기",
-    int_water: "수변",
-    int_cafe: "카페",
-    int_night: "야간",
-    int_souvenir: "기념품",
+    int_eco: "폭포 & 생태",
+    int_eco_sub: "다한·장디엔·부우롱",
+    int_orchard: "과일 농장",
+    int_orchard_sub: "롱카인·탄찌에우 자몽",
+    int_culture: "역사 & 문묘",
+    int_culture_sub: "쩐비엔 문묘·쭈아옹",
+    int_craft: "도자기 마을",
+    int_craft_sub: "비엔호아 공방·실내 가능",
+    int_food: "향토 맛집",
+    int_food_sub: "염소 전골·자몽 샐러드",
+    int_streetfood: "길거리 간식",
+    int_streetfood_sub: "짜루이 꼬치·롱탄 우유",
+    int_water: "호수 & 물놀이",
+    int_water_sub: "수오이머·찌안 호수",
+    int_spiritual: "사찰 & 전망",
+    int_spiritual_sub: "쭈아짠 산 케이블카",
+    int_cafe: "카페 & 포토",
+    int_cafe_sub: "까오민·정원 카페",
+    int_night: "심야 영업",
+    int_night_sub: "꾸엉제 새벽1시·우유24시",
+    int_souvenir: "OCOP 기념품",
+    int_souvenir_sub: "우유 과자·자몽·도자기",
+    int_family: "가족 & 어르신",
+    int_family_sub: "평탄한 길·여유로운 코스",
     btn_adv: "상세 설정",
     lbl_arrival: "기준 시각 (GMT+7)",
     clk_now: "현재",
@@ -719,15 +802,41 @@ const I18N = {
     dur_half: "半日",
     dur_full: "終日",
     dur_long: "長期",
+    q_start_preset: "開始時間帯",
+    qc_now: "現在時刻",
+    qc_morn: "朝 08:00",
+    qc_noon: "昼 13:30",
+    qc_eve: "夕方 17:00",
+    qc_custom: "指定...",
+    iq_default: "おすすめ選択",
+    iq_clear: "すべて解除",
+    iq_pick_one: "選択がなかったため、おすすめテーマを設定しました。",
+    btn_try_daytime: "朝 08:00 のプランを見る",
     q_style: "お好みの体験",
-    int_eco: "自然",
-    int_food: "グルメ",
-    int_culture: "遺産",
-    int_craft: "陶芸",
-    int_water: "水辺",
-    int_cafe: "カフェ",
-    int_night: "夜食",
-    int_souvenir: "お土産",
+    int_eco: "滝・自然生態",
+    int_eco_sub: "ダハン・ザンディエン・ブーロン",
+    int_orchard: "果樹園体験",
+    int_orchard_sub: "ロンカイン・タンチエウ",
+    int_culture: "史跡・文廟",
+    int_culture_sub: "チャンビエン文廟・古廟",
+    int_craft: "陶芸の里",
+    int_craft_sub: "ビエンホア工房・屋根付き",
+    int_food: "郷土グルメ",
+    int_food_sub: "ヤギ鍋・ポメロサラダ",
+    int_streetfood: "屋台・軽食",
+    int_streetfood_sub: "チャールイ・ロンタン牛乳",
+    int_water: "湖・湧水遊び",
+    int_water_sub: "スオイモー・チアン湖",
+    int_spiritual: "寺院・絶景",
+    int_spiritual_sub: "チュアチャン山ロープウェイ",
+    int_cafe: "カフェ・撮影",
+    int_cafe_sub: "カオミン・庭園カフェ",
+    int_night: "深夜営業",
+    int_night_sub: "クオンゼー深夜1時・24h牛乳",
+    int_souvenir: "OCOPお土産",
+    int_souvenir_sub: "ミルクケーキ・陶器",
+    int_family: "家族・シニア向け",
+    int_family_sub: "平坦で歩きやすいコース",
     btn_adv: "詳細設定",
     lbl_arrival: "開始時刻 (GMT+7)",
     clk_now: "現在",
@@ -994,6 +1103,62 @@ function syncTimeDisplays() {
   const depInp = document.getElementById("depTimeInput");
   const depDisp = document.getElementById("depTimeDisplay");
   if (depInp && depDisp) depDisp.textContent = depInp.value || "22:00";
+  syncQuickClockPills();
+}
+
+function syncQuickClockPills() {
+  const arrVal = document.getElementById("arrivalTime")?.value || "";
+  const pills = document.querySelectorAll("#quickClockRow [data-clock-preset]");
+  if (!pills.length) return;
+  let matched = false;
+  pills.forEach((p) => {
+    const preset = p.dataset.clockPreset;
+    const isAct = (state.useRealtime && preset === "now") || (!state.useRealtime && preset === arrVal);
+    p.classList.toggle("active", isAct);
+    if (isAct) matched = true;
+  });
+  const custBtn = document.querySelector('#quickClockRow [data-clock-preset="custom"]');
+  const custLbl = document.getElementById("qcCustomLabel");
+  if (custBtn && custLbl) {
+    if (!state.useRealtime && !matched && arrVal) {
+      custBtn.classList.add("active");
+      custLbl.textContent = arrVal;
+    } else {
+      custBtn.classList.remove("active");
+      custLbl.textContent = t("qc_custom");
+    }
+  }
+}
+
+function applyQuickClockPreset(preset) {
+  if (preset === "now") {
+    state.useRealtime = true;
+    document.getElementById("useNowBtn")?.classList.add("active");
+    document.getElementById("useCustomBtn")?.classList.remove("active");
+    const ab = document.getElementById("arrivalTimeBtn");
+    if (ab) ab.disabled = true;
+    document.getElementById("arrivalTime").value = getVietnamClock();
+    syncTimeDisplays();
+    updateAdvSummary();
+  } else if (preset === "custom") {
+    state.useRealtime = false;
+    document.getElementById("useCustomBtn")?.classList.add("active");
+    document.getElementById("useNowBtn")?.classList.remove("active");
+    const ab = document.getElementById("arrivalTimeBtn");
+    if (ab) ab.disabled = false;
+    syncTimeDisplays();
+    updateAdvSummary();
+    openTimeWheel("arrivalTime");
+  } else {
+    state.useRealtime = false;
+    document.getElementById("useCustomBtn")?.classList.add("active");
+    document.getElementById("useNowBtn")?.classList.remove("active");
+    const ab = document.getElementById("arrivalTimeBtn");
+    if (ab) ab.disabled = false;
+    document.getElementById("arrivalTime").value = preset;
+    syncTimeDisplays();
+    updateAdvSummary();
+  }
 }
 
 function startLiveClock() {
@@ -1397,6 +1562,22 @@ function bindEvents() {
   document.querySelectorAll("#interestChips input").forEach((cb) => {
     cb.addEventListener("change", () => cb.parentElement.classList.toggle("active", cb.checked));
   });
+  document.querySelectorAll("#quickClockRow [data-clock-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => applyQuickClockPreset(btn.dataset.clockPreset));
+  });
+  document.getElementById("selectDefaultInterestsBtn")?.addEventListener("click", () => {
+    const defaults = new Set(["eco", "food", "culture"]);
+    document.querySelectorAll("#interestChips input").forEach((cb) => {
+      cb.checked = defaults.has(cb.value);
+      cb.parentElement.classList.toggle("active", cb.checked);
+    });
+  });
+  document.getElementById("clearInterestsBtn")?.addEventListener("click", () => {
+    document.querySelectorAll("#interestChips input").forEach((cb) => {
+      cb.checked = false;
+      cb.parentElement.classList.remove("active");
+    });
+  });
 
   document.getElementById("planForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1742,18 +1923,32 @@ function computePlanClient(payload) {
       timeline: [{ time: fmtHHMM(nextMin - 45), title: t("stub_safe"), detail: t("sub_safe"), type: "alert" }],
     };
   }
-  const picks = destinations.slice(0, 2).map((s) => ({ ...s, visit_window: `${fmtHHMM(arrMin + tImm + 20)} - ${fmtHHMM(arrMin + tImm + 20 + s.visit_duration_minutes)}`, hours_label: s.is_24h ? "24/24" : `${s.open_time} - ${s.close_time}` }));
+  const picks = destinations
+    .filter((s) => !payload.interests?.length || (s.tags || []).some((tg) => payload.interests.includes(tg)))
+    .slice(0, hours >= 11 ? 3 : 2);
+  const chosen = (picks.length ? picks : destinations.slice(0, 2)).map((s) => ({ ...s, visit_window: `${fmtHHMM(arrMin + tImm + 20)} - ${fmtHHMM(arrMin + tImm + 20 + s.visit_duration_minutes)}`, hours_label: s.is_24h ? "24/24" : `${s.open_time} - ${s.close_time}` }));
   return {
     mode: "OUTSIDE_MICRO_TOUR",
     filtered_closed_count: 0,
+    overnight_shifted: false,
+    suggest_daytime_preview: false,
     budget: { total_minutes: totalMin, immigration_minutes: tImm, security_return_minutes: tSec, safety_buffer_minutes: buffer, roundtrip_travel_minutes: 90, experience_minutes: 130, arrival_time: fmtHHMM(arrMin), next_flight_time: fmtHHMM(nextMin), must_return_depart_time: fmtHHMM(nextMin - tSec - buffer - 30), estimated_total_vnd: 680000 },
-    selected_destinations: picks,
-    timeline: picks.map((s) => ({ time: s.visit_window, title: loc(s.name), detail: loc(s.highlights), type: "spot" })),
+    selected_destinations: chosen,
+    timeline: chosen.map((s) => ({ time: s.visit_window, title: loc(s.name), detail: loc(s.highlights), type: "spot" })),
   };
 }
 
 async function runPlan(scroll = false) {
-  const interests = Array.from(document.querySelectorAll("#interestChips input:checked")).map((c) => c.value);
+  let interests = Array.from(document.querySelectorAll("#interestChips input:checked")).map((c) => c.value);
+  if (!interests.length) {
+    const defaults = new Set(["eco", "food", "culture"]);
+    document.querySelectorAll("#interestChips input").forEach((cb) => {
+      cb.checked = defaults.has(cb.value);
+      cb.parentElement.classList.toggle("active", cb.checked);
+    });
+    interests = ["eco", "food", "culture"];
+    showAeroToast(t("iq_pick_one"));
+  }
   const arrVal = state.useRealtime ? getVietnamClock() : (document.getElementById("arrivalTime").value || getVietnamClock());
   const payload = {
     layover_hours: state.layoverHours,
@@ -1811,10 +2006,33 @@ function renderPlan(plan) {
   document.getElementById("bpSubtext").textContent = isSafe ? t("sub_safe") : t("sub_go", { t: fmtDuration(b.experience_minutes), b: b.safety_buffer_minutes });
   document.getElementById("safeCtaWrap").classList.toggle("hidden", !isSafe);
   const cn = document.getElementById("closedFilterNote");
+  const noteParts = [];
+  if (plan.overnight_shifted && plan.overnight_note) {
+    noteParts.push(`<div class="bp-note-line is-shift">${escapeHtml(plan.overnight_note)}</div>`);
+  }
   if (plan.filtered_closed_count > 0) {
-    cn.textContent = t("closed_note", { n: plan.filtered_closed_count });
+    noteParts.push(`<div class="bp-note-line">${escapeHtml(t("closed_note", { n: plan.filtered_closed_count }))}</div>`);
+  }
+  if (plan.suggest_daytime_preview && plan.daytime_hint) {
+    noteParts.push(
+      `<div class="bp-note-line is-daytime">${escapeHtml(plan.daytime_hint)}</div>` +
+      `<button type="button" class="daytime-preview-btn" id="tryDaytimePreviewBtn">${escapeHtml(t("btn_try_daytime"))}</button>`
+    );
+  }
+  if (noteParts.length) {
+    cn.innerHTML = noteParts.join("");
     cn.classList.remove("hidden");
+    document.getElementById("tryDaytimePreviewBtn")?.addEventListener("click", () => {
+      if (state.layoverHours < 6) {
+        state.layoverHours = 8;
+        document.querySelectorAll(".dur-pill").forEach((p) => p.classList.toggle("active", Number(p.dataset.hours) === 8));
+      }
+      setVisa(true);
+      applyQuickClockPreset("08:00");
+      runPlan(true);
+    });
   } else {
+    cn.innerHTML = "";
     cn.classList.add("hidden");
   }
   document.getElementById("stubLabel").textContent = isSafe ? t("stub_safe") : t("stub_go");

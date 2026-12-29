@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Máy chủ FastAPI v10.1 cho AeroTransit DongNai (Đội AEROTRANSIT, DNTU).
+Máy chủ FastAPI v10.2 cho AeroTransit DongNai (Đội AEROTRANSIT, DNTU).
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 app = FastAPI(
     title="AeroTransit DongNai AI",
     description="Trợ lý quá cảnh thông minh, Ống kính Ẩm thực/Thực đơn AI và Quầy OCOP T1 tại Cảng HKQT Long Thành",
-    version="10.1.0",
+    version="10.2.0",
 )
 
 _TTS_CACHE: Dict[str, bytes] = {}
@@ -136,7 +136,7 @@ def _minutes_until(now_hhmm: str, dep_hhmm: str) -> int:
 async def health_check():
     return {
         "status": "ok",
-        "version": "10.1.0",
+        "version": "10.2.0",
         "ai_configured": bool(_get_api_key()),
         "primary_model": PRIMARY_MODEL,
         "server_time_vn": datetime.now(VN_TZ).strftime("%H:%M:%S"),
