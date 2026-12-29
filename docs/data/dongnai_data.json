@@ -745,16 +745,16 @@
       "phone": "",
       "rain_safe": false,
       "address": {
-        "vi": "Phường Bửu Long, TP. Biên Hòa, Đồng Nai",
-        "en": "Buu Long Ward, Bien Hoa, Dong Nai",
-        "ko": "동나이 비엔호아 부우롱",
-        "ja": "ビエンホア ブーロン地区"
+        "vi": "Đường Đặng Văn Trơn, phường Bửu Long, Biên Hòa, TP. Đồng Nai",
+        "en": "Dang Van Tron St, Buu Long Ward, Bien Hoa, Dong Nai City",
+        "ko": "동나이시 비엔호아 부우롱 당반쩐 거리",
+        "ja": "ドンナイ市ビエンホア ブーロン地区 ダンヴァンチョン通り"
       },
       "ticket_note": {
-        "vi": "Tham quan miễn phí",
-        "en": "Free admission",
-        "ko": "무료 관람",
-        "ja": "見学無料"
+        "vi": "Tham quan miễn phí | Gửi xe 5.000đ - 10.000đ",
+        "en": "Free admission | Parking 5,000 - 10,000 VND",
+        "ko": "무료 관람 | 주차 5,000 - 10,000 VND",
+        "ja": "見学無料 | 駐輪・駐車 5,000〜10,000 VND"
       },
       "name": {
         "vi": "Văn miếu Trấn Biên",
@@ -763,23 +763,24 @@
         "ja": "チャンビエン文廟"
       },
       "highlights": {
-        "vi": "Văn miếu đầu tiên Nam Bộ (1715), sân rộng bằng phẳng hợp người lớn tuổi và gia đình.",
-        "en": "Southern Vietnam's first Temple of Literature (1715), flat and serene for all ages.",
-        "ko": "1715년 건립된 남부 최초의 문묘로 평탄하고 조용합니다.",
-        "ja": "1715年建立の南部最古の文廟。平坦で全世代に優しい境内です。"
+        "vi": "Văn miếu đầu tiên Nam Bộ (1715), kiến trúc Văn Miếu Môn, Khuê Văn Các, hồ Tịnh Quang và khuôn viên phẳng hợp mọi lứa tuổi.",
+        "en": "Southern Vietnam's first Temple of Literature (1715) featuring Van Mieu Gate, Khue Van Cac, Tinh Quang Lake, and flat serene grounds for all ages.",
+        "ko": "1715년 건립된 남부 최초의 문묘로 문묘문, 쿠에반각, 띤꽝 호수가 어우러진 평탄한 유적지입니다.",
+        "ja": "1715年建立の南部最古の文廟。文廟門・奎文閣・ティンクアン池を擁する平坦で穏やかな境内です。"
       },
       "detail_desc": {
-        "vi": "Văn miếu đầu tiên của vùng Nam Bộ được khởi dựng năm 1715 nhằm tôn vinh đạo học và truyền thống hiếu học phương Nam. Khuôn viên sân rộng, bằng phẳng và rợp bóng cây xanh rất thuận tiện cho người lớn tuổi tham quan.",
-        "en": "Southern Vietnam's first Temple of Literature (1715), flat and serene for all ages. Free admission.",
-        "ko": "1715년 건립된 남부 최초의 문묘로 평탄하고 조용합니다. 무료 관람.",
-        "ja": "1715年建立の南部最古の文廟。平坦で全世代に優しい境内です。 見学無料."
+        "vi": "Khởi dựng năm 1715 thời chúa Nguyễn Phúc Chu, Văn miếu Trấn Biên là Văn miếu đầu tiên của vùng đất phương Nam, tôn vinh đạo học và các bậc hiền tài. Khuôn viên rộng lớn, rợp bóng cây cổ thụ gồm Văn Miếu Môn, Khuê Văn Các, Nhà bia truyền thống và điện thờ chính soi bóng bên hồ Tịnh Quang phẳng lặng. Đường dạo lát đá bằng phẳng, dễ di chuyển cho người lớn tuổi và gia đình, thuận tiện kết hợp tham quan Khu du lịch Bửu Long và thưởng thức Chả lụi Huỳnh Văn Nghệ gần đó.",
+        "en": "Founded in 1715 under Lord Nguyen Phuc Chu, Tran Bien Temple of Literature is the very first Confucian temple in Southern Vietnam honoring scholarship and heritage. Its expansive shaded grounds include the Van Mieu Gate, Khue Van Cac pavilion, Traditional Stele House, and the main sanctuary reflected in calm Tinh Quang Lake. Wide flat stone walkways make it comfortable for seniors and families, and it pairs easily with nearby Buu Long Park and Huynh Van Nghe grilled cha lui street.",
+        "ko": "1715년 응우옌푹쭈 영주 시기에 세워진 쩐비엔 문묘는 남부 지역 최초의 문묘로 학문과 선현을 기리는 공간입니다. 문묘문, 쿠에반각, 전통 비석관, 띤꽝 호수에 비치는 본전이 푸른 나무 그늘과 어우러집니다. 평탄한 석조 산책로라 어르신과 가족 단위 방문에 편리하며, 인근 부우롱 호수 공원 및 후인반응에 짜루이 거리와 함께 둘러보기 좋습니다.",
+        "ja": "1715年にグエン・フック・チュー公のもとで創建されたチャンビエン文廟は、ベトナム南部最古の孔子廟として学問と先賢を称えています。緑豊かな境内には文廟門・奎文閣・伝統碑楼・静かなティンクアン池に映る本殿が並びます。平坦な石畳の園路はシニアやご家族にも歩きやすく、近くのブーロン公園やフインヴァンゲ通りのチャールイ食べ歩きと合わせて楽しめます。"
       },
       "hours_detail": {
-        "vi": "07:00 - 17:00 hằng ngày",
-        "en": "Open 07:00 - 17:00 daily",
-        "ko": "매일 07:00 - 17:00",
-        "ja": "毎日 07:00 - 17:00"
-      }
+        "vi": "07:00 - 17:00 hằng ngày (mở cửa cả cuối tuần và lễ Tết)",
+        "en": "Open 07:00 - 17:00 daily (including weekends and holidays)",
+        "ko": "매일 07:00 - 17:00 (주말·공휴일 정상 개방)",
+        "ja": "毎日 07:00 - 17:00（土日祝も開館）"
+      },
+      "featured_new": true
     },
     {
       "id": "cha-lui-bien-hoa",
@@ -1701,10 +1702,10 @@
       "prep_minutes": 5,
       "rating": "OCOP 4",
       "name": {
-        "vi": "Hộp quà Bánh sữa mềm Long Thành (300g)",
-        "en": "Long Thanh Soft Milk Cake Box (300g)",
-        "ko": "롱탄 부드러운 우유 과자 세트 (300g)",
-        "ja": "ロンタン ミルクケーキギフト (300g)"
+        "vi": "Combo 2 hộp Bánh sữa Nguyên chất Long Thành (240g)",
+        "en": "Long Thanh Pure Milk Cake Twin Pack (240g)",
+        "ko": "롱탄 순수 우유 과자 2박스 세트 (240g)",
+        "ja": "ロンタン純ミルクケーキ2箱セット (240g)"
       },
       "badge": {
         "vi": "Đặc sản Long Thành",
@@ -1726,10 +1727,10 @@
       },
       "specs": {
         "net_weight": {
-          "vi": "Hộp 300g (~30 viên bọc riêng)",
-          "en": "300g box (~30 wrapped pieces)",
-          "ko": "300g 박스 (개별 포장 약 30개)",
-          "ja": "300g箱（個包装約30個）"
+          "vi": "2 hộp x 120g (10 thanh/hộp, chuẩn OCOP 4 sao)",
+          "en": "2 boxes x 120g (10 bars/box, 4-star OCOP)",
+          "ko": "120g x 2박스 (박스당 10개입, OCOP 4성)",
+          "ja": "120g×2箱（1箱10本入・OCOP 4つ星）"
         },
         "security_pack": {
           "vi": "Dạng rắn khô, không chất lỏng, qua soi chiếu nhanh",
@@ -1744,10 +1745,10 @@
           "ja": "冷暗所で6か月"
         },
         "producer": {
-          "vi": "Đặc sản Bò sữa Long Thành (Domilk / Lothamilk), TP. Đồng Nai",
-          "en": "Long Thanh Dairy Specialty, Dong Nai City",
-          "ko": "동나이시 롱탄 낙농 특산품",
-          "ja": "ドンナイ市ロンタン乳製品特産"
+          "vi": "Bò sữa Đồng Nai (DOMILK), Long Thành, TP. Đồng Nai",
+          "en": "Dong Nai Dairy (DOMILK), Long Thanh, Dong Nai City",
+          "ko": "동나이 낙농 (DOMILK), 동나이시 롱탄",
+          "ja": "ドンナイ酪農 (DOMILK)・ドンナイ市ロンタン"
         },
         "detail": {
           "vi": "Bánh sữa mềm Long Thành giữ trọn vị béo thơm tự nhiên từ sữa bò tươi vùng cao nguyên đất đỏ, ngọt dịu không ngấy. Từng thanh bánh nhỏ bọc giấy riêng sạch sẽ trong hộp quà OCOP 4 sao, rất thích hợp chia sẻ cùng đồng nghiệp hoặc gia đình sau chuyến bay.",
@@ -2612,6 +2613,81 @@
           "title": "ロンタン新鮮牛乳＆ミルクケーキ",
           "story": "空港近くの国道51号線で親しまれる名物乳製品。濃厚ながらすっきりした低温殺菌牛乳と口どけの良いミルクケーキが定番です。",
           "eating_tip": "牛乳は搭乗前に冷たいまま楽しみ、お土産には機内持込しやすい固形のミルクケーキ箱が便利です。"
+        }
+      }
+    },
+    {
+      "id": "tran-bien-heritage",
+      "group": "heritage",
+      "spice_level": 0,
+      "image": "./images/lens-tran-bien.jpg",
+      "near_spot_id": "tran-bien-temple",
+      "title_short": {
+        "vi": "Văn miếu Trấn Biên (1715)",
+        "en": "Tran Bien Temple (1715)",
+        "ko": "쩐비엔 문묘 (1715)",
+        "ja": "チャンビエン文廟 (1715)"
+      },
+      "category_label": {
+        "vi": "Di tích lịch sử quốc gia",
+        "en": "National Historic Site",
+        "ko": "국가 역사 유적",
+        "ja": "国家歴史遺跡"
+      },
+      "suitability": {
+        "vi": [
+          "Tham quan miễn phí",
+          "Khuôn viên phẳng, hợp mọi lứa tuổi"
+        ],
+        "en": [
+          "Free admission",
+          "Flat grounds for all ages"
+        ],
+        "ko": [
+          "무료 관람",
+          "전 연령 방문 편한 평탄한 경내"
+        ],
+        "ja": [
+          "見学無料",
+          "全世代に優しい平坦な境内"
+        ]
+      },
+      "allergens": {
+        "vi": [
+          "Trang phục lịch sự khi vào điện thờ chính"
+        ],
+        "en": [
+          "Modest attire recommended inside main sanctuary"
+        ],
+        "ko": [
+          "본전 입장 시 단정한 복장 권장"
+        ],
+        "ja": [
+          "本殿参拝時は落ち着いた服装を推奨"
+        ]
+      },
+      "staff_card_vi": "Xin hỏi lối vào Khuê Văn Các và Nhà bia truyền thống Văn miếu Trấn Biên ở hướng nào ạ? Cảm ơn!",
+      "pronounce_text": "Văn miếu Trấn Biên",
+      "translations": {
+        "vi": {
+          "title": "Văn miếu Trấn Biên (1715)",
+          "story": "Biểu tượng văn hiến đầu tiên của phương Nam, nổi bật với Văn Miếu Môn lợp ngói lưu ly xanh ngọc, Khuê Văn Các soi bóng hồ Tịnh Quang và Nhà bia truyền thống tôn vinh đạo học vùng TP. Đồng Nai.",
+          "eating_tip": "Nên chụp góc Khuê Văn Các phản chiếu mặt hồ vào buổi sáng mát trời, sau đó ghé Khu du lịch Bửu Long hoặc thưởng thức Chả lụi Huỳnh Văn Nghệ cách đó vài phút."
+        },
+        "en": {
+          "title": "Tran Bien Temple of Literature (1715)",
+          "story": "Southern Vietnam's first landmark of learning, distinguished by the emerald-glazed tile Van Mieu Gate, Khue Van Cac pavilion reflecting across Tinh Quang Lake, and the Traditional Stele House celebrating Dong Nai City's heritage.",
+          "eating_tip": "Capture Khue Van Cac mirrored on the lake in morning light, then pair your visit with nearby Buu Long Park or crispy grilled cha lui along Huynh Van Nghe Street."
+        },
+        "ko": {
+          "title": "쩐비엔 문묘 (1715)",
+          "story": "남부 최초의 학문 상징 유적으로, 비취빛 기와의 문묘문과 띤꽝 호수에 비치는 쿠에반각, 동나이시의 역사를 기리는 전통 비석관이 조화를 이룹니다.",
+          "eating_tip": "맑은 오전 호수에 비친 쿠에반각을 촬영한 뒤, 인근 부우롱 공원이나 후인반응에 거리의 짜루이 맛집을 함께 들러보세요."
+        },
+        "ja": {
+          "title": "チャンビエン文廟 (1715)",
+          "story": "ベトナム南部最古の学問の象徴。翡翠色の瓦屋根が美しい文廟門、ティンクアン池に映る奎文閣、ドンナイ市の歴史を伝える伝統碑楼が見どころです。",
+          "eating_tip": "朝の穏やかな光で池に映る奎文閣を撮影したあと、近くのブーロン公園やフインヴァンゲ通りのチャールイと組み合わせるのがおすすめです。"
         }
       }
     }
