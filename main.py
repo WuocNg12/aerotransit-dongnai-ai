@@ -8,13 +8,17 @@ kèm theo dõi đơn 4 bước và khóa an toàn < 45 phút trước giờ bay.
 
 from __future__ import annotations
 
+import os
 import random
+import re
 import string
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
+import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -36,7 +40,7 @@ VN_TZ = ZoneInfo("Asia/Ho_Chi_Minh")
 app = FastAPI(
     title="AeroTransit DongNai AI",
     description="Trợ lý quá cảnh thông minh và Ống kính Ẩm thực/Văn hóa AI tại Cảng HKQT Long Thành",
-    version="7.0.0",
+    version="8.0.0",
 )
 
 app.add_middleware(
@@ -94,6 +98,20 @@ class OcopOrderRequest(BaseModel):
     items: List[OcopOrderItem]
 
 
+class ReminderRequest(BaseModel):
+    email: str = Field(default="")
+    remind_time: str = Field(default="20:45")
+    target_time: str = Field(default="21:00")
+    lead_minutes: int = Field(default=15, ge=0, le=120)
+    reminder_type: str = Field(default="return_airport")
+    flight_code: str = Field(default="VN128")
+    note: str = Field(default="")
+    language: str = Field(default="vi")
+
+
+EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+
+
 def _minutes_until(now_hhmm: str, dep_hhmm: str) -> int:
     nh, nm = [int(x) for x in now_hhmm.split(":", 1)]
     dh, dm = [int(x) for x in dep_hhmm.split(":", 1)]
@@ -107,7 +125,7 @@ def _minutes_until(now_hhmm: str, dep_hhmm: str) -> int:
 async def health_check():
     return {
         "status": "ok",
-        "version": "7.0.0",
+        "version": "8.0.0",
         "ai_configured": bool(_get_api_key()),
         "primary_model": PRIMARY_MODEL,
         "server_time_vn": datetime.now(VN_TZ).strftime("%H:%M:%S"),
@@ -237,6 +255,89 @@ async def create_ocop_order(req: OcopOrderRequest):
         "operator": "Quầy Liên kết Trung tâm Xúc tiến Du lịch & OCOP Đồng Nai (Nhà ga T1 LTIA)",
         "policy_note": "Thanh toán QR khi nhận tại Ki-ốt. Miễn phí hủy hoặc hoàn tự động 100% nếu đổi cổng bay hoặc lên máy bay sớm.",
         "items": items_out,
+    }
+
+
+@app.post("/api/reminder")
+async def create_reminder(req: ReminderRequest):
+    email = req.email.strip()
+    if email and not EMAIL_RE.match(email):
+        raise HTTPException(status_code=400, detail="Địa chỉ email chưa hợp lệ.")
+
+    suffix = "".join(random.choices(string.digits, k=4))
+    reminder_id = f"REM-{suffix}"
+    type_labels = {
+        "return_airport": "Quay về Sân bay Long Thành",
+        "boarding_gate": "Có mặt tại cửa lên máy bay",
+        "ocop_pickup": "Nhận quà tại Ki-ốt OCOP T1",
+    }
+    label = type_labels.get(req.reminder_type, "Nhắc giờ chuyến bay")
+
+    now_vn = datetime.now(VN_TZ)
+    try:
+        rh, rm = [int(x) for x in req.remind_time.split(":", 1)]
+        start_vn = now_vn.replace(hour=rh, minute=rm, second=0, microsecond=0)
+        if start_vn < now_vn - timedelta(minutes=10):
+            start_vn += timedelta(days=1)
+    except Exception:
+        start_vn = now_vn + timedelta(minutes=30)
+    end_vn = start_vn + timedelta(minutes=15)
+    fmt_cal = "%Y%m%dT%H%M%SZ"
+    s_utc = start_vn.astimezone(ZoneInfo("UTC")).strftime(fmt_cal)
+    e_utc = end_vn.astimezone(ZoneInfo("UTC")).strftime(fmt_cal)
+    title_cal = f"[AeroTransit] {label} ({req.flight_code})"
+    details_cal = (
+        f"Mốc giờ chính: {req.target_time} (nhắc trước {req.lead_minutes} phút).\n"
+        f"{req.note or 'AeroTransit DongNai AI tại Cảng HKQT Long Thành (TP. Đồng Nai).'}"
+    )
+    gcal_url = (
+        "https://calendar.google.com/calendar/render?action=TEMPLATE"
+        f"&text={quote(title_cal)}"
+        f"&dates={s_utc}/{e_utc}"
+        f"&details={quote(details_cal)}"
+        f"&location={quote('Long Thanh International Airport (LTIA), TP. Dong Nai')}"
+    )
+    if email:
+        gcal_url += f"&add={quote(email)}"
+
+    live_dispatched = False
+    resend_key = os.environ.get("RESEND_API_KEY", "").strip()
+    if email and resend_key:
+        try:
+            sender = os.environ.get("RESEND_FROM", "AeroTransit <onboarding@resend.dev>")
+            html_body = (
+                f"<h3>{title_cal}</h3>"
+                f"<p>Mã nhắc hẹn: <strong>{reminder_id}</strong></p>"
+                f"<p>Giờ nhắc: <strong>{req.remind_time}</strong> (trước mốc {req.target_time} {req.lead_minutes} phút).</p>"
+                f"<p>{details_cal.replace(chr(10), '<br/>')}</p>"
+                f"<p><a href='{gcal_url}'>Thêm vào Google Calendar</a></p>"
+            )
+            async with httpx.AsyncClient(timeout=6.0) as client:
+                rr = await client.post(
+                    "https://api.resend.com/emails",
+                    headers={"Authorization": f"Bearer {resend_key}", "Content-Type": "application/json"},
+                    json={"from": sender, "to": [email], "subject": title_cal, "html": html_body},
+                )
+                live_dispatched = rr.status_code in (200, 201)
+        except Exception:
+            live_dispatched = False
+
+    msg = (
+        f"Đã đặt lịch nhắc lúc {req.remind_time} (trước mốc {req.target_time} {req.lead_minutes} phút) cho {email}."
+        if email
+        else f"Đã tạo lịch nhắc lúc {req.remind_time} (trước mốc {req.target_time} {req.lead_minutes} phút)."
+    )
+    return {
+        "reminder_id": reminder_id,
+        "status": "scheduled",
+        "email": email,
+        "remind_time": req.remind_time,
+        "target_time": req.target_time,
+        "lead_minutes": req.lead_minutes,
+        "flight_code": req.flight_code,
+        "live_dispatched": live_dispatched,
+        "gcal_url": gcal_url,
+        "message": msg,
     }
 
 

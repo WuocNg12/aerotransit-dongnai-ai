@@ -31,6 +31,8 @@ const AERO_ICONS = {
   chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a7.5 7.5 0 0 1-11.2 6.5L4 20l1.4-4.2A7.5 7.5 0 1 1 20 12Z"/></svg>`,
   volume: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`,
   plane: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z" fill="currentColor" fill-opacity="0.16"/></svg>`,
+  bell: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Z" fill="currentColor" fill-opacity="0.14"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`,
+  sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>`,
 };
 
 const iconSvg = (k) => AERO_ICONS[k] || AERO_ICONS.compass;
@@ -40,13 +42,38 @@ const I18N = {
     splash_sub: "Trợ lý quá cảnh & Văn hóa Đồng Nai tại Sân bay Long Thành",
     sp_kicker: "CỬA NGÕ HÀNG KHÔNG QUỐC TẾ MỚI",
     sp_greet: "Chào mừng bạn đến với",
-    sp_place: "Sân bay Long Thành & Đồng Nai",
+    sp_place: "Sân bay Long Thành & Thành phố Đồng Nai",
     sp_sub: "Biến giờ chờ nối chuyến thành hành trình khám phá thiên nhiên, ẩm thực và di sản bản địa.",
     sp_p1: "Lịch trình chuẩn giờ bay",
     sp_p2: "Ống kính AI dịch ẩm thực",
     sp_p3: "Quà OCOP nhận nhanh T1",
     sp_ready: "Sẵn sàng khám phá",
-    v_privacy_short: "Tự động xóa GPS • Không lưu ảnh lên máy chủ",
+    hi_1: "Đồng bộ giờ thật GMT+7",
+    hi_2: "Dự phòng an toàn tối thiểu 60p",
+    btn_set_rem: "Đặt nhắc giờ ra cửa bay",
+    btn_remind_short: "Đặt nhắc hẹn",
+    btn_rem_pickup: "Đặt nhắc hẹn trước giờ nhận quà",
+    btn_clear_img: "Đổi ảnh",
+    irr_title: "Ảnh chưa đúng chủ đề ẩm thực & du lịch",
+    irr_retry: "Chọn ảnh món ăn hoặc thực đơn khác",
+    rem_title: "Đặt nhắc hẹn thông minh",
+    rem_sub: "Không cần đăng nhập: nhắc thẳng trên thiết bị hoặc qua Email.",
+    rem_target_lbl: "Mốc giờ chính",
+    rem_fire_lbl: "Giờ báo nhắc",
+    lead_15: "Trước 15 phút",
+    lead_30: "Trước 30 phút",
+    lead_0: "Đúng giờ",
+    rem_dev_title: "Nhắc trực tiếp trên thiết bị này",
+    btn_dev_alarm: "Bật chuông & thông báo trên thiết bị",
+    btn_test_chime: "Nghe thử chuông sân bay",
+    btn_ics: "Thêm vào Lịch máy (.ICS)",
+    rem_email_title: "Gửi nhắc hẹn qua Email (Tùy chọn)",
+    rem_email_ph: "Email của bạn...",
+    btn_email_rem: "Đặt nhắc hẹn qua Email",
+    rem_pill_tpl: "Nhắc {t}",
+    rem_active_msg: "Đã bật chuông báo lúc {t} trên thiết bị này.",
+    rem_fire_toast: "Đến giờ nhắc hẹn ({t}): {label}!",
+    rem_gcal_link: "Mở & đồng bộ Email nhắc trên Google Calendar",
     ops_p1: "Ki-ốt Xúc tiến Du lịch T1",
     ops_p2: "Túi an ninh STEBs 5 - 8 phút",
     ops_p3: "Tự khóa < 45p • Hủy miễn phí",
@@ -62,10 +89,9 @@ const I18N = {
     theme_light: "Sáng",
     theme_dark: "Tối",
     pref_zoom: "Cỡ chữ",
-    hero_badge: "GATE T1 • LONG THÀNH • ĐỒNG NAI",
+    hero_badge: "GATE T1 • LONG THÀNH • TP. ĐỒNG NAI",
     hero_title: "Biến giờ chờ bay thành chuyến đi ngắn đáng nhớ.",
     hero_desc: "Canh chuẩn giờ thực tế GMT+7, chỉ gợi ý điểm đang mở cửa và luôn giữ tối thiểu 60 phút dự phòng.",
-    hero_lens_cta: "Thử Ống kính Ẩm thực AI",
     q_time: "Thời gian chờ nối chuyến",
     dur_short: "Ngắn",
     dur_quick: "Gần sân bay",
@@ -102,7 +128,7 @@ const I18N = {
     status_go: "Đủ thời gian an toàn",
     head_safe: "Nghỉ ngơi tại Nhà ga T1 để bảo đảm giờ bay",
     head_go: "Gợi ý {n} điểm đang mở cửa",
-    sub_safe: "Với khung giờ hiện tại, ở lại nhà ga và trải nghiệm Ống kính AI hoặc ghé Quầy OCOP T1 là lựa chọn thoải mái nhất.",
+    sub_safe: "Thời gian nối chuyến ngắn nên nghỉ ngơi tại Nhà ga T1, đặt trước quà đặc sản tại Ki-ốt OCOP T1 và bật nhắc giờ ra cửa bay là thoải mái nhất.",
     sub_go: "Còn {t} trải nghiệm thực tế sau khi trừ thủ tục, đi lại và dự phòng {b} phút.",
     closed_note: "Đã bỏ qua {n} điểm đã đóng cửa ở khung giờ này.",
     btn_go_lens: "Mở Ống kính Ẩm thực AI",
@@ -134,7 +160,7 @@ const I18N = {
     lm_heritage: "Di sản & Làng nghề",
     v_upload: "Chụp hoặc chọn ảnh món ăn, thực đơn, gốm sứ",
     v_upload_sub: "AI dịch 4 ngôn ngữ, kiểm tra dị ứng và tạo thẻ gọi món",
-    btn_try_menu: "Thử quét mẫu Thực đơn quán Đồng Nai",
+    btn_try_menu: "Thử quét mẫu Thực đơn quán TP. Đồng Nai",
     v_analyze: "Phân tích ảnh bằng AI",
     v_pick: "Khám phá nhanh đặc sản & di sản",
     fl_all: "Tất cả",
@@ -221,7 +247,7 @@ const I18N = {
     splash_sub: "Smart Layover & Cultural Guide at Long Thanh Airport",
     sp_kicker: "NEW INTERNATIONAL AVIATION GATEWAY",
     sp_greet: "Welcome to",
-    sp_place: "Long Thanh Airport & Dong Nai",
+    sp_place: "Long Thanh Airport & Dong Nai City",
     sp_sub: "Turn your layover hours into a memorable journey through nature, cuisine, and heritage.",
     sp_p1: "Flight-safe itinerary",
     sp_p2: "AI food & menu lens",
@@ -283,7 +309,7 @@ const I18N = {
     status_go: "Safe to explore",
     head_safe: "Stay inside Terminal 1 to protect your flight",
     head_go: "{n} open stops match your window",
-    sub_safe: "For this time window, exploring AI Lens or pre-reserving at T1 OCOP kiosks is smoothest.",
+    sub_safe: "With this short window, relaxing inside Terminal 1, pre-reserving at T1 OCOP kiosks, and setting a gate reminder is smoothest.",
     sub_go: "{t} of real exploration after checks, transit, and {b}m safety buffer.",
     closed_note: "Skipped {n} venues closed at this hour.",
     btn_go_lens: "Open AI Food Lens",
@@ -367,7 +393,7 @@ const I18N = {
     splash_sub: "롱탄 공항 스마트 환승 & 문화 가이드",
     sp_kicker: "새로운 국제 항공 관문",
     sp_greet: "환영합니다",
-    sp_place: "롱탄 공항 & 동나이",
+    sp_place: "롱탄 공항 & 동나이시",
     sp_sub: "환승 대기 시간을 자연, 미식, 지역 유산 여행으로 바꿔드립니다.",
     sp_p1: "탑승 시간 맞춤 코스",
     sp_p2: "AI 음식·메뉴 렌즈",
@@ -513,7 +539,7 @@ const I18N = {
     splash_sub: "ロンタン国際空港 乗り継ぎ & 文化ガイド",
     sp_kicker: "新しい国際航空ゲートウェイ",
     sp_greet: "ようこそ",
-    sp_place: "ロンタン空港 & ドンナイ",
+    sp_place: "ロンタン空港 & ドンナイ市",
     sp_sub: "乗り継ぎ時間を自然・グルメ・文化遺産の小さな旅に変えましょう。",
     sp_p1: "搭乗時刻厳守ルート",
     sp_p2: "AIグルメ・メニュー翻訳",
@@ -710,6 +736,14 @@ const state = {
   wheelTarget: null,
   wheelHour: 22,
   wheelMin: 0,
+  slideIdx: 0,
+  slideTimer: null,
+  reminderTargetTime: "21:00",
+  reminderLeadMin: 15,
+  reminderType: "return_airport",
+  activeAlarm: (() => {
+    try { return JSON.parse(localStorage.getItem("aero_reminder_v8") || "null"); } catch (_) { return null; }
+  })(),
 };
 
 const t = (key, vars = {}) => {
@@ -785,9 +819,10 @@ function startLiveClock() {
     syncTimeDisplays();
     updateCutoffGuard();
     updateAdvSummary();
+    checkActiveAlarm(now);
   };
   tick();
-  setInterval(tick, 10000);
+  setInterval(tick, 5000);
 }
 
 function updateAdvSummary() {
@@ -821,23 +856,71 @@ function updateCutoffGuard() {
   return !locked;
 }
 
+function showSplashSlide(idx) {
+  const slides = document.querySelectorAll("#splashSlides .splash-slide");
+  const dots = document.querySelectorAll(".slide-dot");
+  const cap = document.getElementById("splashSlideCaption");
+  if (!slides.length) return;
+  state.slideIdx = ((idx % slides.length) + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle("active", i === state.slideIdx));
+  dots.forEach((d, i) => {
+    d.classList.remove("active");
+    if (i === state.slideIdx) {
+      void d.offsetWidth;
+      d.classList.add("active");
+    }
+  });
+  const activeSlide = slides[state.slideIdx];
+  if (cap && activeSlide) {
+    cap.textContent = state.lang === "vi" ? activeSlide.dataset.captionVi : (activeSlide.dataset.captionEn || activeSlide.dataset.captionVi);
+  }
+}
+
+function startSplashSlideshow() {
+  stopSplashSlideshow();
+  showSplashSlide(state.slideIdx);
+  state.slideTimer = setInterval(() => showSplashSlide(state.slideIdx + 1), 5000);
+}
+
+function stopSplashSlideshow() {
+  if (state.slideTimer) {
+    clearInterval(state.slideTimer);
+    state.slideTimer = null;
+  }
+}
+
 function openWelcomePortal() {
   const splash = document.getElementById("introSplash");
   if (!splash) return;
   document.body.classList.remove("app-entering");
   splash.classList.remove("hidden", "is-taking-off");
   document.body.style.overflow = "hidden";
+  startSplashSlideshow();
 }
 
 function dismissWelcomePortal() {
   const splash = document.getElementById("introSplash");
   if (!splash || splash.classList.contains("is-taking-off")) return;
+  stopSplashSlideshow();
   splash.classList.add("is-taking-off");
   document.body.style.overflow = "";
   document.body.classList.add("app-entering");
   setTimeout(() => {
     splash.classList.add("hidden");
-  }, 680);
+  }, 950);
+}
+
+function initSplashParallax() {
+  const splash = document.getElementById("introSplash");
+  const card = document.getElementById("splashParallaxCard");
+  if (!splash || !card || window.matchMedia("(max-width: 768px)").matches) return;
+  splash.addEventListener("mousemove", (e) => {
+    if (splash.classList.contains("hidden")) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+    card.style.transform = `rotateY(${x * 3.5}deg) rotateX(${-y * 2.8}deg)`;
+  });
+  splash.addEventListener("mouseleave", () => { card.style.transform = ""; });
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -849,13 +932,24 @@ document.addEventListener("DOMContentLoaded", async () => {
   applyZoom(state.zoomIdx);
   initTimeWheel();
   startLiveClock();
+  updateActiveReminderPill();
+  initSplashParallax();
 
   const splash = document.getElementById("introSplash");
   if (qs.get("nosplash") === "1") {
     splash?.classList.add("hidden");
   } else {
     document.body.style.overflow = "hidden";
+    startSplashSlideshow();
   }
+
+  document.querySelectorAll(".slide-dot").forEach((dot) => {
+    dot.addEventListener("click", () => {
+      showSplashSlide(Number(dot.dataset.slide));
+      stopSplashSlideshow();
+      state.slideTimer = setInterval(() => showSplashSlide(state.slideIdx + 1), 5000);
+    });
+  });
 
   bindEvents();
   await initDataSource();
@@ -931,9 +1025,39 @@ function bindEvents() {
   document.getElementById("splashReadyBtn")?.addEventListener("click", dismissWelcomePortal);
   document.getElementById("replayIntroBtn")?.addEventListener("click", openWelcomePortal);
   document.getElementById("brandHomeLink").addEventListener("click", (e) => { e.preventDefault(); switchTab("planner"); });
-  document.getElementById("heroOpenLensBtn").addEventListener("click", () => switchTab("vision"));
-  document.getElementById("jumpToLensBtn").addEventListener("click", () => switchTab("vision"));
-  document.getElementById("jumpToOcopBtn").addEventListener("click", () => switchTab("ocop"));
+  document.getElementById("jumpToOcopBtn")?.addEventListener("click", () => switchTab("ocop"));
+  document.getElementById("safeRemindBtn")?.addEventListener("click", () => {
+    const target = state.lastPlan?.budget?.must_return_depart_time || document.getElementById("depTimeInput")?.value || "21:00";
+    openReminderModal(target, "boarding_gate");
+  });
+  document.getElementById("openReminderBtn")?.addEventListener("click", () => {
+    const target = state.lastPlan?.budget?.must_return_depart_time || "21:00";
+    const rType = state.lastPlan?.mode === "IN_TERMINAL_SAFE" ? "boarding_gate" : "return_airport";
+    openReminderModal(target, rType);
+  });
+  document.getElementById("activeReminderPill")?.addEventListener("click", () => {
+    if (state.activeAlarm) openReminderModal(state.activeAlarm.target_time, state.activeAlarm.reminder_type || "return_airport");
+  });
+  document.getElementById("orderRemindBtn")?.addEventListener("click", () => {
+    if (state.activeOrder) openReminderModal(state.activeOrder.pickup_deadline, "ocop_pickup", state.activeOrder.flight_code);
+  });
+  document.getElementById("closeRemModalBtn")?.addEventListener("click", () => document.getElementById("reminderModal").classList.add("hidden"));
+  document.getElementById("reminderModal")?.addEventListener("click", (e) => { if (e.target.id === "reminderModal") e.target.classList.add("hidden"); });
+  document.querySelectorAll("#remLeadRow .lead-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.reminderLeadMin = Number(chip.dataset.lead);
+      document.querySelectorAll("#remLeadRow .lead-chip").forEach((c) => c.classList.toggle("active", c === chip));
+      updateReminderTimesUI();
+    });
+  });
+  document.getElementById("activateDeviceAlarmBtn")?.addEventListener("click", activateDeviceAlarm);
+  document.getElementById("testChimeBtn")?.addEventListener("click", () => {
+    playAirportChime();
+    showAeroToast("Nghe thử chuông nhắc giờ sân bay AeroTransit.");
+  });
+  document.getElementById("downloadIcsAlarmBtn")?.addEventListener("click", downloadReminderIcs);
+  document.getElementById("emailReminderForm")?.addEventListener("submit", submitEmailReminder);
+  document.getElementById("aeroToastClose")?.addEventListener("click", () => document.getElementById("aeroToast").classList.add("hidden"));
   document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
   document.getElementById("togglePayOptsBtn")?.addEventListener("click", () => {
@@ -1087,7 +1211,6 @@ function bindEvents() {
       state.uploadedB64 = stripped.dataUrl;
       state.uploadedMime = "image/jpeg";
       document.getElementById("imagePreview").src = stripped.dataUrl;
-      document.getElementById("uploadPrivacyMeta").textContent = t("privacy_meta_tpl", { kb: stripped.kb });
       document.getElementById("imagePreviewWrap").classList.remove("hidden");
     } catch (_) {
       const reader = new FileReader();
@@ -1095,7 +1218,6 @@ function bindEvents() {
         state.uploadedB64 = reader.result;
         state.uploadedMime = file.type || "image/jpeg";
         document.getElementById("imagePreview").src = reader.result;
-        document.getElementById("uploadPrivacyMeta").textContent = t("privacy_meta_tpl", { kb: Math.max(1, Math.round(file.size / 1024)) });
         document.getElementById("imagePreviewWrap").classList.remove("hidden");
       };
       reader.readAsDataURL(file);
@@ -1576,6 +1698,18 @@ function renderVisionResult(data) {
   state.currentLensData = data;
   document.getElementById("lensAiReply").classList.add("hidden");
   if (data.image) document.getElementById("guideBanner").innerHTML = `<img src="${data.image}" alt="${data.title || ""}" />`;
+
+  const irrBox = document.getElementById("visionIrrelevantBox");
+  const relBody = document.getElementById("visionRelevantBody");
+  if (data.is_relevant === false) {
+    relBody.classList.add("hidden");
+    irrBox.classList.remove("hidden");
+    document.getElementById("visionIrrelevantText").textContent = data.notice || "Ảnh này không phải món ăn, thực đơn hay điểm tham quan du lịch.";
+    return;
+  }
+
+  irrBox.classList.add("hidden");
+  relBody.classList.remove("hidden");
   document.getElementById("visionResCat").textContent = data.category_label;
   document.getElementById("visionResTitle").textContent = data.title;
   document.getElementById("visionResStory").textContent = data.story;
@@ -2084,3 +2218,186 @@ async function submitOcopOrder(e) {
 }
 
 const roundUsd = (vnd) => Math.round((vnd / 25000) * 100) / 100;
+
+// ---------- Smart Flight & Return Reminder (Device Chime + .ICS + Passwordless Email) ----------
+function showAeroToast(text) {
+  const el = document.getElementById("aeroToast");
+  const txt = document.getElementById("aeroToastText");
+  if (!el || !txt) return;
+  txt.textContent = text;
+  el.classList.remove("hidden");
+  setTimeout(() => el.classList.add("hidden"), 6500);
+}
+
+function playAirportChime() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const notes = [523.25, 659.25, 783.99]; // C5 - E5 - G5 pleasant airport PA chime
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      const t0 = ctx.currentTime + idx * 0.24;
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.exponentialRampToValueAtTime(0.18, t0 + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.65);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.7);
+    });
+  } catch (_) {
+    /* ignore audio policy errors */
+  }
+}
+
+function openReminderModal(targetHHMM, type = "return_airport", flightCode = "") {
+  state.reminderTargetTime = targetHHMM || "21:00";
+  state.reminderType = type;
+  const fInp = document.getElementById("remFlightInput");
+  if (fInp && flightCode) fInp.value = flightCode;
+  document.getElementById("remDeviceStatus").classList.add("hidden");
+  document.getElementById("remEmailResult").classList.add("hidden");
+  updateReminderTimesUI();
+  document.getElementById("reminderModal").classList.remove("hidden");
+}
+
+function updateReminderTimesUI() {
+  const targetM = parseHHMM(state.reminderTargetTime);
+  const fireHHMM = fmtHHMM(targetM - state.reminderLeadMin);
+  document.getElementById("remTargetDisplay").textContent = state.reminderTargetTime;
+  document.getElementById("remFireDisplay").textContent = fireHHMM;
+}
+
+function updateActiveReminderPill() {
+  const pill = document.getElementById("activeReminderPill");
+  const txt = document.getElementById("activeRemPillText");
+  if (!pill || !txt) return;
+  if (state.activeAlarm && !state.activeAlarm.fired) {
+    pill.classList.remove("hidden");
+    txt.textContent = t("rem_pill_tpl", { t: state.activeAlarm.remind_time });
+  } else {
+    pill.classList.add("hidden");
+  }
+}
+
+function checkActiveAlarm(nowHHMM) {
+  if (!state.activeAlarm || state.activeAlarm.fired) return;
+  if (nowHHMM === state.activeAlarm.remind_time) {
+    state.activeAlarm.fired = true;
+    localStorage.setItem("aero_reminder_v8", JSON.stringify(state.activeAlarm));
+    updateActiveReminderPill();
+    playAirportChime();
+    const labelMap = {
+      return_airport: "Chuẩn bị quay về Sân bay Long Thành",
+      boarding_gate: "Chuẩn bị ra cửa lên máy bay",
+      ocop_pickup: "Ghé Ki-ốt OCOP T1 nhận quà đã giữ",
+    };
+    const msg = t("rem_fire_toast", { t: nowHHMM, label: labelMap[state.activeAlarm.reminder_type] || "Kiểm tra giờ bay" });
+    showAeroToast(msg);
+    if ("Notification" in window && Notification.permission === "granted") {
+      try {
+        new Notification("AeroTransit DongNai AI", { body: msg });
+      } catch (_) { /* ignore */ }
+    }
+  }
+}
+
+async function activateDeviceAlarm() {
+  const fireHHMM = fmtHHMM(parseHHMM(state.reminderTargetTime) - state.reminderLeadMin);
+  if ("Notification" in window && Notification.permission === "default") {
+    try { await Notification.requestPermission(); } catch (_) { /* ignore */ }
+  }
+  state.activeAlarm = {
+    remind_time: fireHHMM,
+    target_time: state.reminderTargetTime,
+    lead_minutes: state.reminderLeadMin,
+    reminder_type: state.reminderType,
+    fired: false,
+  };
+  localStorage.setItem("aero_reminder_v8", JSON.stringify(state.activeAlarm));
+  updateActiveReminderPill();
+  playAirportChime();
+  const st = document.getElementById("remDeviceStatus");
+  st.textContent = t("rem_active_msg", { t: fireHHMM });
+  st.classList.remove("hidden");
+}
+
+function downloadReminderIcs() {
+  const fireHHMM = fmtHHMM(parseHHMM(state.reminderTargetTime) - state.reminderLeadMin);
+  const [h, m] = fireHHMM.split(":").map(Number);
+  const now = new Date();
+  const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
+  if (dt < now) dt.setDate(dt.getDate() + 1);
+  const dtEnd = new Date(dt.getTime() + 15 * 60000);
+  const pad = (x) => String(x).padStart(2, "0");
+  const fmtIcs = (d) => `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`;
+  const flight = (document.getElementById("remFlightInput").value || "VN128").trim();
+  const summary = `AeroTransit: Nhac gio bay ${flight}`;
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//AeroTransit DongNai AI//VN",
+    "BEGIN:VEVENT",
+    `UID:aerotransit-${Date.now()}@dntu.edu.vn`,
+    `DTSTAMP:${fmtIcs(now)}`,
+    `DTSTART:${fmtIcs(dt)}`,
+    `DTEND:${fmtIcs(dtEnd)}`,
+    `SUMMARY:${summary}`,
+    `DESCRIPTION:Moc gio chinh ${state.reminderTargetTime} (nhac truoc ${state.reminderLeadMin} phut).`,
+    "LOCATION:Long Thanh International Airport (LTIA), TP. Dong Nai",
+    "BEGIN:VALARM",
+    "TRIGGER:-PT0M",
+    "ACTION:DISPLAY",
+    `DESCRIPTION:${summary}`,
+    "END:VALARM",
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `AeroTransit-Nhac-${flight}.ics`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+async function submitEmailReminder(e) {
+  e.preventDefault();
+  const email = (document.getElementById("remEmailInput").value || "").trim();
+  const flight_code = (document.getElementById("remFlightInput").value || "VN128").trim();
+  const fireHHMM = fmtHHMM(parseHHMM(state.reminderTargetTime) - state.reminderLeadMin);
+  const resBox = document.getElementById("remEmailResult");
+  const btn = document.getElementById("submitEmailRemBtn");
+  btn.disabled = true;
+  try {
+    const res = await fetch("/api/reminder", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email,
+        remind_time: fireHHMM,
+        target_time: state.reminderTargetTime,
+        lead_minutes: state.reminderLeadMin,
+        reminder_type: state.reminderType,
+        flight_code,
+        language: state.lang,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      resBox.textContent = data.detail || "Không thể tạo nhắc hẹn.";
+    } else {
+      resBox.innerHTML = `${data.message} (Mã ${data.reminder_id})<br/><a href="${data.gcal_url}" target="_blank" rel="noopener">${t("rem_gcal_link")}</a>`;
+    }
+    resBox.classList.remove("hidden");
+  } catch (_) {
+    resBox.textContent = "Chưa kết nối được máy chủ nhắc hẹn.";
+    resBox.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+  }
+}

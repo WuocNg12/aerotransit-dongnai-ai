@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AeroTransit DongNai AI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2307203F'/%3E%3Cstop offset='.55' stop-color='%230284C7'/%3E%3Cstop offset='1' stop-color='%230D9488'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M12 45c9-10 21-15 40-16' fill='none' stroke='%23FBBF24' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M14 40 50 18 39 42l-7-7-10 4 4-8-12 9Z' fill='%23fff'/%3E%3C/svg%3E" />
   <meta name="description" content="Trợ lý quá cảnh, Ống kính Ẩm thực và Văn hóa AI, và dịch vụ giữ quà OCOP tại Nhà ga T1 Cảng HKQT Long Thành." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,25 +12,49 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Interactive Welcome Portal: chờ người dùng bấm "Sẵn sàng khám phá" với Intro & Takeoff Outro -->
+  <!-- Cinematic 3-Photo 4K Welcome Portal: TP. Đồng Nai & Cảng HKQT Long Thành -->
   <div class="intro-splash" id="introSplash" role="dialog" aria-modal="true" aria-label="AeroTransit DongNai AI">
-    <div class="splash-bg-photo" style="background-image:url('./images/dest-tri-an.jpg')" aria-hidden="true"></div>
-    <div class="splash-bg-gradient" aria-hidden="true"></div>
-    <div class="splash-ambient-glow" aria-hidden="true"></div>
+    <!-- 3 Real 4K Slideshow Backgrounds (crossfade every 5s) -->
+    <div class="splash-slides" id="splashSlides" aria-hidden="true">
+      <div class="splash-slide active" style="background-image:url('./images/welcome-ltia.jpg')" data-caption-vi="01 • Cảng Hàng không Quốc tế Long Thành" data-caption-en="01 • Long Thanh International Airport"></div>
+      <div class="splash-slide" style="background-image:url('./images/welcome-buulong.jpg')" data-caption-vi="02 • Danh thắng Bửu Long • TP. Đồng Nai" data-caption-en="02 • Buu Long Scenic Area • Dong Nai City"></div>
+      <div class="splash-slide" style="background-image:url('./images/welcome-trian.jpg')" data-caption-vi="03 • Hồ Trị An • TP. Đồng Nai" data-caption-en="03 • Tri An Lake • Dong Nai City"></div>
+    </div>
+    <div class="splash-vignette" aria-hidden="true"></div>
+    <div class="sky-particles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
 
-    <svg class="splash-flight-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="flight-arc-bg" d="M-80,720 Q460,120 1520,260" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-dasharray="10 12" />
-      <path class="flight-lotus" d="M180,900 Q720,620 1260,900" stroke="rgba(125,211,252,0.22)" stroke-width="1.5" />
-      <path class="flight-lotus" d="M360,900 Q720,700 1080,900" stroke="rgba(45,212,191,0.22)" stroke-width="1.5" />
-      <g class="flight-glider">
-        <path d="M-12,-4 L14,0 L-12,4 L-7,0 Z" fill="#FFFFFF" opacity="0.92" />
-      </g>
-    </svg>
+    <!-- Dramatic Takeoff Flyover Plane (plays on "Sẵn sàng khám phá" outro) -->
+    <div class="takeoff-flyover-layer" aria-hidden="true">
+      <svg class="takeoff-jet-svg" viewBox="0 0 180 90" fill="none">
+        <defs>
+          <linearGradient id="contrailGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+            <stop offset="65%" stop-color="#BAE6FD" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.95"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 56 Q65 52 122 45" stroke="url(#contrailGrad)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M10 61 Q68 57 120 49" stroke="url(#contrailGrad)" stroke-width="2.2" stroke-linecap="round" opacity="0.65"/>
+        <g transform="translate(120,26) rotate(-7)">
+          <path d="M4 18 L48 16 C56 16 61 19 61 21 C61 23 56 26 48 26 L4 24 Z" fill="#FFFFFF"/>
+          <path d="M18 17 L8 2 L16 2 L32 17 Z" fill="#E0F2FE"/>
+          <path d="M22 25 L6 42 L15 42 L35 25 Z" fill="#BAE6FD"/>
+          <path d="M2 18 L0 8 L7 8 L13 18 Z" fill="#0284C7"/>
+          <path d="M51 17.8 C55 18 57 19.5 57.5 21 L51 20.5 Z" fill="#0B1F38"/>
+          <rect x="26" y="29" width="11" height="4.5" rx="2" fill="#0F766E"/>
+          <circle cx="44" cy="20.5" r="1.2" fill="#38BDF8"/>
+          <circle cx="39" cy="20.5" r="1.2" fill="#38BDF8"/>
+          <circle cx="34" cy="20.5" r="1.2" fill="#38BDF8"/>
+        </g>
+      </svg>
+    </div>
 
     <div class="splash-topbar">
       <div class="splash-loc-pill num">
         <span class="live-dot" aria-hidden="true"></span>
-        <span>LTIA • LONG THÀNH</span>
+        <span>LTIA • TP. ĐỒNG NAI</span>
         <strong id="splashClockDisplay">--:--</strong>
       </div>
       <div class="splash-langs" role="group" aria-label="Ngôn ngữ">
@@ -40,11 +65,48 @@
       </div>
     </div>
 
-    <div class="splash-card">
-      <div class="splash-kicker stagger-1" data-i18n="sp_kicker">CỬA NGÕ HÀNG KHÔNG QUỐC TẾ MỚI</div>
+    <div class="splash-card" id="splashParallaxCard">
+      <!-- Bespoke Modern 3D-Depth Brand Emblem -->
+      <div class="splash-emblem-wrap stagger-1" aria-hidden="true">
+        <span class="emblem-halo"></span>
+        <span class="emblem-halo h2"></span>
+        <svg class="aero-logo-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoBgGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#07203F"/>
+              <stop offset="52%" stop-color="#0284C7"/>
+              <stop offset="100%" stop-color="#0D9488"/>
+            </linearGradient>
+            <linearGradient id="logoWingGrad" x1="16" y1="54" x2="66" y2="18" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#BAE6FD"/>
+              <stop offset="50%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#E0F2FE"/>
+            </linearGradient>
+            <linearGradient id="logoArcGrad" x1="14" y1="56" x2="66" y2="34" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.35"/>
+              <stop offset="55%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#5EEAD4"/>
+            </linearGradient>
+            <filter id="logoPlaneShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#041830" flood-opacity="0.45"/>
+            </filter>
+          </defs>
+          <rect x="4" y="4" width="72" height="72" rx="22" fill="url(#logoBgGrad)"/>
+          <rect x="5" y="5" width="70" height="70" rx="21" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+          <path d="M12 58 Q40 42 68 54" stroke="rgba(186,230,253,0.28)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M14 55 Q34 33 65 31" stroke="url(#logoArcGrad)" stroke-width="3" stroke-linecap="round"/>
+          <g filter="url(#logoPlaneShadow)">
+            <path d="M16 48 L63 19 L49 52 L39.5 41.5 L26 48 L31.5 36.5 L16 48Z" fill="url(#logoWingGrad)"/>
+            <path d="M63 19 L39.5 41.5 L31.5 36.5 L63 19Z" fill="rgba(2,132,199,0.22)"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="splash-brand-label stagger-1">AeroTransit <span>DongNai</span></div>
+      <div class="splash-kicker stagger-2" data-i18n="sp_kicker">CỬA NGÕ HÀNG KHÔNG QUỐC TẾ MỚI</div>
       <h1 class="splash-title stagger-2">
         <span class="sp-greet" data-i18n="sp_greet">Chào mừng bạn đến với</span>
-        <span class="sp-place" data-i18n="sp_place">Sân bay Long Thành &amp; Đồng Nai</span>
+        <span class="sp-place" data-i18n="sp_place">Sân bay Long Thành &amp; Thành phố Đồng Nai</span>
       </h1>
       <p class="splash-sub stagger-3" data-i18n="sp_sub">Biến giờ chờ nối chuyến thành hành trình khám phá thiên nhiên, ẩm thực và di sản bản địa.</p>
 
@@ -59,6 +121,15 @@
         <span class="splash-jet-ico" data-icon="plane"></span>
       </button>
     </div>
+
+    <div class="splash-slide-nav" aria-label="Ảnh nền nổi bật">
+      <div class="slide-caption" id="splashSlideCaption">01 • Cảng Hàng không Quốc tế Long Thành</div>
+      <div class="slide-dots" role="tablist">
+        <button type="button" class="slide-dot active" data-slide="0" aria-label="Ảnh 1"><span></span></button>
+        <button type="button" class="slide-dot" data-slide="1" aria-label="Ảnh 2"><span></span></button>
+        <button type="button" class="slide-dot" data-slide="2" aria-label="Ảnh 3"><span></span></button>
+      </div>
+    </div>
   </div>
 
   <!-- MỘT thanh Header duy nhất, tích hợp đồng hồ thực tế & nút tùy chỉnh gọn -->
@@ -67,19 +138,33 @@
       <div class="brand-group">
         <a href="#top" class="brand" id="brandHomeLink">
           <div class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 23.5c4.5-9.5 11.2-14.5 21.5-16.5"/>
-              <path d="M17.2 11.2 26.5 6.8l-4 9-2.8-2.4-2.5-2.2Z" fill="currentColor" fill-opacity="0.24"/>
-              <path d="M5 26h22" stroke-opacity="0.5"/>
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hdrLogoGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#07203F"/>
+                  <stop offset="55%" stop-color="#0284C7"/>
+                  <stop offset="100%" stop-color="#0D9488"/>
+                </linearGradient>
+              </defs>
+              <rect width="80" height="80" rx="22" fill="url(#hdrLogoGrad)"/>
+              <path d="M14 56 Q34 34 65 31" stroke="#FBBF24" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M16 48 L63 19 L49 52 L39.5 41.5 L26 48 L31.5 36.5 L16 48Z" fill="#FFFFFF"/>
             </svg>
           </div>
-          <span class="brand-name">AeroTransit</span>
+          <div class="brand-text">
+            <span class="brand-name">AeroTransit</span>
+            <small class="brand-city">TP. Đồng Nai</small>
+          </div>
         </a>
         <div class="header-clock num" title="Giờ sân bay Long Thành (GMT+7)">
           <span class="live-dot" aria-hidden="true"></span>
           <span class="hc-code">LTIA</span>
           <strong id="liveClockDisplay">--:--</strong>
         </div>
+        <button type="button" class="active-rem-pill hidden num" id="activeReminderPill" title="Quản lý nhắc hẹn">
+          <span class="mini-svg" data-icon="bell"></span>
+          <span id="activeRemPillText">Nhắc --:--</span>
+        </button>
         <button type="button" class="replay-intro-btn" id="replayIntroBtn" title="Màn hình chào mừng" aria-label="Màn hình chào mừng">
           <span class="mini-svg" data-icon="plane"></span>
         </button>
@@ -153,28 +238,54 @@
     <section id="tab-planner" class="tab-panel active">
       <section class="hero-banner">
         <div class="hero-banner-bg" aria-hidden="true">
-          <svg class="hero-route-svg" viewBox="0 0 420 180" fill="none">
-            <path class="hero-arc" d="M30,145 Q210,10 385,115" stroke="rgba(255,255,255,0.42)" stroke-width="2" stroke-dasharray="7 8" />
-            <circle cx="30" cy="145" r="5" fill="#FDE68A" />
-            <circle cx="385" cy="115" r="5" fill="#5EEAD4" />
-            <text x="16" y="166" fill="rgba(255,255,255,0.88)" font-size="11" font-weight="700">LTIA</text>
-            <text x="332" y="140" fill="rgba(255,255,255,0.88)" font-size="11" font-weight="700">ĐỒNG NAI</text>
-            <g class="hero-plane-float" transform="translate(205, 58) rotate(-8)">
-              <path d="M-12,-4 L14,0 L-12,4 L-7,0 Z" fill="#FFFFFF" />
+          <svg class="hero-route-svg" viewBox="0 0 460 190" fill="none">
+            <defs>
+              <linearGradient id="heroTrailGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.25"/>
+                <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#5EEAD4" stop-opacity="0.45"/>
+              </linearGradient>
+            </defs>
+            <!-- Curved flight trajectory -->
+            <path class="hero-arc" d="M48,144 Q230,8 402,118" stroke="url(#heroTrailGrad)" stroke-width="2.4" stroke-dasharray="8 8" />
+            <!-- Airport origin pulsing marker -->
+            <circle class="node-pulse" cx="48" cy="144" r="14" stroke="#FDE68A" stroke-width="1.5" opacity="0.55"/>
+            <circle cx="48" cy="144" r="5.5" fill="#FDE68A"/>
+            <text x="20" y="172" fill="#FFFFFF" font-size="11.5" font-weight="700">LTIA (T1)</text>
+            <!-- Destination pulsing marker -->
+            <circle class="node-pulse p2" cx="402" cy="118" r="14" stroke="#5EEAD4" stroke-width="1.5" opacity="0.55"/>
+            <circle cx="402" cy="118" r="5.5" fill="#5EEAD4"/>
+            <text x="332" y="148" fill="#FFFFFF" font-size="11.5" font-weight="700">TP. ĐỒNG NAI</text>
+            <!-- Flight time pill badge -->
+            <rect x="176" y="122" width="108" height="24" rx="12" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.28)"/>
+            <text x="230" y="138" text-anchor="middle" fill="#FDE68A" font-size="10.5" font-weight="700">15 - 45 PHÚT</text>
+            <!-- Detailed commercial jetliner vector gliding on the arc -->
+            <g class="hero-plane-float">
+              <path d="M-26 3 Q-8 1 6 0" stroke="rgba(255,255,255,0.55)" stroke-width="3" stroke-linecap="round"/>
+              <path d="M-12 0 L28 -2 C36 -2 40 1 40 3 C40 5 36 8 28 8 L-12 6 Z" fill="#FFFFFF"/>
+              <path d="M3 -1 L-7 -18 L1 -18 L16 -1 Z" fill="#E0F2FE"/>
+              <path d="M6 7 L-8 24 L1 24 L19 7 Z" fill="#BAE6FD"/>
+              <path d="M-13 0 L-16 -10 L-9 -10 L-3 0 Z" fill="#FDE68A"/>
+              <path d="M31 -0.2 C35 0 37 1.4 37.5 3 L31 2.4 Z" fill="#0B1F38"/>
+              <rect x="10" y="11" width="10" height="4" rx="2" fill="#0D9488"/>
+              <circle cx="24" cy="2.5" r="1.2" fill="#0284C7"/>
+              <circle cx="19" cy="2.5" r="1.2" fill="#0284C7"/>
+              <circle cx="14" cy="2.5" r="1.2" fill="#0284C7"/>
+              <circle cx="9" cy="2.5" r="1.2" fill="#0284C7"/>
             </g>
           </svg>
         </div>
         <div class="hero-banner-content">
           <div class="hero-badge-pill">
             <span class="mini-svg" data-icon="plane"></span>
-            <span data-i18n="hero_badge">GATE T1 • LONG THÀNH • ĐỒNG NAI</span>
+            <span data-i18n="hero_badge">GATE T1 • LONG THÀNH • TP. ĐỒNG NAI</span>
           </div>
           <h1 data-i18n="hero_title">Biến giờ chờ bay thành chuyến đi ngắn đáng nhớ.</h1>
           <p data-i18n="hero_desc">Canh chuẩn giờ thực tế GMT+7, chỉ gợi ý điểm đang mở cửa và luôn giữ tối thiểu 60 phút dự phòng.</p>
-          <button type="button" class="hero-glass-cta" id="heroOpenLensBtn">
-            <span class="mini-svg" data-icon="lens"></span>
-            <span data-i18n="hero_lens_cta">Thử Ống kính Ẩm thực AI</span>
-          </button>
+          <div class="hero-info-pills">
+            <span class="hero-info-chip"><span class="live-dot"></span><span data-i18n="hi_1">Đồng bộ giờ thật GMT+7</span></span>
+            <span class="hero-info-chip"><span class="mini-svg" data-icon="shield"></span><span data-i18n="hi_2">Dự phòng an toàn tối thiểu 60p</span></span>
+          </div>
         </div>
       </section>
 
@@ -253,10 +364,14 @@
             </div>
           </div>
 
-          <!-- Tóm tắt cấu hình & Nút mở tùy chỉnh nâng cao (ẩn mặc định để đỡ rối) -->
+          <!-- Tóm tắt cấu hình & Nút Tùy chỉnh chi tiết nổi bật (Ảnh 2) -->
           <div class="advanced-bar">
             <span class="adv-summary num" id="advSummaryText">Giờ thật • Quốc tế • Ra ngoài • Cân bằng</span>
-            <button type="button" class="adv-toggle-btn" id="toggleAdvBtn" aria-expanded="false" data-i18n="btn_adv">Tùy chỉnh chi tiết</button>
+            <button type="button" class="adv-toggle-btn" id="toggleAdvBtn" aria-expanded="false">
+              <span class="mini-svg" data-icon="sliders"></span>
+              <span data-i18n="btn_adv">Tùy chỉnh chi tiết</span>
+              <span class="adv-chevron" aria-hidden="true">&#9662;</span>
+            </button>
           </div>
 
           <div class="advanced-drawer hidden" id="advancedDrawer">
@@ -324,7 +439,10 @@
               <div class="bp-bar" id="budgetBar"></div>
               <div class="bp-legend num" id="budgetLegend"></div>
               <div class="bp-actions hidden" id="safeCtaWrap">
-                <button type="button" class="bp-white-btn" id="jumpToLensBtn" data-i18n="btn_go_lens">Mở Ống kính Ẩm thực AI</button>
+                <button type="button" class="bp-white-btn" id="safeRemindBtn">
+                  <span class="mini-svg" data-icon="bell"></span>
+                  <span data-i18n="btn_set_rem">Đặt nhắc giờ ra cửa bay</span>
+                </button>
                 <button type="button" class="bp-ghost-white-btn" id="jumpToOcopBtn" data-i18n="btn_go_ocop">Xem Quầy OCOP T1</button>
               </div>
             </div>
@@ -335,6 +453,10 @@
                 <span><b data-i18n="lbl_arr">Bắt đầu</b>: <i id="arrTimeEcho">--:--</i></span>
                 <span><b data-i18n="lbl_next">Cất cánh</b>: <i id="nextFlightClock">--:--</i></span>
               </div>
+              <button type="button" class="stub-remind-btn" id="openReminderBtn">
+                <span class="mini-svg" data-icon="bell"></span>
+                <span data-i18n="btn_remind_short">Đặt nhắc hẹn</span>
+              </button>
             </div>
           </div>
 
@@ -422,24 +544,16 @@
             <small data-i18n="v_upload_sub">AI dịch 4 ngôn ngữ, kiểm tra dị ứng và tạo thẻ gọi món</small>
           </label>
 
-          <div class="privacy-chip">
-            <span class="mini-svg" data-icon="shield"></span>
-            <span data-i18n="v_privacy_short">Tự động xóa GPS • Không lưu ảnh lên máy chủ</span>
-          </div>
-
           <button type="button" class="demo-menu-btn" id="tryMenuDemoBtn">
             <span class="mini-svg" data-icon="lens"></span>
-            <span data-i18n="btn_try_menu">Thử quét mẫu Thực đơn quán Đồng Nai</span>
+            <span data-i18n="btn_try_menu">Thử quét mẫu Thực đơn quán TP. Đồng Nai</span>
           </button>
 
           <div class="upload-preview hidden" id="imagePreviewWrap">
             <div class="scan-frame" id="scanFrame">
               <img id="imagePreview" alt="Ảnh tải lên" />
+              <button type="button" class="clear-upload-float" id="clearUploadBtn" data-i18n="btn_clear_img">Đổi ảnh</button>
               <div class="scan-laser" aria-hidden="true"></div>
-            </div>
-            <div class="upload-privacy-row">
-              <span class="privacy-meta num" id="uploadPrivacyMeta">Đã xóa GPS/EXIF trên máy</span>
-              <button type="button" class="clear-upload-btn" id="clearUploadBtn" data-i18n="btn_clear_img">Xóa ảnh tạm</button>
             </div>
             <button type="button" class="primary-cta" id="analyzeUploadBtn" data-i18n="v_analyze">Phân tích ảnh bằng AI</button>
           </div>
@@ -457,7 +571,16 @@
 
         <article class="card guide-card" id="visionResultCard">
           <div class="guide-photo-wrap" id="guideBanner"></div>
-          <div class="guide-body">
+
+          <!-- Thông báo gọn gàng khi người dùng tải ảnh không liên quan (Ảnh 5) -->
+          <div class="irrelevant-notice hidden" id="visionIrrelevantBox">
+            <div class="irr-ico" data-icon="lens"></div>
+            <h3 data-i18n="irr_title">Ảnh chưa đúng chủ đề ẩm thực &amp; du lịch</h3>
+            <p id="visionIrrelevantText"></p>
+            <label for="visionFileInput" class="spot-btn-ask irr-btn" data-i18n="irr_retry">Chọn ảnh món ăn hoặc thực đơn khác</label>
+          </div>
+
+          <div class="guide-body" id="visionRelevantBody">
             <div class="guide-title-row">
               <div>
                 <span class="soft-chip" id="visionResCat"></span>
@@ -662,7 +785,11 @@
         <button type="button" class="spot-btn-ask modal-act-btn" id="downloadPassBtn" data-i18n="btn_dl_pass">Tải Phiếu nhận hàng (.PNG)</button>
         <button type="button" class="cancel-order-btn modal-act-btn" id="cancelOrderBtn" data-i18n="btn_cancel_order">Hủy đơn giữ miễn phí</button>
       </div>
-      <button type="button" class="primary-cta" id="doneOrderModalBtn" style="margin-top:0.55rem" data-i18n="m_done">Hoàn tất</button>
+      <button type="button" class="order-rem-link" id="orderRemindBtn">
+        <span class="mini-svg" data-icon="bell"></span>
+        <span data-i18n="btn_rem_pickup">Đặt nhắc hẹn trước giờ nhận quà</span>
+      </button>
+      <button type="button" class="primary-cta" id="doneOrderModalBtn" style="margin-top:0.45rem" data-i18n="m_done">Hoàn tất</button>
     </div>
   </div>
 
@@ -747,9 +874,73 @@
     </div>
   </div>
 
+  <!-- Modal Đặt Nhắc Hẹn Chuyến Bay / Quay Về Sân Bay (Thiết bị + Email không cần đăng nhập) -->
+  <div class="modal-backdrop hidden" id="reminderModal">
+    <div class="modal-pass modal-reminder" role="dialog" aria-modal="true" aria-labelledby="remModalTitle">
+      <button type="button" class="modal-close" id="closeRemModalBtn" aria-label="Đóng">&times;</button>
+      <div class="rem-head">
+        <div class="rem-bell-ico" data-icon="bell"></div>
+        <div>
+          <h3 id="remModalTitle" data-i18n="rem_title">Đặt nhắc hẹn thông minh</h3>
+          <p id="remSubtitle" data-i18n="rem_sub">Không cần đăng nhập: nhắc thẳng trên thiết bị hoặc qua Email.</p>
+        </div>
+      </div>
+
+      <div class="rem-time-summary">
+        <div>
+          <small data-i18n="rem_target_lbl">Mốc giờ chính</small>
+          <strong class="num" id="remTargetDisplay">21:00</strong>
+        </div>
+        <span class="rem-arrow">&rarr;</span>
+        <div>
+          <small data-i18n="rem_fire_lbl">Giờ báo nhắc</small>
+          <strong class="num rem-fire" id="remFireDisplay">20:45</strong>
+        </div>
+      </div>
+
+      <div class="rem-lead-row" id="remLeadRow">
+        <button type="button" class="lead-chip active" data-lead="15" data-i18n="lead_15">Trước 15 phút</button>
+        <button type="button" class="lead-chip" data-lead="30" data-i18n="lead_30">Trước 30 phút</button>
+        <button type="button" class="lead-chip" data-lead="0" data-i18n="lead_0">Đúng giờ</button>
+      </div>
+
+      <!-- Cách 1: Nhắc trực tiếp trên thiết bị -->
+      <div class="rem-block">
+        <div class="rem-block-title" data-i18n="rem_dev_title">Nhắc trực tiếp trên thiết bị này</div>
+        <button type="button" class="primary-cta" id="activateDeviceAlarmBtn">
+          <span class="mini-svg" data-icon="bell"></span>
+          <span data-i18n="btn_dev_alarm">Bật chuông &amp; thông báo trên thiết bị</span>
+        </button>
+        <div class="rem-mini-actions">
+          <button type="button" class="detail-link-btn" id="testChimeBtn" data-i18n="btn_test_chime">Nghe thử chuông sân bay</button>
+          <button type="button" class="detail-link-btn" id="downloadIcsAlarmBtn" data-i18n="btn_ics">Thêm vào Lịch máy (.ICS)</button>
+        </div>
+        <div class="rem-device-status hidden" id="remDeviceStatus"></div>
+      </div>
+
+      <!-- Cách 2: Gửi nhắc hẹn qua Email (Không cần đăng nhập) -->
+      <form class="rem-block" id="emailReminderForm">
+        <div class="rem-block-title" data-i18n="rem_email_title">Gửi nhắc hẹn qua Email (Tùy chọn)</div>
+        <div class="two-col rem-email-inputs">
+          <input type="email" id="remEmailInput" data-i18n-placeholder="rem_email_ph" placeholder="Email của bạn..." required />
+          <input type="text" id="remFlightInput" value="VN128" placeholder="Mã bay" />
+        </div>
+        <button type="submit" class="spot-btn-ask rem-email-btn" id="submitEmailRemBtn" data-i18n="btn_email_rem">Đặt nhắc hẹn qua Email</button>
+        <div class="rem-email-ok hidden" id="remEmailResult"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Thông Báo Nhắc Hẹn Trong Web -->
+  <div class="aero-toast hidden" id="aeroToast" role="status" aria-live="polite">
+    <span class="mini-svg" data-icon="bell"></span>
+    <span id="aeroToastText"></span>
+    <button type="button" id="aeroToastClose" aria-label="Đóng">&times;</button>
+  </div>
+
   <footer class="footer">
     <div class="container footer-inner">
-      <span><strong>AeroTransit DongNai AI</strong> • Team AEROTRANSIT</span>
+      <span><strong>AeroTransit DongNai AI</strong> • Team AEROTRANSIT • TP. Đồng Nai</span>
       <span data-i18n="footer_school">Đại học Công nghệ Đồng Nai (DNTU)</span>
     </div>
   </footer>

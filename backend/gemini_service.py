@@ -172,10 +172,10 @@ def _offline_story(plan: Dict[str, Any], language: str) -> str:
 
     if plan["mode"] == "IN_TERMINAL_SAFE":
         copy = {
-            "vi": f"Tính từ {b['arrival_time']} đến chuyến bay lúc {b['next_flight_time']}, nghỉ ngơi tại nhà ga là phương án an toàn nhất. Bạn có thể mở Ống kính AI dịch thực đơn/khám phá văn hóa hoặc đặt giữ trước quà OCOP nhận nhanh tại Ki-ốt T1.",
-            "en": f"From {b['arrival_time']} to your {b['next_flight_time']} flight, unwinding in Terminal 1 is safest. Explore AI Lens or reserve OCOP gifts at our T1 kiosks.",
-            "ko": f"{b['arrival_time']}부터 {b['next_flight_time']}까지는 T1 터미널 내 휴식이 가장 안전합니다.",
-            "ja": f"{b['arrival_time']}から{b['next_flight_time']}まではT1ターミナル内での滞在が最も安心です。",
+            "vi": f"Tính từ {b['arrival_time']} đến chuyến bay lúc {b['next_flight_time']}, nghỉ ngơi tại Nhà ga T1 là phương án an toàn nhất. Bạn có thể đặt giữ trước quà đặc sản tại Ki-ốt OCOP T1 và bật nhắc giờ ra cửa khởi hành ngay trên web.",
+            "en": f"From {b['arrival_time']} to your {b['next_flight_time']} flight, relaxing in Terminal 1 is safest. Pre-reserve gifts at T1 OCOP kiosks and set a boarding gate reminder.",
+            "ko": f"{b['arrival_time']}부터 {b['next_flight_time']}까지는 T1 터미널 내 휴식이 가장 안전합니다. OCOP 픽업과 탑승 알림을 활용해 보세요.",
+            "ja": f"{b['arrival_time']}から{b['next_flight_time']}まではT1ターミナル内での休憩が最も安心です。OCOP取り置きや搭乗リマインダーをご利用ください。",
         }
         return copy.get(language, copy["vi"])
 
@@ -247,6 +247,7 @@ async def analyze_culture_image(
             "pronounce_text": m["pronounce_text"],
             "near_spot_id": m["near_spot_id"],
             "mode": "menu",
+            "is_relevant": True,
             "ai_live": False,
         }
 
@@ -265,6 +266,7 @@ async def analyze_culture_image(
             "pronounce_text": sample.get("pronounce_text", tr["title"]),
             "near_spot_id": sample.get("near_spot_id", ""),
             "mode": mode,
+            "is_relevant": True,
         }
 
     if image_base64:
@@ -289,26 +291,44 @@ async def analyze_culture_image(
             )
 
         prompt = (
-            f"{role_inst}\n"
+            f"STEP 1: Check whether this image actually shows food, drink, fruit/produce, a restaurant menu/price board, pottery/handicrafts/souvenirs, or a cultural/tourist landmark/place. "
+            f"If NOT (for example: video games, anime/game UI screenshots, memes, code/app screens, selfies, or unrelated objects), respond strictly as raw JSON: "
+            f'{{"is_relevant": false, "notice": "<1 short polite sentence in {lang_names.get(lang, "Vietnamese")} saying this image is not food, menu, or travel heritage and inviting them to pick another photo>"}} and omit other fields.\n'
+            f"STEP 2: If it IS relevant, follow this role:\n{role_inst}\n"
             f"Never use em-dash characters or markdown. Respond strictly as raw JSON in {lang_names.get(lang, 'Vietnamese')} with keys: "
-            f'"title", "category_label", "story" (2 to 3 crisp sentences), "eating_tip" (1 concise tip), '
-            f'"allergens" (string array), "suitability" (array of 2 short tags), "staff_card_vi" (1 polite Vietnamese sentence for restaurant/shop staff).'
+            f'"is_relevant": true, "title", "category_label", "story" (2 crisp sentences), "eating_tip" (1 concise tip), '
+            f'"allergens" (string array), "suitability" (array of 2 short tags).'
         )
         raw, model_used = await _call_gemini(
             [{"text": prompt}, {"inline_data": {"mime_type": mime_type, "data": clean_b64}}],
-            max_tokens=1100,
+            max_tokens=950,
         )
         if raw:
             try:
                 parsed = json.loads(raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip())
+                title_chk = str(parsed.get("title", "")).strip().lower()
+                if parsed.get("is_relevant") is False or title_chk in ("không áp dụng", "not applicable", "n/a", ""):
+                    fallback_notice = {
+                        "vi": "Ảnh này không phải món ăn, thực đơn hay điểm tham quan du lịch. Bạn hãy chọn ảnh khác nhé!",
+                        "en": "This photo does not appear to be food, a menu, or a travel landmark. Please try another photo.",
+                        "ko": "이 사진은 음식, 메뉴판 또는 관광 명소가 아닙니다. 다른 사진을 선택해 주세요.",
+                        "ja": "この写真は料理・メニュー・観光名所ではないようです。別の写真をお選びください。",
+                    }.get(lang, "Ảnh này không phải món ăn, thực đơn hay điểm tham quan du lịch.")
+                    return {
+                        "is_relevant": False,
+                        "notice": _clean_text(str(parsed.get("notice") or fallback_notice)),
+                        "mode": mode,
+                        "ai_live": bool(model_used),
+                        "ai_model": model_used,
+                    }
                 return {
+                    "is_relevant": True,
                     "title": _clean_text(str(parsed.get("title", ""))),
                     "category_label": _clean_text(str(parsed.get("category_label", ""))),
                     "story": _clean_text(str(parsed.get("story", ""))),
                     "eating_tip": _clean_text(str(parsed.get("eating_tip", ""))),
                     "allergens": [_clean_text(str(a)) for a in (parsed.get("allergens") or [])],
                     "suitability": [_clean_text(str(s)) for s in (parsed.get("suitability") or [])],
-                    "staff_card_vi": _clean_text(str(parsed.get("staff_card_vi", "Cho tôi hỏi giá món này trước khi gọi nhé. Cảm ơn!"))),
                     "pronounce_text": _clean_text(str(parsed.get("title", ""))),
                     "mode": mode,
                     "ai_live": bool(model_used),
@@ -331,6 +351,7 @@ async def analyze_culture_image(
         "pronounce_text": fb.get("pronounce_text", tr["title"]),
         "near_spot_id": fb.get("near_spot_id", ""),
         "mode": mode,
+        "is_relevant": True,
     }
 
 

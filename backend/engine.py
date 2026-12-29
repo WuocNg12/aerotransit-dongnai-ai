@@ -75,8 +75,8 @@ def _format_hours_label(spot: Dict[str, Any], lang: str) -> str:
 def _timeline_copy(lang: str) -> Dict[str, str]:
     copies = {
         "vi": {
-            "in_1_t": "Thư giãn và khám phá văn hóa Đồng Nai tại sảnh",
-            "in_1_d": "Mở mục Ống kính Ẩm thực AI để đọc câu chuyện món ăn, làng nghề bằng 4 ngôn ngữ.",
+            "in_1_t": "Nghỉ ngơi thư giãn tại sảnh chờ và khu ẩm thực Nhà ga T1",
+            "in_1_d": "Thưởng thức cà phê, ngắm đường băng hoặc bật chuông nhắc giờ ra cửa khởi hành ngay trên web.",
             "in_2_t": "Đặt giữ quà OCOP nhận nhanh tại Ki-ốt Nhà ga T1",
             "in_2_d": "Bưởi Tân Triều, hạt điều rang muối, gốm Biên Hòa mini lưu kho sẵn trong T1, bọc túi an ninh STEBs trong 5 đến 8 phút (tự khóa đơn trước giờ bay 45 phút).",
             "in_3_t": "Có mặt tại cửa ra máy bay",
@@ -89,7 +89,7 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "r_go_d": "Khoảng {km} km ({m} phút đi xe, đã tính dự phòng giao thông).",
             "r_visit_t": "Trải nghiệm: {name}",
             "r_hop_t": "Chuyển sang {name}",
-            "r_hop_d": "Chặng nối ngắn trong khu vực Đồng Nai ({m} phút đi xe).",
+            "r_hop_d": "Chặng nối ngắn trong khu vực TP. Đồng Nai ({m} phút đi xe).",
             "r_ret_time": "{t} (Khởi hành về)",
             "r_ret_t": "Lên xe quay về Sân bay Long Thành",
             "r_ret_d": "Về tới sân bay khoảng {t}, còn trọn vẹn thời gian làm thủ tục.",
@@ -101,8 +101,8 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_closed": "Theo khung giờ thực tế hiện tại, các điểm tham quan ngoài trời phù hợp đã đóng cửa nên ở lại nhà ga hoặc ghé quán ăn gần sân bay là an toàn nhất.",
         },
         "en": {
-            "in_1_t": "Unwind with Dong Nai stories inside the terminal",
-            "in_1_d": "Open AI Lens to explore local dishes and ceramics in 4 languages.",
+            "in_1_t": "Relax at Terminal 1 lounge and dining hall",
+            "in_1_d": "Enjoy coffee, watch the runway, or set a boarding-gate reminder right on this page.",
             "in_2_t": "Reserve OCOP gifts at Terminal 1 Click & Collect Kiosk",
             "in_2_d": "In-terminal stock sealed in STEBs security bags within 5 to 8 minutes. Auto-locks 45 minutes before departure with 100% free cancellation.",
             "in_3_t": "Arrive comfortably at your boarding gate",
@@ -127,8 +127,8 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_closed": "Based on the current real clock, matching outdoor attractions are closed, so unwinding inside the terminal is the safest choice.",
         },
         "ko": {
-            "in_1_t": "터미널에서 동나이 문화 스토리 즐기기",
-            "in_1_d": "AI 렌즈로 현지 음식과 도자기 이야기를 4개 국어로 만나보세요.",
+            "in_1_t": "T1 라운지 및 식음료 구역에서 편안히 휴식하기",
+            "in_1_d": "커피를 즐기거나 탑승구 이동 알림을 설정하고 여유롭게 대기하세요.",
             "in_2_t": "T1 터미널 OCOP 키오스크 사전 예약 및 빠른 수령",
             "in_2_d": "터미널 내 재고를 5~8분 내 STEBs 보안 봉투로 포장해 드립니다. 출발 45분 전 자동 마감, 변경 시 무료 취소.",
             "in_3_t": "여유롭게 탑승구 도착하기",
@@ -153,8 +153,8 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_closed": "현재 시각 기준 야외 명소 운영이 종료되어 터미널 내 휴식이 가장 안전합니다.",
         },
         "ja": {
-            "in_1_t": "ターミナル内でドンナイ文化ストーリーを満喫",
-            "in_1_d": "AIレンズで郷土料理や陶器の物語を4言語で閲覧できます。",
+            "in_1_t": "T1ラウンジ・飲食エリアでゆっくり休憩",
+            "in_1_d": "コーヒーを楽しんだり、搭乗ゲートへの移動リマインダーを設定できます。",
             "in_2_t": "T1ターミナル OCOPキオスク事前取り置き受取",
             "in_2_d": "ターミナル内在庫を5〜8分でSTEBs保安袋に封入します。出発45分前に自動締切、変更時は無料キャンセル。",
             "in_3_t": "ゆとりを持って搭乗ゲートに到着",
