@@ -44,6 +44,8 @@ app = FastAPI(
 
 _TTS_CACHE: Dict[str, bytes] = {}
 _TTS_MAX_CACHE = 64
+_ROUTE_CACHE: Dict[str, Dict[str, Any]] = {}
+_ROUTE_MAX_CACHE = 256
 
 VIETQR_BANK_INFO = {
     "bank_name": "Vietcombank",
@@ -122,6 +124,10 @@ class ReminderRequest(BaseModel):
     language: str = Field(default="vi")
 
 
+class RouteRequest(BaseModel):
+    points: List[List[float]] = Field(..., min_length=2, max_length=10)
+
+
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
@@ -187,6 +193,70 @@ async def text_to_speech(text: str, lang: str = "vi"):
 @app.get("/api/catalog")
 async def get_catalog():
     return load_catalog()
+
+
+@app.post("/api/route")
+async def get_road_route(req: RouteRequest):
+    clean_pts: List[List[float]] = []
+    for pt in req.points:
+        if not isinstance(pt, list) or len(pt) < 2:
+            raise HTTPException(status_code=400, detail="Tọa độ không hợp lệ.")
+        lat, lng = float(pt[0]), float(pt[1])
+        if not (-90.0 <= lat <= 90.0 and -180.0 <= lng <= 180.0):
+            raise HTTPException(status_code=400, detail="Tọa độ nằm ngoài phạm vi hợp lệ.")
+        clean_pts.append([lat, lng])
+
+    cache_key = "|".join(f"{lat:.4f},{lng:.4f}" for lat, lng in clean_pts)
+    cached = _ROUTE_CACHE.get(cache_key)
+    if cached:
+        return cached
+
+    coord_str = ";".join(f"{lng:.5f},{lat:.5f}" for lat, lng in clean_pts)
+    osrm_url = f"https://router.project-osrm.org/route/v1/driving/{coord_str}?overview=full&geometries=geojson"
+    client_kwargs: Dict[str, Any] = {"timeout": 6.5, "follow_redirects": True}
+    if sys.platform == "win32":
+        client_kwargs["transport"] = httpx.AsyncHTTPTransport(local_address="0.0.0.0")
+
+    empty_resp: Dict[str, Any] = {
+        "ok": False,
+        "coordinates": [],
+        "distance_km": None,
+        "duration_minutes": None,
+        "legs": [],
+    }
+    try:
+        async with httpx.AsyncClient(**client_kwargs) as client:
+            resp = await client.get(osrm_url, headers={"User-Agent": "AeroTransitDongNai/1.0"})
+        if resp.status_code != 200:
+            return empty_resp
+        data = resp.json()
+        routes = data.get("routes") or []
+        if data.get("code") != "Ok" or not routes:
+            return empty_resp
+        rt = routes[0]
+        raw_coords = (rt.get("geometry") or {}).get("coordinates") or []
+        latlngs = [[round(float(c[1]), 5), round(float(c[0]), 5)] for c in raw_coords if len(c) >= 2]
+        legs_out = [
+            {
+                "distance_km": round(float(lg.get("distance", 0.0)) / 1000.0, 1),
+                "duration_minutes": max(1, round(float(lg.get("duration", 0.0)) / 60.0)),
+            }
+            for lg in (rt.get("legs") or [])
+        ]
+        result: Dict[str, Any] = {
+            "ok": len(latlngs) >= 2,
+            "coordinates": latlngs,
+            "distance_km": round(float(rt.get("distance", 0.0)) / 1000.0, 1),
+            "duration_minutes": max(1, round(float(rt.get("duration", 0.0)) / 60.0)),
+            "legs": legs_out,
+        }
+        if result["ok"]:
+            if len(_ROUTE_CACHE) >= _ROUTE_MAX_CACHE:
+                _ROUTE_CACHE.pop(next(iter(_ROUTE_CACHE)))
+            _ROUTE_CACHE[cache_key] = result
+        return result
+    except Exception:
+        return empty_resp
 
 
 @app.post("/api/plan")

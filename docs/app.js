@@ -179,19 +179,26 @@ const I18N = {
     btn_go_ocop: "Xem Quầy OCOP T1",
     stub_safe: "Ra cửa bay trước",
     stub_go: "Có mặt lại T1",
-    map_title: "Bản đồ lộ trình TP. Đồng Nai",
-    map_sub: "Dữ liệu Google Maps • Highlight điểm đã phân tích",
+    map_title: "Bản đồ lộ trình đường bộ",
+    map_open_btn: "Xem bản đồ",
+    map_close_btn: "Thu gọn",
+    map_loading_route: "Đang tính tuyến đường bộ thực tế...",
+    map_road_summary_tpl: "{n} điểm dừng • ~{km} km đường bộ ({m} phút đi xe)",
+    map_est_summary_tpl: "{n} điểm dừng • Mở để xem bản đồ lộ trình",
+    map_fit_btn: "Căn toàn lộ trình",
     map_locate: "Định vị của tôi",
     map_locating: "Đang định vị...",
-    map_scope_route: "Lộ trình gợi ý",
-    map_scope_all: "Tất cả 21 điểm",
     map_layer_sat: "Vệ tinh",
     map_layer_road: "Bản đồ",
-    map_open_gmaps: "Mở Google Maps",
-    map_fallback: "Bản đồ trực tuyến đang tạm bận. Bấm Mở Google Maps ở trên để xem lộ trình.",
-    map_user_dist_tpl: "Vị trí của bạn: cách Nhà ga T1 ~{a} km • cách điểm đầu tiên ~{b} km",
-    map_user_ltia_only: "Vị trí của bạn: cách Nhà ga T1 ~{a} km",
-    map_geo_denied: "Bạn chưa cấp quyền vị trí trên trình duyệt. Hãy bật định vị để xem khoảng cách từ chỗ bạn.",
+    map_open_gmaps: "Chỉ đường Google Maps",
+    map_fallback: "Bản đồ trực tuyến đang tạm bận. Bấm Chỉ đường Google Maps ở trên để xem lộ trình.",
+    map_user_road_tpl: "Từ vị trí của bạn: ~{b} km đường bộ (~{bm}p) tới điểm số 1 • ~{a} km tới Nhà ga T1",
+    map_user_ltia_only: "Từ vị trí của bạn: ~{a} km đường bộ (~{am}p) tới Nhà ga T1",
+    map_user_est_tpl: "Từ vị trí của bạn: ~{a} km tới Nhà ga T1 • ~{b} km tới điểm số 1",
+    map_view_user: "Xem từ vị trí của tôi",
+    map_view_route: "Chỉ xem lộ trình",
+    map_clear_user: "Tắt định vị",
+    map_geo_denied: "Bạn chưa cấp quyền vị trí trên trình duyệt. Hãy bật định vị để xem đường đi từ chỗ bạn.",
     map_geo_unavail: "Trình duyệt hoặc thiết bị hiện chưa hỗ trợ định vị GPS.",
     btn_remove_spot: "Bỏ điểm này",
     removed_count_tpl: "Đã bỏ {n} điểm",
@@ -439,18 +446,25 @@ const I18N = {
     btn_go_ocop: "Visit T1 OCOP Kiosk",
     stub_safe: "Be at gate by",
     stub_go: "Back at T1",
-    map_title: "Dong Nai Route Map",
-    map_sub: "Google Maps data • Highlighted analyzed stops",
+    map_title: "Driving Route Map",
+    map_open_btn: "View map",
+    map_close_btn: "Collapse",
+    map_loading_route: "Calculating real road route...",
+    map_road_summary_tpl: "{n} stops • ~{km} km driving ({m} min drive)",
+    map_est_summary_tpl: "{n} stops • Tap to view road route map",
+    map_fit_btn: "Fit full route",
     map_locate: "My location",
     map_locating: "Locating...",
-    map_scope_route: "Suggested route",
-    map_scope_all: "All 21 spots",
     map_layer_sat: "Satellite",
     map_layer_road: "Map",
-    map_open_gmaps: "Open Google Maps",
-    map_fallback: "Map tiles are temporarily unavailable. Use Open Google Maps above for directions.",
-    map_user_dist_tpl: "Your location: ~{a} km from Terminal 1 • ~{b} km from Stop 1",
-    map_user_ltia_only: "Your location: ~{a} km from Terminal 1",
+    map_open_gmaps: "Google Maps Directions",
+    map_fallback: "Map tiles are temporarily unavailable. Use Google Maps Directions above.",
+    map_user_road_tpl: "From you: ~{b} km drive (~{bm}m) to Stop 1 • ~{a} km to Terminal 1",
+    map_user_ltia_only: "From you: ~{a} km drive (~{am}m) to Terminal 1",
+    map_user_est_tpl: "From you: ~{a} km to Terminal 1 • ~{b} km to Stop 1",
+    map_view_user: "Include my location",
+    map_view_route: "Route only",
+    map_clear_user: "Clear location",
     map_geo_denied: "Location permission was denied. Enable it in browser settings to locate yourself.",
     map_geo_unavail: "GPS geolocation is not available on this device.",
     btn_remove_spot: "Remove",
@@ -685,18 +699,25 @@ const I18N = {
     btn_go_ocop: "T1 OCOP 보기",
     stub_safe: "탑승구 권장",
     stub_go: "T1 복귀",
-    map_title: "동나이 경로 지도",
-    map_sub: "Google Maps 데이터 • 분석된 추천 코스 표시",
+    map_title: "도로 경로 지도",
+    map_open_btn: "지도 보기",
+    map_close_btn: "접기",
+    map_loading_route: "실제 도로 경로 계산 중...",
+    map_road_summary_tpl: "{n}곳 경유 • 도로 약 {km} km ({m}분 소요)",
+    map_est_summary_tpl: "{n}곳 경유 • 눌러서 도로 지도 보기",
+    map_fit_btn: "전체 경로",
     map_locate: "내 위치",
     map_locating: "확인 중...",
-    map_scope_route: "추천 경로",
-    map_scope_all: "전체 21곳",
     map_layer_sat: "위성",
     map_layer_road: "지도",
-    map_open_gmaps: "Google 지도",
-    map_fallback: "지도를 불러올 수 없습니다. 위 Google 지도 버튼을 눌러 경로를 확인하세요.",
-    map_user_dist_tpl: "내 위치: T1 터미널 약 {a} km • 첫 명소 약 {b} km",
-    map_user_ltia_only: "내 위치: T1 터미널 약 {a} km",
+    map_open_gmaps: "Google 지도 길찾기",
+    map_fallback: "지도를 불러올 수 없습니다. 위 Google 지도 길찾기 버튼을 눌러 경로를 확인하세요.",
+    map_user_road_tpl: "내 위치에서: 첫 명소 도로 약 {b} km (~{bm}분) • T1 약 {a} km",
+    map_user_ltia_only: "내 위치에서: T1 터미널 도로 약 {a} km (~{am}분)",
+    map_user_est_tpl: "내 위치에서: T1 약 {a} km • 첫 명소 약 {b} km",
+    map_view_user: "내 위치 포함",
+    map_view_route: "코스만 보기",
+    map_clear_user: "위치 해제",
     map_geo_denied: "위치 권한이 거부되었습니다. 브라우저 설정에서 허용해 주세요.",
     map_geo_unavail: "이 기기에서 GPS 위치 확인을 지원하지 않습니다.",
     btn_remove_spot: "제외",
@@ -907,18 +928,25 @@ const I18N = {
     btn_go_ocop: "T1 OCOPを見る",
     stub_safe: "ゲート集合",
     stub_go: "T1帰着",
-    map_title: "ドンナイ経路マップ",
-    map_sub: "Google Mapsデータ • おすすめ経由地を表示",
+    map_title: "道路ルートマップ",
+    map_open_btn: "地図を見る",
+    map_close_btn: "閉じる",
+    map_loading_route: "実際の道路ルートを計算中...",
+    map_road_summary_tpl: "{n}スポット • 道路約{km} km（車約{m}分）",
+    map_est_summary_tpl: "{n}スポット • タップして道路マップ表示",
+    map_fit_btn: "全体表示",
     map_locate: "現在地",
     map_locating: "取得中...",
-    map_scope_route: "おすすめ経路",
-    map_scope_all: "全21スポット",
     map_layer_sat: "航空写真",
     map_layer_road: "地図",
-    map_open_gmaps: "Googleマップ",
-    map_fallback: "地図を読み込めません。上のGoogleマップボタンから経路をご確認ください。",
-    map_user_dist_tpl: "現在地: T1まで約{a} km • 最初の地点まで約{b} km",
-    map_user_ltia_only: "現在地: T1まで約{a} km",
+    map_open_gmaps: "Googleマップ経路",
+    map_fallback: "地図を読み込めません。上のGoogleマップ経路ボタンからご確認ください。",
+    map_user_road_tpl: "現在地から: 最初の地点 約{b} km（約{bm}分） • T1 約{a} km",
+    map_user_ltia_only: "現在地から: T1まで約{a} km（約{am}分）",
+    map_user_est_tpl: "現在地から: T1まで約{a} km • 最初の地点 約{b} km",
+    map_view_user: "現在地を表示",
+    map_view_route: "ルートのみ",
+    map_clear_user: "位置オフ",
     map_geo_denied: "位置情報の許可がオフになっています。",
     map_geo_unavail: "この端末では位置情報を利用できません。",
     btn_remove_spot: "外す",
@@ -1116,11 +1144,18 @@ const state = {
   map: null,
   mapTileLayer: null,
   mapRouteLayer: null,
+  mapReturnLayer: null,
   mapMarkerLayer: null,
   mapUserLayer: null,
   mapSpotMarkers: {},
-  mapShowAll: false,
   mapSatellite: false,
+  mapOpen: false,
+  mapUserToggled: false,
+  mapFocusMode: "route",
+  mapRouteReqId: 0,
+  routeCache: new Map(),
+  lastRoadBoundsPts: [],
+  lastUserBoundsPts: [],
   userCoords: null,
 };
 
@@ -1455,6 +1490,7 @@ function applyStaticI18n() {
   document.getElementById("prefLangTag").textContent = state.lang.toUpperCase();
   syncToggleInterestsBtn();
   syncExploreToggleLabel();
+  syncAeroMapToggleLabel();
   updateAdvSummary();
   updateCutoffGuard();
 }
@@ -1694,16 +1730,26 @@ function bindEvents() {
   document.getElementById("restoreEmptyBtn")?.addEventListener("click", restoreOriginalPlan);
   document.getElementById("swapSpotsBtn")?.addEventListener("click", swapSuggestedSpots);
   document.getElementById("swapEmptyBtn")?.addEventListener("click", swapSuggestedSpots);
-  document.getElementById("mapLocateBtn")?.addEventListener("click", locateCustomerOnMap);
-  document.getElementById("mapScopeBtn")?.addEventListener("click", () => {
-    state.mapShowAll = !state.mapShowAll;
-    const btn = document.getElementById("mapScopeBtn");
-    if (btn) {
-      btn.classList.toggle("active", state.mapShowAll);
-      btn.textContent = state.mapShowAll ? t("map_scope_all") : t("map_scope_route");
-    }
-    if (state.lastPlan) renderAeroMap(state.lastPlan);
+  document.getElementById("aeroMapToggleBtn")?.addEventListener("click", () => {
+    setAeroMapOpen(!state.mapOpen, true);
   });
+  document.getElementById("mapLocateBtn")?.addEventListener("click", locateCustomerOnMap);
+  document.getElementById("mapFitRouteBtn")?.addEventListener("click", () => {
+    state.mapFocusMode = "route";
+    syncUserFocusChips();
+    fitAeroMapBounds();
+  });
+  document.getElementById("mapFocusUserBtn")?.addEventListener("click", () => {
+    state.mapFocusMode = "user";
+    syncUserFocusChips();
+    fitAeroMapBounds();
+  });
+  document.getElementById("mapFocusRouteBtn")?.addEventListener("click", () => {
+    state.mapFocusMode = "route";
+    syncUserFocusChips();
+    fitAeroMapBounds();
+  });
+  document.getElementById("mapClearUserBtn")?.addEventListener("click", clearCustomerLocation);
   document.getElementById("mapLayerBtn")?.addEventListener("click", () => {
     state.mapSatellite = !state.mapSatellite;
     const btn = document.getElementById("mapLayerBtn");
@@ -2053,7 +2099,7 @@ function computePlanClient(payload) {
       timeline: [{ time: fmtHHMM(nextMin - 45), title: t("stub_safe"), detail: t("sub_safe"), type: "alert" }],
     };
   }
-  const airportCoords = state.catalog?.meta?.airport_coords || { lat: 10.7788, lng: 106.9944 };
+  const airportCoords = state.catalog?.meta?.airport_coords || { lat: 10.7732, lng: 107.0395 };
   let picks;
   if (Array.isArray(payload.keep_only_ids) && payload.keep_only_ids.length) {
     const byId = new Map(destinations.map((s) => [s.id, s]));
@@ -2332,6 +2378,9 @@ function renderPlan(plan) {
         askChat(t("ask_spot_tpl", { name: btn.dataset.askSpot }));
       });
     });
+    if (!state.mapUserToggled) {
+      setAeroMapOpen(window.innerWidth > 768, false);
+    }
     renderAeroMap(plan);
   } else {
     sec.classList.add("hidden");
@@ -2345,7 +2394,13 @@ function renderPlan(plan) {
     </div>`).join("");
 }
 
-// ---------- Bản đồ tương tác Google Maps Custom ----------
+// ---------- Bản đồ lộ trình đường bộ thực tế (Google Maps + OSRM) ----------
+const DEFAULT_LTIA_COORDS = { lat: 10.7732, lng: 107.0395 };
+
+function getLtiaCoords(plan = null) {
+  return plan?.airport_coords || state.lastPlan?.airport_coords || state.catalog?.meta?.airport_coords || DEFAULT_LTIA_COORDS;
+}
+
 function haversineKm(lat1, lng1, lat2, lng2) {
   const R = 6371;
   const toRad = (v) => (v * Math.PI) / 180;
@@ -2353,6 +2408,39 @@ function haversineKm(lat1, lng1, lat2, lng2) {
   const dLng = toRad(lng2 - lng1);
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+function syncAeroMapToggleLabel() {
+  const btn = document.getElementById("aeroMapToggleBtn");
+  const body = document.getElementById("aeroMapBody");
+  const lbl = document.getElementById("aeroMapToggleLabel");
+  const open = body ? !body.classList.contains("hidden") : state.mapOpen;
+  if (btn) btn.setAttribute("aria-expanded", String(open));
+  if (lbl) lbl.textContent = open ? t("map_close_btn") : t("map_open_btn");
+}
+
+function setAeroMapOpen(open, userInitiated = false) {
+  const body = document.getElementById("aeroMapBody");
+  if (!body) return;
+  state.mapOpen = Boolean(open);
+  if (userInitiated) state.mapUserToggled = true;
+  body.classList.toggle("hidden", !state.mapOpen);
+  syncAeroMapToggleLabel();
+  if (state.mapOpen) {
+    setTimeout(() => {
+      if (state.map) {
+        state.map.invalidateSize();
+        fitAeroMapBounds();
+      } else if (state.lastPlan) {
+        renderAeroMap(state.lastPlan);
+      }
+    }, 180);
+  }
+}
+
+function syncUserFocusChips() {
+  document.getElementById("mapFocusUserBtn")?.classList.toggle("active", state.mapFocusMode === "user");
+  document.getElementById("mapFocusRouteBtn")?.classList.toggle("active", state.mapFocusMode === "route");
 }
 
 function getAeroMapTileUrl() {
@@ -2393,14 +2481,83 @@ function ensureAeroMap() {
   }
   fb?.classList.add("hidden");
   if (!state.map) {
-    const ltia = state.catalog?.meta?.airport_coords || { lat: 10.7788, lng: 106.9944 };
-    state.map = window.L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView([ltia.lat, ltia.lng], 11);
+    const ltia = getLtiaCoords();
+    state.map = window.L.map(el, { zoomControl: true, scrollWheelZoom: false }).setView([ltia.lat, ltia.lng], 12);
     applyAeroMapTileLayer();
+    state.mapReturnLayer = window.L.layerGroup().addTo(state.map);
     state.mapRouteLayer = window.L.layerGroup().addTo(state.map);
-    state.mapMarkerLayer = window.L.layerGroup().addTo(state.map);
     state.mapUserLayer = window.L.layerGroup().addTo(state.map);
+    state.mapMarkerLayer = window.L.layerGroup().addTo(state.map);
   }
   return state.map;
+}
+
+function routeCacheKey(points) {
+  return points.map((p) => `${Number(p[0]).toFixed(4)},${Number(p[1]).toFixed(4)}`).join("|");
+}
+
+async function fetchRoadRoute(points) {
+  if (!Array.isArray(points) || points.length < 2) {
+    return { ok: false, coordinates: [], distance_km: null, duration_minutes: null, legs: [] };
+  }
+  const key = routeCacheKey(points);
+  if (state.routeCache.has(key)) return state.routeCache.get(key);
+
+  let result = null;
+  if (state.useBackend) {
+    try {
+      const resp = await fetch("/api/route", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ points }),
+      });
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data && data.ok && Array.isArray(data.coordinates) && data.coordinates.length >= 2) {
+          result = data;
+        }
+      }
+    } catch (_) {
+      result = null;
+    }
+  }
+
+  // Trường hợp chạy tĩnh hoặc máy chủ tạm bận thì gọi trực tiếp OSRM công cộng
+  if (!result) {
+    try {
+      const coordStr = points.map((p) => `${Number(p[1]).toFixed(5)},${Number(p[0]).toFixed(5)}`).join(";");
+      const resp = await fetch(`https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson`);
+      if (resp.ok) {
+        const data = await resp.json();
+        const rt = data?.routes?.[0];
+        const coords = rt?.geometry?.coordinates || [];
+        if (data?.code === "Ok" && coords.length >= 2) {
+          result = {
+            ok: true,
+            coordinates: coords.map((c) => [Number(c[1].toFixed(5)), Number(c[0].toFixed(5))]),
+            distance_km: Number((rt.distance / 1000).toFixed(1)),
+            duration_minutes: Math.max(1, Math.round(rt.duration / 60)),
+            legs: (rt.legs || []).map((lg) => ({
+              distance_km: Number((lg.distance / 1000).toFixed(1)),
+              duration_minutes: Math.max(1, Math.round(lg.duration / 60)),
+            })),
+          };
+        }
+      }
+    } catch (_) {
+      result = null;
+    }
+  }
+
+  if (result && result.ok) {
+    if (state.routeCache.size > 160) {
+      const firstKey = state.routeCache.keys().next().value;
+      state.routeCache.delete(firstKey);
+    }
+    state.routeCache.set(key, result);
+    return result;
+  }
+  return { ok: false, coordinates: [], distance_km: null, duration_minutes: null, legs: [] };
 }
 
 function buildMultiStopGoogleMapsUrl(ltia, spots) {
@@ -2433,133 +2590,311 @@ function buildSpotPopupHtml(s, isInRoute) {
     </div>`;
 }
 
-function updateUserDistBar() {
-  const bar = document.getElementById("mapUserDistBar");
-  if (!bar) return;
-  if (!state.userCoords) { bar.classList.add("hidden"); return; }
-  const ltia = state.lastPlan?.airport_coords || state.catalog?.meta?.airport_coords || { lat: 10.7788, lng: 106.9944 };
-  const dLtia = haversineKm(state.userCoords.lat, state.userCoords.lng, ltia.lat, ltia.lng).toFixed(1);
-  const firstSpot = (state.lastPlan?.selected_destinations || []).find((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
-  if (firstSpot) {
-    const dStop = haversineKm(state.userCoords.lat, state.userCoords.lng, firstSpot.lat, firstSpot.lng).toFixed(1);
-    bar.textContent = t("map_user_dist_tpl", { a: dLtia, b: dStop });
-  } else {
-    bar.textContent = t("map_user_ltia_only", { a: dLtia });
-  }
-  bar.classList.remove("hidden");
+function renderMapRouteStrip(ltia, spots) {
+  const strip = document.getElementById("mapRouteStrip");
+  if (!strip) return;
+  const parts = [
+    `<button type="button" class="route-stop-chip is-airport" data-strip-target="airport">${AERO_ICONS.plane}<span>T1</span></button>`,
+  ];
+  spots.forEach((s, idx) => {
+    const shortName = loc(s.name).split("(")[0].trim();
+    const label = shortName.length > 18 ? shortName.slice(0, 16) + "..." : shortName;
+    parts.push(`<span class="route-strip-arrow" aria-hidden="true">&#8250;</span>`);
+    parts.push(
+      `<button type="button" class="route-stop-chip" data-strip-target="${s.id}"><span class="rs-num">${idx + 1}</span><span>${escapeHtml(label)}</span></button>`
+    );
+  });
+  strip.innerHTML = parts.join("");
+  strip.querySelectorAll("[data-strip-target]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const target = chip.dataset.stripTarget;
+      strip.querySelectorAll(".route-stop-chip").forEach((c) => c.classList.toggle("active", c === chip));
+      if (target === "airport") {
+        if (state.map) state.map.setView([ltia.lat, ltia.lng], 14, { animate: true });
+      } else {
+        focusSpotOnAeroMap(target, false);
+      }
+    });
+  });
 }
 
-function renderAeroMap(plan) {
-  const map = ensureAeroMap();
-  if (!map || !window.L) return;
-  const L = window.L;
-  const ltia = plan?.airport_coords || state.catalog?.meta?.airport_coords || { lat: 10.7788, lng: 106.9944 };
-  const spots = (plan?.selected_destinations || []).filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
-  const selectedIds = new Set(spots.map((s) => s.id));
+function fitAeroMapBounds() {
+  if (!state.map || !window.L) return;
+  const pts = state.mapFocusMode === "user" && state.lastUserBoundsPts.length > 1
+    ? state.lastUserBoundsPts
+    : state.lastRoadBoundsPts;
+  if (pts && pts.length > 1) {
+    state.map.fitBounds(pts, { padding: [36, 36], maxZoom: 14 });
+  } else {
+    const ltia = getLtiaCoords();
+    state.map.setView([ltia.lat, ltia.lng], 12);
+  }
+}
 
-  state.mapRouteLayer.clearLayers();
-  state.mapMarkerLayer.clearLayers();
-  state.mapSpotMarkers = {};
+function clearCustomerLocation() {
+  state.userCoords = null;
+  state.mapFocusMode = "route";
+  state.lastUserBoundsPts = [];
+  state.mapUserLayer?.clearLayers();
+  document.getElementById("mapLocateBtn")?.classList.remove("active");
+  document.getElementById("mapUserDistBar")?.classList.add("hidden");
+  const ltia = getLtiaCoords();
+  const gmapsLink = document.getElementById("mapOpenGmapsBtn");
+  if (gmapsLink) gmapsLink.href = buildMultiStopGoogleMapsUrl(ltia, state.lastPlan?.selected_destinations || []);
+  fitAeroMapBounds();
+}
+
+async function updateUserRouteOnMap(reqId) {
+  const bar = document.getElementById("mapUserDistBar");
+  const txt = document.getElementById("mapUserDistText");
+  if (!bar || !txt) return;
+  if (!state.userCoords) {
+    bar.classList.add("hidden");
+    return;
+  }
+  const ltia = getLtiaCoords();
+  const firstSpot = (state.lastPlan?.selected_destinations || []).find((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
+
+  // Đặt chấm xanh định vị khách hàng ngay
+  if (state.map && window.L && state.mapUserLayer) {
+    state.mapUserLayer.clearLayers();
+    const { lat, lng, acc } = state.userCoords;
+    const userIcon = window.L.divIcon({
+      className: "",
+      html: `<div class="aero-pin-user"></div>`,
+      iconSize: [20, 20],
+      iconAnchor: [10, 10],
+      popupAnchor: [0, -12],
+    });
+    if (acc && acc < 8000) {
+      window.L.circle([lat, lng], {
+        radius: Math.min(acc, 1500),
+        color: "#2563EB",
+        weight: 1.5,
+        fillColor: "#3B82F6",
+        fillOpacity: 0.14,
+      }).addTo(state.mapUserLayer);
+    }
+    window.L.marker([lat, lng], { icon: userIcon, zIndexOffset: 900 })
+      .bindPopup(`<div class="aero-pop-card"><div class="aero-pop-body"><strong>${escapeHtml(t("map_locate"))}</strong><div class="aero-pop-meta">${lat.toFixed(5)}, ${lng.toFixed(5)}</div></div></div>`)
+      .addTo(state.mapUserLayer);
+  }
+
+  bar.classList.remove("hidden");
+  syncUserFocusChips();
+
+  const uPt = [state.userCoords.lat, state.userCoords.lng];
+  const [rtLtia, rtStop] = await Promise.all([
+    fetchRoadRoute([uPt, [ltia.lat, ltia.lng]]),
+    firstSpot ? fetchRoadRoute([uPt, [firstSpot.lat, firstSpot.lng]]) : Promise.resolve({ ok: false }),
+  ]);
+  if (reqId !== state.mapRouteReqId) return;
+
+  const userBounds = [uPt, [ltia.lat, ltia.lng]];
+  if (firstSpot) userBounds.push([firstSpot.lat, firstSpot.lng]);
+
+  const connectorRoute = firstSpot && rtStop.ok ? rtStop : rtLtia;
+  if (connectorRoute.ok && connectorRoute.coordinates.length >= 2) {
+    connectorRoute.coordinates.forEach((c) => userBounds.push(c));
+    if (state.map && window.L && state.mapUserLayer) {
+      window.L.polyline(connectorRoute.coordinates, {
+        color: "#FFFFFF",
+        weight: 6,
+        opacity: 0.85,
+        lineCap: "round",
+        lineJoin: "round",
+      }).addTo(state.mapUserLayer);
+      window.L.polyline(connectorRoute.coordinates, {
+        color: "#2563EB",
+        weight: 3.6,
+        dashArray: "3 8",
+        opacity: 0.95,
+        lineCap: "round",
+      }).addTo(state.mapUserLayer);
+    }
+  }
+  state.lastUserBoundsPts = userBounds;
+
+  if (rtLtia.ok && firstSpot && rtStop.ok) {
+    txt.textContent = t("map_user_road_tpl", {
+      a: rtLtia.distance_km.toFixed(1),
+      b: rtStop.distance_km.toFixed(1),
+      bm: rtStop.duration_minutes,
+    });
+  } else if (rtLtia.ok) {
+    txt.textContent = t("map_user_ltia_only", {
+      a: rtLtia.distance_km.toFixed(1),
+      am: rtLtia.duration_minutes,
+    });
+  } else if (firstSpot) {
+    const aEst = haversineKm(uPt[0], uPt[1], ltia.lat, ltia.lng).toFixed(1);
+    const bEst = haversineKm(uPt[0], uPt[1], firstSpot.lat, firstSpot.lng).toFixed(1);
+    txt.textContent = t("map_user_est_tpl", { a: aEst, b: bEst });
+  } else {
+    const aEst = haversineKm(uPt[0], uPt[1], ltia.lat, ltia.lng).toFixed(1);
+    txt.textContent = t("map_user_ltia_only", { a: aEst, am: Math.max(5, Math.round(Number(aEst) * 1.4)) });
+  }
+}
+
+async function renderAeroMap(plan) {
+  const ltia = getLtiaCoords(plan);
+  const spots = (plan?.selected_destinations || []).filter((s) => Number.isFinite(s.lat) && Number.isFinite(s.lng));
+  const metaEl = document.getElementById("mapSummaryMeta");
+  const reqId = ++state.mapRouteReqId;
 
   const gmapsLink = document.getElementById("mapOpenGmapsBtn");
   if (gmapsLink) gmapsLink.href = buildMultiStopGoogleMapsUrl(ltia, spots);
+  renderMapRouteStrip(ltia, spots);
 
-  const airportIcon = L.divIcon({
-    className: "",
-    html: `<div class="aero-pin-airport" title="LTIA T1">${AERO_ICONS.plane}</div>`,
-    iconSize: [38, 38],
-    iconAnchor: [19, 19],
-  });
-  const airportName = loc(state.catalog?.meta?.airport_name) || "Cảng HKQT Long Thành (Nhà ga T1)";
-  L.marker([ltia.lat, ltia.lng], { icon: airportIcon, zIndexOffset: 500 })
-    .bindPopup(`<div class="aero-pop-card"><div class="aero-pop-body"><strong>${escapeHtml(airportName)}</strong><div class="aero-pop-meta">LTIA • Terminal 1</div></div></div>`)
-    .addTo(state.mapMarkerLayer);
+  if (metaEl) metaEl.textContent = t("map_loading_route");
 
-  if (state.mapShowAll) {
-    (state.catalog?.destinations || []).forEach((s) => {
-      if (selectedIds.has(s.id) || !Number.isFinite(s.lat) || !Number.isFinite(s.lng)) return;
-      const otherIcon = L.divIcon({ className: "", html: `<div class="aero-pin-other"></div>`, iconSize: [14, 14], iconAnchor: [7, 7] });
-      L.marker([s.lat, s.lng], { icon: otherIcon })
-        .bindPopup(buildSpotPopupHtml(s, false))
-        .addTo(state.mapMarkerLayer);
+  const map = state.mapOpen ? ensureAeroMap() : null;
+  const markerBounds = [[ltia.lat, ltia.lng]];
+  spots.forEach((s) => markerBounds.push([s.lat, s.lng]));
+  state.lastRoadBoundsPts = markerBounds;
+
+  if (map && window.L) {
+    const L = window.L;
+    state.mapRouteLayer.clearLayers();
+    state.mapReturnLayer.clearLayers();
+    state.mapMarkerLayer.clearLayers();
+    state.mapSpotMarkers = {};
+
+    const airportIcon = L.divIcon({
+      className: "",
+      html: `<div class="aero-pin-airport" title="LTIA T1">${AERO_ICONS.plane}</div>`,
+      iconSize: [36, 36],
+      iconAnchor: [18, 18],
+      popupAnchor: [0, -18],
     });
+    const airportName = loc(state.catalog?.meta?.airport_name) || "Cảng HKQT Long Thành (Nhà ga T1)";
+    L.marker([ltia.lat, ltia.lng], { icon: airportIcon, zIndexOffset: 500 })
+      .bindPopup(`<div class="aero-pop-card"><div class="aero-pop-body"><strong>${escapeHtml(airportName)}</strong><div class="aero-pop-meta">LTIA • Terminal 1</div></div></div>`)
+      .addTo(state.mapMarkerLayer);
+
+    spots.forEach((s, idx) => {
+      const no = String(idx + 1);
+      const shortName = loc(s.name).split("(")[0].trim();
+      const stopIcon = L.divIcon({
+        className: "",
+        html: `<div class="aero-pin-num">${no}</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16],
+        popupAnchor: [0, -16],
+      });
+      const mk = L.marker([s.lat, s.lng], { icon: stopIcon, zIndexOffset: 600 + idx })
+        .bindTooltip(`${no}. ${escapeHtml(shortName)}`, { direction: "top", offset: [0, -16], className: "aero-pin-tip" })
+        .bindPopup(buildSpotPopupHtml(s, true), { autoPanPaddingTopLeft: [16, 48], autoPanPaddingBottomRight: [16, 20] })
+        .addTo(state.mapMarkerLayer);
+      mk.on("popupopen", () => {
+        setTimeout(() => {
+          const rm = document.querySelector(`[data-pop-remove="${s.id}"]`);
+          if (rm) rm.addEventListener("click", () => { map.closePopup(); removeSpotFromPlan(s.id); });
+        }, 20);
+      });
+      state.mapSpotMarkers[s.id] = mk;
+    });
+
+    if (state.mapOpen) {
+      map.invalidateSize();
+      fitAeroMapBounds();
+    }
   }
 
-  const routePts = [[ltia.lat, ltia.lng]];
-  const boundsPts = [[ltia.lat, ltia.lng]];
-  spots.forEach((s, idx) => {
-    const no = String(idx + 1).padStart(2, "0");
-    const shortName = loc(s.name).split("(")[0].trim();
-    const label = shortName.length > 20 ? shortName.slice(0, 18) + "..." : shortName;
-    const stopIcon = L.divIcon({
-      className: "",
-      html: `<div class="aero-pin-stop"><b>${no}</b><span>${escapeHtml(label)}</span></div>`,
-      iconSize: [0, 0],
-      iconAnchor: [0, 0],
-    });
-    const mk = L.marker([s.lat, s.lng], { icon: stopIcon, zIndexOffset: 600 + idx })
-      .bindPopup(buildSpotPopupHtml(s, true))
-      .addTo(state.mapMarkerLayer);
-    mk.on("popupopen", () => {
-      setTimeout(() => {
-        const rm = document.querySelector(`[data-pop-remove="${s.id}"]`);
-        if (rm) rm.addEventListener("click", () => { map.closePopup(); removeSpotFromPlan(s.id); });
-      }, 20);
-    });
-    state.mapSpotMarkers[s.id] = mk;
-    routePts.push([s.lat, s.lng]);
-    boundsPts.push([s.lat, s.lng]);
-  });
+  // Lấy đường bộ thực tế từ OSRM (tuyệt đối không nối thẳng đường chim bay)
+  if (spots.length >= 1) {
+    const outboundPts = [[ltia.lat, ltia.lng], ...spots.map((s) => [s.lat, s.lng])];
+    const lastSpot = spots[spots.length - 1];
+    const [outRt, retRt] = await Promise.all([
+      fetchRoadRoute(outboundPts),
+      spots.length >= 2 ? fetchRoadRoute([[lastSpot.lat, lastSpot.lng], [ltia.lat, ltia.lng]]) : Promise.resolve({ ok: false }),
+    ]);
+    if (reqId !== state.mapRouteReqId) return;
 
-  if (routePts.length > 1) {
-    routePts.push([ltia.lat, ltia.lng]);
-    L.polyline(routePts, { color: "#0284C7", weight: 4.5, opacity: 0.25 }).addTo(state.mapRouteLayer);
-    L.polyline(routePts, { color: "#0D9488", weight: 3.2, dashArray: "7 7", opacity: 0.95, className: "aero-route-dash" }).addTo(state.mapRouteLayer);
+    if (outRt.ok && outRt.coordinates.length >= 2) {
+      const totalKm = spots.length >= 2 && retRt.ok
+        ? (outRt.distance_km + retRt.distance_km).toFixed(1)
+        : (outRt.distance_km * 2).toFixed(1);
+      const totalMin = spots.length >= 2 && retRt.ok
+        ? outRt.duration_minutes + retRt.duration_minutes
+        : outRt.duration_minutes * 2;
+      if (metaEl) metaEl.textContent = t("map_road_summary_tpl", { n: spots.length, km: totalKm, m: totalMin });
+
+      if (state.map && window.L && state.mapRouteLayer && state.mapReturnLayer) {
+        const L = window.L;
+        if (retRt.ok && retRt.coordinates.length >= 2) {
+          L.polyline(retRt.coordinates, {
+            color: "#FFFFFF",
+            weight: 6.5,
+            opacity: 0.78,
+            lineCap: "round",
+            lineJoin: "round",
+          }).addTo(state.mapReturnLayer);
+          L.polyline(retRt.coordinates, {
+            color: "#0D9488",
+            weight: 3.5,
+            dashArray: "6 8",
+            opacity: 0.88,
+            lineCap: "round",
+          }).addTo(state.mapReturnLayer);
+        }
+        L.polyline(outRt.coordinates, {
+          color: "#FFFFFF",
+          weight: 8.5,
+          opacity: 0.94,
+          lineCap: "round",
+          lineJoin: "round",
+        }).addTo(state.mapRouteLayer);
+        L.polyline(outRt.coordinates, {
+          color: "#1A73E8",
+          weight: 5,
+          opacity: 0.96,
+          lineCap: "round",
+          lineJoin: "round",
+        }).addTo(state.mapRouteLayer);
+
+        state.lastRoadBoundsPts = [...markerBounds, ...outRt.coordinates];
+        if (retRt.ok && retRt.coordinates.length >= 2) {
+          state.lastRoadBoundsPts.push(...retRt.coordinates);
+        }
+      }
+    } else if (metaEl) {
+      metaEl.textContent = t("map_est_summary_tpl", { n: spots.length });
+    }
+  } else if (metaEl) {
+    metaEl.textContent = t("map_est_summary_tpl", { n: 0 });
   }
 
   if (state.userCoords) {
-    boundsPts.push([state.userCoords.lat, state.userCoords.lng]);
-    drawUserMarkerOnMap();
+    await updateUserRouteOnMap(reqId);
   }
-  updateUserDistBar();
-
-  const fitAll = () => {
-    map.invalidateSize();
-    if (boundsPts.length > 1) {
-      map.fitBounds(boundsPts, { paddingTopLeft: [48, 56], paddingBottomRight: [110, 38], maxZoom: 13 });
-    } else {
-      map.setView([ltia.lat, ltia.lng], 12);
-    }
-  };
-  setTimeout(fitAll, 120);
-  setTimeout(fitAll, 450);
-}
-
-function drawUserMarkerOnMap() {
-  if (!state.map || !window.L || !state.userCoords) return;
-  state.mapUserLayer.clearLayers();
-  const { lat, lng, acc } = state.userCoords;
-  const userIcon = window.L.divIcon({ className: "", html: `<div class="aero-pin-user"></div>`, iconSize: [18, 18], iconAnchor: [9, 9] });
-  if (acc && acc < 15000) {
-    window.L.circle([lat, lng], { radius: Math.min(acc, 2000), color: "#2563EB", weight: 1.5, fillColor: "#3B82F6", fillOpacity: 0.14 }).addTo(state.mapUserLayer);
-  }
-  window.L.marker([lat, lng], { icon: userIcon, zIndexOffset: 900 })
-    .bindPopup(`<div class="aero-pop-card"><div class="aero-pop-body"><strong>${escapeHtml(t("map_locate"))}</strong><div class="aero-pop-meta">${lat.toFixed(5)}, ${lng.toFixed(5)}</div></div></div>`)
-    .addTo(state.mapUserLayer);
-}
-
-function focusSpotOnAeroMap(spotId) {
-  const card = document.getElementById("aeroMapCard");
-  if (!card) return;
-  card.scrollIntoView({ behavior: "smooth", block: "center" });
-  const mk = state.mapSpotMarkers[spotId];
-  if (state.map && mk) {
+  if (reqId === state.mapRouteReqId && state.map && state.mapOpen) {
     setTimeout(() => {
       state.map.invalidateSize();
-      state.map.setView(mk.getLatLng(), 13, { animate: true });
-      mk.openPopup();
-    }, 320);
+      fitAeroMapBounds();
+    }, 120);
   }
+}
+
+function focusSpotOnAeroMap(spotId, shouldScroll = true) {
+  const card = document.getElementById("aeroMapCard");
+  if (!card) return;
+  if (!state.mapOpen) setAeroMapOpen(true, true);
+  if (shouldScroll) card.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  document.querySelectorAll("#mapRouteStrip .route-stop-chip").forEach((c) => {
+    c.classList.toggle("active", c.dataset.stripTarget === spotId);
+  });
+
+  setTimeout(() => {
+    if (!state.map) return;
+    state.map.invalidateSize();
+    const mk = state.mapSpotMarkers[spotId];
+    if (mk) {
+      state.map.setView(mk.getLatLng(), 15, { animate: true });
+      mk.openPopup();
+    }
+  }, 320);
 }
 
 function locateCustomerOnMap() {
@@ -2573,22 +2908,21 @@ function locateCustomerOnMap() {
   if (btn) btn.disabled = true;
 
   navigator.geolocation.getCurrentPosition(
-    (pos) => {
+    async (pos) => {
       state.userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy || 0 };
+      state.mapFocusMode = "user";
       if (btn) { btn.disabled = false; btn.classList.add("active"); }
       if (lbl) lbl.textContent = t("map_locate");
+      if (!state.mapOpen) setAeroMapOpen(true, true);
       ensureAeroMap();
-      drawUserMarkerOnMap();
-      updateUserDistBar();
-      const ltia = state.lastPlan?.airport_coords || state.catalog?.meta?.airport_coords || { lat: 10.7788, lng: 106.9944 };
+      const ltia = getLtiaCoords();
       const gmapsLink = document.getElementById("mapOpenGmapsBtn");
       if (gmapsLink) gmapsLink.href = buildMultiStopGoogleMapsUrl(ltia, state.lastPlan?.selected_destinations || []);
-      if (state.map) {
-        const pts = [[state.userCoords.lat, state.userCoords.lng], [ltia.lat, ltia.lng]];
-        (state.lastPlan?.selected_destinations || []).forEach((s) => {
-          if (Number.isFinite(s.lat) && Number.isFinite(s.lng)) pts.push([s.lat, s.lng]);
-        });
-        state.map.fitBounds(pts, { padding: [46, 46], maxZoom: 14 });
+      const reqId = ++state.mapRouteReqId;
+      await updateUserRouteOnMap(reqId);
+      if (state.map && reqId === state.mapRouteReqId) {
+        state.map.invalidateSize();
+        fitAeroMapBounds();
       }
     },
     () => {

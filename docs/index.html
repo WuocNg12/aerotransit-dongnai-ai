@@ -519,30 +519,6 @@
             </div>
           </div>
 
-          <div class="card aero-map-card hidden" id="aeroMapCard">
-            <div class="aero-map-head">
-              <div class="aero-map-title">
-                <span class="mini-svg" data-icon="pin"></span>
-                <div>
-                  <strong data-i18n="map_title">Bản đồ lộ trình TP. Đồng Nai</strong>
-                  <small id="mapSubLabel" data-i18n="map_sub">Dữ liệu Google Maps • Highlight điểm đã phân tích</small>
-                </div>
-              </div>
-              <div class="aero-map-controls">
-                <button type="button" class="map-ctl-btn map-locate-btn" id="mapLocateBtn">
-                  <span class="mini-svg" data-icon="pin"></span>
-                  <span data-i18n="map_locate">Định vị của tôi</span>
-                </button>
-                <button type="button" class="map-ctl-btn" id="mapScopeBtn" data-i18n="map_scope_route">Lộ trình gợi ý</button>
-                <button type="button" class="map-ctl-btn" id="mapLayerBtn" data-i18n="map_layer_sat">Vệ tinh</button>
-                <a class="map-ctl-btn map-gmaps-link" id="mapOpenGmapsBtn" href="https://www.google.com/maps" target="_blank" rel="noopener" data-i18n="map_open_gmaps">Mở Google Maps</a>
-              </div>
-            </div>
-            <div class="map-user-dist hidden" id="mapUserDistBar"></div>
-            <div class="aero-map-canvas" id="aeroMapCanvas" aria-label="Bản đồ tương tác TP. Đồng Nai"></div>
-            <div class="map-fallback-note hidden" id="mapFallbackNote" data-i18n="map_fallback">Bản đồ trực tuyến đang tạm bận. Bấm Mở Google Maps ở trên để xem lộ trình.</div>
-          </div>
-
           <div id="spotsSection" class="spots-section hidden">
             <div class="spots-head-row">
               <h3 class="section-heading" data-i18n="sec_spots">Điểm đến đang mở cửa</h3>
@@ -559,6 +535,46 @@
                 <button type="button" class="rem-act-btn" id="restoreEmptyBtn" data-i18n="btn_restore_spots">Khôi phục lại</button>
                 <button type="button" class="rem-act-btn is-alt" id="swapEmptyBtn" data-i18n="btn_swap_spots">Đổi gợi ý khác</button>
               </div>
+            </div>
+          </div>
+
+          <div class="card aero-map-card hidden" id="aeroMapCard">
+            <button type="button" class="aero-map-toggle" id="aeroMapToggleBtn" aria-expanded="false" aria-controls="aeroMapBody">
+              <div class="aero-map-toggle-left">
+                <span class="aero-map-toggle-ico" aria-hidden="true"><span data-icon="pin"></span></span>
+                <div class="aero-map-toggle-copy">
+                  <strong data-i18n="map_title">Bản đồ lộ trình đường bộ</strong>
+                  <small id="mapSummaryMeta" data-i18n="map_loading_route">Đang tính tuyến đường bộ thực tế...</small>
+                </div>
+              </div>
+              <span class="aero-map-toggle-pill" id="aeroMapTogglePill">
+                <span id="aeroMapToggleLabel" data-i18n="map_open_btn">Xem bản đồ</span>
+                <span class="aero-map-chevron" aria-hidden="true">&#9662;</span>
+              </span>
+            </button>
+            <div class="aero-map-body hidden" id="aeroMapBody">
+              <div class="aero-map-controls">
+                <button type="button" class="map-ctl-btn map-locate-btn" id="mapLocateBtn">
+                  <span class="mini-svg" data-icon="pin"></span>
+                  <span data-i18n="map_locate">Định vị của tôi</span>
+                </button>
+                <button type="button" class="map-ctl-btn" id="mapLayerBtn" data-i18n="map_layer_sat">Vệ tinh</button>
+                <a class="map-ctl-btn map-gmaps-link" id="mapOpenGmapsBtn" href="https://www.google.com/maps" target="_blank" rel="noopener" data-i18n="map_open_gmaps">Chỉ đường Google Maps</a>
+              </div>
+              <div class="map-user-dist hidden" id="mapUserDistBar">
+                <span id="mapUserDistText"></span>
+                <div class="map-user-actions">
+                  <button type="button" class="map-u-chip" id="mapFocusUserBtn" data-i18n="map_view_user">Xem từ vị trí của tôi</button>
+                  <button type="button" class="map-u-chip" id="mapFocusRouteBtn" data-i18n="map_view_route">Chỉ xem lộ trình</button>
+                  <button type="button" class="map-u-clear" id="mapClearUserBtn" aria-label="Tắt định vị">✕</button>
+                </div>
+              </div>
+              <div class="map-route-strip" id="mapRouteStrip" aria-label="Thứ tự điểm dừng"></div>
+              <div class="aero-map-stage">
+                <div class="aero-map-canvas" id="aeroMapCanvas" aria-label="Bản đồ lộ trình đường bộ TP. Đồng Nai"></div>
+                <button type="button" class="map-fit-float" id="mapFitRouteBtn" data-i18n="map_fit_btn">Căn toàn lộ trình</button>
+              </div>
+              <div class="map-fallback-note hidden" id="mapFallbackNote" data-i18n="map_fallback">Bản đồ trực tuyến đang tạm bận. Bấm Chỉ đường Google Maps ở trên để xem lộ trình.</div>
             </div>
           </div>
 

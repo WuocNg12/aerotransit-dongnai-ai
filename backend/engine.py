@@ -374,7 +374,7 @@ def _safe_terminal_response(
         "overnight_note": "",
         "overnight_wait_minutes": 0,
         "depart_terminal_time": None,
-        "airport_coords": load_catalog().get("meta", {}).get("airport_coords", {"lat": 10.7788, "lng": 106.9944}),
+        "airport_coords": load_catalog().get("meta", {}).get("airport_coords", {"lat": 10.7732, "lng": 107.0395}),
         "suggest_daytime_preview": suggest_daytime_preview,
         "daytime_hint": closed_safe_subtext if suggest_daytime_preview else "",
         "lock_reasons": lock_reasons,
@@ -774,7 +774,7 @@ def calculate_time_budget(
         }
     )
 
-    airport_coords = catalog.get("meta", {}).get("airport_coords", {"lat": 10.7788, "lng": 106.9944})
+    airport_coords = catalog.get("meta", {}).get("airport_coords", {"lat": 10.7732, "lng": 107.0395})
     actual_buffer_rem = max(effective_buffer, int((next_dt - timedelta(minutes=t_sec) - actual_arrive_back_dt).total_seconds() // 60))
 
     return {
