@@ -136,7 +136,7 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_closed": "Các điểm thuộc chủ đề bạn chọn đã đóng cửa trong khung giờ này.",
             "closed_head": "Các điểm bạn chọn đã đóng cửa trong khung giờ này",
             "closed_sub": "Từ {arr} đến chuyến bay {next}, các điểm thuộc chủ đề bạn chọn chưa mở cửa nên hệ thống giữ chế độ nghỉ an toàn tại Nhà ga T1 (không gợi ý sai chủ đề). Bạn có thể chọn nối chuyến 12h - 18h+ để nghỉ đêm đón sáng, hoặc bấm xem thử khung giờ {p} bên dưới.",
-            "overnight_note": "Lịch trình tự động bố trí nghỉ đêm tại Nhà ga T1 và xuất phát lúc {t} để đón giờ mở cửa các điểm bạn chọn.",
+            "overnight_note": "Tự động bố trí nghỉ đêm tại Nhà ga T1 ({w}) và xuất phát lúc {t} để đón giờ mở cửa buổi sáng.",
         },
         "en": {
             "in_1_t": "Relax at Terminal 1 lounge and dining hall",
@@ -167,7 +167,7 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_closed": "Your selected venues are closed during this window.",
             "closed_head": "Your selected venues are closed during this window",
             "closed_sub": "Between {arr} and your {next} flight, venues matching your selected theme are closed, so the app keeps you safely in Terminal 1 without substituting off-topic stops. Choose a 12h - 18h+ layover for an overnight-to-morning trip, or preview {p} below.",
-            "overnight_note": "Automatically scheduled overnight rest at Terminal 1 with a {t} departure to catch morning opening hours.",
+            "overnight_note": "Scheduled overnight rest at Terminal 1 ({w}) with a {t} departure to catch morning opening hours.",
         },
         "ko": {
             "in_1_t": "T1 라운지 및 식음료 구역에서 편안히 휴식하기",
@@ -198,7 +198,7 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_closed": "선택하신 테마 명소가 현재 시간대에 마감되었습니다.",
             "closed_head": "선택하신 테마 명소가 현재 시간대에 마감되었습니다",
             "closed_sub": "{arr}부터 {next} 출발 사이에는 선택하신 테마의 명소가 운영하지 않아 다른 주제를 추천하지 않고 T1 휴식을 유지합니다. 12h - 18h+ 장기 환승을 선택하거나 아래 {p} 미리보기를 눌러보세요.",
-            "overnight_note": "선택하신 명소 개장 시간에 맞춰 T1 터미널 휴식 후 {t}에 출발하도록 자동 구성했습니다.",
+            "overnight_note": "T1 터미널 야간 휴식({w}) 후 개장 시간에 맞춰 {t}에 출발하도록 구성했습니다.",
         },
         "ja": {
             "in_1_t": "T1ラウンジ・飲食エリアでゆっくり休憩",
@@ -229,7 +229,7 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "reason_closed": "選択されたスポットはこの時間帯は営業時間外です。",
             "closed_head": "選択されたスポットはこの時間帯は営業時間外です",
             "closed_sub": "{arr}から{next}の出発まではご希望のテーマの施設が開館していないため、無関係な場所をおすすめせずT1待機をご案内します。12h - 18h+の滞在にするか、下の{p}プレビューをお試しください。",
-            "overnight_note": "ご希望の施設開館に合わせてT1で仮眠後、{t}に出発する行程に自動調整しました。",
+            "overnight_note": "T1ラウンジでの休憩({w})後、開館時刻に合わせて{t}に出発する行程です。",
         },
     }
     return copies.get(lang, copies["vi"])
@@ -372,7 +372,9 @@ def _safe_terminal_response(
         "matched_interest_count": 0,
         "overnight_shifted": False,
         "overnight_note": "",
+        "overnight_wait_minutes": 0,
         "depart_terminal_time": None,
+        "airport_coords": load_catalog().get("meta", {}).get("airport_coords", {"lat": 10.7788, "lng": 106.9944}),
         "suggest_daytime_preview": suggest_daytime_preview,
         "daytime_hint": closed_safe_subtext if suggest_daytime_preview else "",
         "lock_reasons": lock_reasons,
@@ -381,11 +383,14 @@ def _safe_terminal_response(
             "immigration_minutes": t_imm,
             "security_return_minutes": t_sec,
             "safety_buffer_minutes": buffer_minutes,
+            "overnight_wait_minutes": 0,
             "roundtrip_travel_minutes": 0,
             "experience_minutes": max(0, total_minutes - t_sec),
             "alpha_traffic": alpha,
             "arrival_time": _hhmm(arr_dt),
             "next_flight_time": _hhmm(next_dt),
+            "leave_last_spot_time": _hhmm(next_dt - timedelta(minutes=t_sec)),
+            "arrive_airport_time": _hhmm(next_dt - timedelta(minutes=t_sec)),
             "must_return_depart_time": _hhmm(next_dt - timedelta(minutes=t_sec)),
             "estimated_transport_vnd": 0,
             "estimated_venues_vnd": 0,
@@ -488,6 +493,8 @@ def calculate_time_budget(
     buffer_minutes: int = 60,
     language: str = "vi",
     pace: str = "balanced",
+    excluded_ids: Optional[List[str]] = None,
+    keep_only_ids: Optional[List[str]] = None,
 ) -> Dict[str, Any]:
     lang = language if language in ("vi", "en", "ko", "ja") else "vi"
     pace_norm = pace if pace in ("relaxed", "balanced", "active") else "balanced"
@@ -545,60 +552,105 @@ def calculate_time_budget(
 
     max_ring = 1 if layover_hours < 6.0 else (2 if layover_hours <= 10.5 else 3)
     if pace_norm == "relaxed":
-        max_stops = 1 if layover_hours < 7.0 else (2 if layover_hours < 11.5 else 3)
+        max_stops = 1 if layover_hours < 7.0 else (2 if layover_hours < 11.5 else (3 if layover_hours < 16.0 else 3))
     elif pace_norm == "active":
-        max_stops = 1 if layover_hours < 5.5 else (2 if layover_hours < 8.5 else 3)
+        max_stops = 1 if layover_hours < 5.5 else (2 if layover_hours < 8.5 else (3 if layover_hours < 11.5 else (4 if layover_hours < 16.0 else 5)))
     else:
-        max_stops = 1 if layover_hours < 6.0 else (2 if layover_hours < 11.0 else 3)
+        max_stops = 1 if layover_hours < 6.0 else (2 if layover_hours < 10.5 else (3 if layover_hours < 15.5 else 4))
 
-    in_range = [d for d in destinations if d["ring"] <= max_ring]
+    excluded_set = set(excluded_ids or [])
+    keep_list = [x for x in (keep_only_ids or []) if x]
 
-    # Thử các mốc xuất phát: đi ngay hoặc lùi mỗi 30 phút để đón giờ mở cửa
-    candidate_departs: List[datetime] = [earliest_exit]
-    step_dt = earliest_exit + timedelta(minutes=60)
-    while step_dt + timedelta(minutes=75) <= latest_back_dt:
-        candidate_departs.append(step_dt)
-        step_dt += timedelta(minutes=30)
+    if keep_list:
+        by_id = {d["id"]: d for d in destinations}
+        explicit_spots = [by_id[sid] for sid in keep_list if sid in by_id]
+        if not explicit_spots:
+            return _safe_terminal_response(
+                arr_dt, next_dt, total_minutes, t_imm, t_sec, effective_buffer, alpha,
+                [c["reason_closed"]], 0, pace_norm, c,
+                safe_reason_code="EMPTY_CUSTOM", preview_clock="08:00", suggest_daytime_preview=False,
+            )
+        ordered_explicit = _order_trial_stops(explicit_spots)
+        candidate_departs: List[datetime] = [earliest_exit]
+        step_dt = earliest_exit + timedelta(minutes=60)
+        while step_dt + timedelta(minutes=60) <= latest_back_dt:
+            candidate_departs.append(step_dt)
+            step_dt += timedelta(minutes=30)
 
-    first_pack = None
-    first_window_closed_count = 0
-    best_pack = None
-    best_rank = (-1, -1e9)  # (matched_count, adjusted_score)
-
-    for idx_w, dep_dt in enumerate(candidate_departs):
-        sim, spot_score, closed_cnt, matched_cnt = _pick_best_for_window(
-            in_range,
-            dep_dt,
-            latest_back_dt,
-            max_stops,
-            alpha,
-            selected_interests,
-            pace_norm,
-            max_ring,
-            net_before_travel,
-        )
-        if idx_w == 0:
-            first_window_closed_count = closed_cnt
+        best_pack = None
+        best_wait = 10**9
+        for dep_dt in candidate_departs:
+            sim = _simulate_sequence(ordered_explicit, dep_dt, latest_back_dt, alpha, selected_interests + list(NIGHT_OK_TAGS))
             if sim is not None:
-                first_pack = (dep_dt, sim, matched_cnt, 0)
-        if sim is None:
-            continue
+                wm = int((dep_dt - earliest_exit).total_seconds() // 60)
+                if wm < best_wait:
+                    best_wait = wm
+                    best_pack = (dep_dt, sim, len(ordered_explicit), wm)
+                    if wm == 0:
+                        break
+        if best_pack is None:
+            # Nếu vẫn còn ít nhất 1 điểm hợp lệ do khách chủ động giữ, hiển thị khung sớm nhất tại giờ mở cửa của điểm đầu
+            dep_fallback = earliest_exit
+            cursor = dep_fallback
+            sched = []
+            for idx, sp in enumerate(ordered_explicit):
+                leg = int(round((sp["travel_minutes_oneway"] if idx == 0 else 18) * alpha))
+                vs = cursor + timedelta(minutes=leg)
+                ve = vs + timedelta(minutes=sp["visit_duration_minutes"])
+                sched.append((sp, vs, ve))
+                cursor = ve
+            ret_trv = int(round(ordered_explicit[-1]["travel_minutes_oneway"] * alpha))
+            best_pack = (dep_fallback, (sched, cursor + timedelta(minutes=ret_trv), ret_trv), len(ordered_explicit), 0)
+        first_window_closed_count = 0
+    else:
+        in_range = [d for d in destinations if d["ring"] <= max_ring and d["id"] not in excluded_set]
 
-        wait_minutes = int((dep_dt - earliest_exit).total_seconds() // 60)
-        adj_score = spot_score - 0.05 * wait_minutes
-        rank = (matched_cnt, adj_score)
+        # Thử các mốc xuất phát: đi ngay hoặc lùi mỗi 30 phút để đón giờ mở cửa
+        candidate_departs = [earliest_exit]
+        step_dt = earliest_exit + timedelta(minutes=60)
+        while step_dt + timedelta(minutes=75) <= latest_back_dt:
+            candidate_departs.append(step_dt)
+            step_dt += timedelta(minutes=30)
 
-        # Chỉ dời giờ xuất phát khi chờ >= 60p và mở thêm được điểm phù hợp hơn
-        if wait_minutes >= 60 and first_pack is not None:
-            first_matched = first_pack[2]
-            if matched_cnt < first_matched:
+        first_pack = None
+        first_window_closed_count = 0
+        best_pack = None
+        best_rank = (-1, -1e9)  # (matched_count, adjusted_score)
+
+        for idx_w, dep_dt in enumerate(candidate_departs):
+            sim, spot_score, closed_cnt, matched_cnt = _pick_best_for_window(
+                in_range,
+                dep_dt,
+                latest_back_dt,
+                max_stops,
+                alpha,
+                selected_interests,
+                pace_norm,
+                max_ring,
+                net_before_travel,
+            )
+            if idx_w == 0:
+                first_window_closed_count = closed_cnt
+                if sim is not None:
+                    first_pack = (dep_dt, sim, matched_cnt, 0)
+            if sim is None:
                 continue
-            if matched_cnt == first_matched and adj_score <= best_rank[1] + 8.0:
-                continue
 
-        if rank > best_rank:
-            best_rank = rank
-            best_pack = (dep_dt, sim, matched_cnt, wait_minutes)
+            wait_minutes = int((dep_dt - earliest_exit).total_seconds() // 60)
+            adj_score = spot_score - 0.05 * wait_minutes
+            rank = (matched_cnt, adj_score)
+
+            # Chỉ dời giờ xuất phát khi chờ >= 60p và mở thêm được điểm phù hợp hơn
+            if wait_minutes >= 60 and first_pack is not None:
+                first_matched = first_pack[2]
+                if matched_cnt < first_matched:
+                    continue
+                if matched_cnt == first_matched and adj_score <= best_rank[1] + 8.0:
+                    continue
+
+            if rank > best_rank:
+                best_rank = rank
+                best_pack = (dep_dt, sim, matched_cnt, wait_minutes)
 
     if best_pack is None:
         # Xử lý trường hợp chủ đề chỉ mở buổi chiều khi kiểm tra vào sáng sớm
@@ -626,7 +678,11 @@ def calculate_time_budget(
     chosen_depart_dt, (schedule, _final_back_dt, return_trv), matched_count, wait_minutes = best_pack
     chosen_spots = [item[0] for item in schedule]
     overnight_shifted = wait_minutes >= 60
-    overnight_note = c["overnight_note"].format(t=_hhmm(chosen_depart_dt)) if overnight_shifted else ""
+    overnight_wait_min = wait_minutes if overnight_shifted else 0
+    w_h, w_m = divmod(overnight_wait_min, 60)
+    w_label = f"{w_h}g {w_m}p" if w_h and w_m else (f"{w_h}g" if w_h else f"{w_m}p")
+    overnight_note = c["overnight_note"].format(w=w_label, t=_hhmm(chosen_depart_dt)) if overnight_shifted else ""
+    display_closed_count = 0 if overnight_shifted else first_window_closed_count
 
     max_oneway = max(s["travel_minutes_oneway"] for s in chosen_spots)
     max_dist_km = max(s["distance_km"] for s in chosen_spots)
@@ -696,25 +752,30 @@ def calculate_time_budget(
 
     last_end_dt = schedule[-1][2]
     safety_latest_depart = next_dt - timedelta(minutes=effective_buffer + t_sec + return_trv)
+    leave_last_dt = last_end_dt
+    actual_arrive_back_dt = last_end_dt + timedelta(minutes=return_trv)
     must_ret_dt = min(last_end_dt, safety_latest_depart) if overnight_shifted else safety_latest_depart
-    back_dt = must_ret_dt + timedelta(minutes=return_trv)
+    back_dt = actual_arrive_back_dt
 
     timeline.append(
         {
-            "time": c["r_ret_time"].format(t=_hhmm(must_ret_dt)),
+            "time": c["r_ret_time"].format(t=_hhmm(leave_last_dt)),
             "title": c["r_ret_t"],
-            "detail": c["r_ret_d"].format(t=_hhmm(back_dt)),
+            "detail": c["r_ret_d"].format(t=_hhmm(actual_arrive_back_dt)),
             "type": "alert",
         }
     )
     timeline.append(
         {
-            "time": f"{_hhmm(back_dt)} - {_hhmm(next_dt)}",
+            "time": f"{_hhmm(actual_arrive_back_dt)} - {_hhmm(next_dt)}",
             "title": c["r_end_t"],
             "detail": c["r_end_d"].format(s=t_sec, b=effective_buffer),
             "type": "terminal",
         }
     )
+
+    airport_coords = catalog.get("meta", {}).get("airport_coords", {"lat": 10.7788, "lng": 106.9944})
+    actual_buffer_rem = max(effective_buffer, int((next_dt - timedelta(minutes=t_sec) - actual_arrive_back_dt).total_seconds() // 60))
 
     return {
         "mode": "OUTSIDE_MICRO_TOUR",
@@ -724,11 +785,13 @@ def calculate_time_budget(
         "preview_clock": "08:00",
         "closed_safe_headline": "",
         "closed_safe_subtext": "",
-        "filtered_closed_count": first_window_closed_count,
+        "filtered_closed_count": display_closed_count,
         "matched_interest_count": matched_count,
         "overnight_shifted": overnight_shifted,
         "overnight_note": overnight_note,
+        "overnight_wait_minutes": overnight_wait_min,
         "depart_terminal_time": _hhmm(chosen_depart_dt),
+        "airport_coords": airport_coords,
         "suggest_daytime_preview": False,
         "daytime_hint": "",
         "lock_reasons": [],
@@ -737,12 +800,16 @@ def calculate_time_budget(
             "immigration_minutes": t_imm,
             "security_return_minutes": t_sec,
             "safety_buffer_minutes": effective_buffer,
+            "remaining_slack_minutes": actual_buffer_rem,
+            "overnight_wait_minutes": overnight_wait_min,
             "roundtrip_travel_minutes": total_rt,
             "experience_minutes": total_visit,
             "alpha_traffic": alpha,
             "arrival_time": _hhmm(arr_dt),
             "next_flight_time": _hhmm(next_dt),
-            "must_return_depart_time": _hhmm(must_ret_dt),
+            "leave_last_spot_time": _hhmm(leave_last_dt),
+            "arrive_airport_time": _hhmm(actual_arrive_back_dt),
+            "must_return_depart_time": _hhmm(leave_last_dt),
             "estimated_transport_vnd": est_transport,
             "estimated_venues_vnd": est_venues,
             "estimated_total_vnd": est_total,

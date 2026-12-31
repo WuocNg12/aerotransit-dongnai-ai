@@ -70,6 +70,8 @@ class PlanRequest(BaseModel):
     pace: str = Field(default="balanced")
     interests: List[str] = Field(default_factory=lambda: ["eco", "food", "culture"])
     language: str = Field(default="vi")
+    excluded_ids: List[str] = Field(default_factory=list)
+    keep_only_ids: Optional[List[str]] = Field(default=None)
 
 
 class VisionRequest(BaseModel):
@@ -199,6 +201,8 @@ async def create_itinerary_plan(req: PlanRequest):
         buffer_minutes=60,
         language=req.language,
         pace=req.pace,
+        excluded_ids=req.excluded_ids,
+        keep_only_ids=req.keep_only_ids,
     )
     story, model_used = await generate_ai_storytelling(
         plan=plan,

@@ -168,6 +168,9 @@ def _offline_story(plan: Dict[str, Any], language: str) -> str:
     spots = plan.get("selected_destinations", [])
     names = ", ".join(_localize(s["name"], language) for s in spots)
     total_str = f"{b.get('estimated_total_vnd', 0):,}".replace(",", ".")
+    venues_str = f"{b.get('estimated_venues_vnd', 0):,}".replace(",", ".")
+    taxi_str = f"{b.get('estimated_transport_vnd', 0):,}".replace(",", ".")
+    back_t = b.get("arrive_airport_time") or b.get("must_return_depart_time")
 
     if plan["mode"] == "IN_TERMINAL_SAFE":
         if plan.get("safe_reason_code") == "CLOSED_AT_HOUR" and plan.get("closed_safe_subtext"):
@@ -181,10 +184,10 @@ def _offline_story(plan: Dict[str, Any], language: str) -> str:
         return copy.get(language, copy["vi"])
 
     copy = {
-        "vi": f"Theo mốc giờ {b['arrival_time']}, các điểm đang mở cửa phù hợp gồm {names}, tổng chi phí tham khảo khoảng {total_str}đ. Bạn cần khởi hành về sân bay trước {b['must_return_depart_time']} để kịp chuyến {b['next_flight_time']}.",
-        "en": f"Starting at {b['arrival_time']}, best open stops are {names} (~{b.get('estimated_total_vnd', 0):,} VND total). Depart back at {b['must_return_depart_time']} for your {b['next_flight_time']} flight.",
-        "ko": f"{b['arrival_time']} 기준 추천 코스는 {names}입니다. {b['must_return_depart_time']}에 공항으로 출발하세요.",
-        "ja": f"{b['arrival_time']}時点のおすすめは{names}です。{b['must_return_depart_time']}までに空港へ向かってください。",
+        "vi": f"Theo mốc giờ {b['arrival_time']}, các điểm phù hợp gồm {names} (vé & ăn khoảng {venues_str}đ, ước tính xe khứ hồi ~{taxi_str}đ). Rời điểm cuối lúc {b.get('leave_last_spot_time', b['must_return_depart_time'])} để có mặt lại Nhà ga T1 lúc {back_t}, kịp chuyến {b['next_flight_time']}.",
+        "en": f"Starting at {b['arrival_time']}, suggested stops are {names} (venues ~{b.get('estimated_venues_vnd', 0):,} VND, round-trip taxi ~{b.get('estimated_transport_vnd', 0):,} VND). Arrive back at Terminal 1 by {back_t} for your {b['next_flight_time']} flight.",
+        "ko": f"{b['arrival_time']} 기준 추천 코스는 {names}입니다 (입장·식사 약 {b.get('estimated_venues_vnd', 0):,} VND, 왕복 택시 약 {b.get('estimated_transport_vnd', 0):,} VND). {back_t}까지 T1 터미널에 도착하세요.",
+        "ja": f"{b['arrival_time']}時点のおすすめは{names}です（入場・食事約{b.get('estimated_venues_vnd', 0):,} VND、往復タクシー約{b.get('estimated_transport_vnd', 0):,} VND）。{back_t}までにT1ターミナルへ戻る安心行程です。",
     }
     return copy.get(language, copy["vi"])
 
@@ -220,8 +223,9 @@ async def generate_ai_storytelling(
         f"Write 2 concise, warm, clear sentences in {lang_names.get(language, 'Vietnamese')}. "
         f"Never use em-dash or markdown '**'. Explain why these open stops fit the clock time, pace, and budget.\n"
         f"{extra_note}"
-        f"Clock: {b['arrival_time']} | Next flight: {b['next_flight_time']} | Return by: {b['must_return_depart_time']}\n"
-        f"Pace: {pace} | Budget: {b.get('estimated_total_vnd', 0):,} VND | Closed skipped: {plan.get('filtered_closed_count', 0)}\n"
+        f"Clock: {b['arrival_time']} | Next flight: {b['next_flight_time']} | Leave last stop: {b.get('leave_last_spot_time', b['must_return_depart_time'])} | Arrive back T1: {b.get('arrive_airport_time', b['must_return_depart_time'])}\n"
+        f"Pace: {pace} | Venues/Food cost: {b.get('estimated_venues_vnd', 0):,} VND | Est. taxi round-trip: {b.get('estimated_transport_vnd', 0):,} VND | Total: {b.get('estimated_total_vnd', 0):,} VND\n"
+        f"Always keep venue cost and taxi cost consistent and transparent (do not confuse them). Never mention skipped closed venues if overnight_shifted is true ({plan.get('overnight_shifted', False)}).\n"
         f"Stops: {json.dumps(spots_info, ensure_ascii=False)}"
     )
     ai_text, model_used = await _call_gemini([{"text": prompt}], max_tokens=600)

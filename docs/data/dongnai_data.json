@@ -2,7 +2,17 @@
   "meta": {
     "airport": "Long Thanh International Airport (LTIA)",
     "airport_short": "LTIA",
-    "timezone": "Asia/Ho_Chi_Minh"
+    "timezone": "Asia/Ho_Chi_Minh",
+    "airport_coords": {
+      "lat": 10.7788,
+      "lng": 106.9944
+    },
+    "airport_name": {
+      "vi": "Cảng HKQT Long Thành (Nhà ga T1)",
+      "en": "Long Thanh Intl Airport (Terminal 1)",
+      "ko": "롱탄 국제공항 (제1터미널)",
+      "ja": "ロンタン国際空港 (第1ターミナル)"
+    }
   },
   "pickup_counters": [
     {
@@ -88,7 +98,9 @@
         "ko": "매일 11:00 - 01:00",
         "ja": "毎日 11:00 - 01:00"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.8095,
+      "lng": 106.9685
     },
     {
       "id": "lt-quan",
@@ -144,7 +156,9 @@
         "ko": "매일 06:00 - 22:00",
         "ja": "毎日 06:00 - 22:00"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.7852,
+      "lng": 106.9531
     },
     {
       "id": "lt-hem-khoi",
@@ -201,7 +215,9 @@
         "ko": "매일 10:00 - 23:00",
         "ja": "毎日 10:00 - 23:00"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.7932,
+      "lng": 106.9554
     },
     {
       "id": "lt-bo-nuong",
@@ -258,7 +274,9 @@
         "ko": "매일 16:00 - 23:00",
         "ja": "毎日 16:00 - 23:00"
       },
-      "family_friendly": false
+      "family_friendly": false,
+      "lat": 10.789,
+      "lng": 106.9498
     },
     {
       "id": "sua-bo-long-thanh",
@@ -316,7 +334,9 @@
         "ko": "51번 국도의 롱탄 젖소 휴게소는 제1터미널에서 약 18분 거리에 있는 대표 미식 명소입니다. 시원한 저온살균 우유와 요거트, 갓 구운 계란 과자, 기내 반입이 쉬운 밀봉 우유 과자를 24시간 언제든 즐길 수 있습니다.",
         "ja": "国道51号線沿いのロンタン牧場休憩所は、T1から車で約18分の老舗スポットです。冷えた低温殺菌牛乳や飲むヨーグルト、焼きたてのお菓子、機内持ち込み可能なミルクケーキ箱を24時間楽しめます。"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.8226,
+      "lng": 106.9428
     },
     {
       "id": "son-tien",
@@ -372,7 +392,9 @@
         "ko": "매일 08:00 - 17:30",
         "ja": "毎日 08:00 - 17:30"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.8927,
+      "lng": 106.8748
     },
     {
       "id": "bo-cap-vang",
@@ -429,7 +451,9 @@
         "ko": "매일 07:00 - 17:00",
         "ja": "毎日 07:00 - 17:00"
       },
-      "family_friendly": false
+      "family_friendly": false,
+      "lat": 10.7336,
+      "lng": 106.8261
     },
     {
       "id": "vuon-xoai",
@@ -486,7 +510,9 @@
         "ko": "매일 07:00 - 17:30",
         "ja": "毎日 07:00 - 17:30"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.8886,
+      "lng": 106.9255
     },
     {
       "id": "giang-dien",
@@ -543,7 +569,9 @@
         "ko": "매일 07:00 - 17:00",
         "ja": "毎日 07:00 - 17:00"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.9165,
+      "lng": 106.9822
     },
     {
       "id": "thac-da-han",
@@ -602,7 +630,9 @@
         "ko": "다한 폭포 생태 공원은 다한·짱·낭 세 갈래의 자연 폭포가 이끼 낀 바위를 따라 흘러내리는 명소입니다. 그늘진 휴게 공간과 과수원 산책로가 잘 조성되어 있어 건기(11월 - 4월)에 특히 쾌적합니다.",
         "ja": "ダハン滝公園は3つの滝が緑の岩肌を流れ落ちる自然豊かな景勝地です。川沿いの東屋やピクニック芝生、季節の果物園が整っており、水が澄む乾季（11月〜4月）の休憩や写真撮影に最適です。"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.9858,
+      "lng": 107.0398
     },
     {
       "id": "chua-ong",
@@ -660,7 +690,9 @@
         "ko": "매일 06:00 - 17:00",
         "ja": "毎日 06:00 - 17:00"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.9381,
+      "lng": 106.8216
     },
     {
       "id": "bien-hoa-pottery",
@@ -718,7 +750,9 @@
         "ko": "매일 07:30 - 17:30",
         "ja": "毎日 07:30 - 17:30"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.9524,
+      "lng": 106.8092
     },
     {
       "id": "tran-bien-temple",
@@ -776,7 +810,9 @@
         "ja": "毎日 07:00 - 17:00（土日祝も開館）"
       },
       "featured_new": true,
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.9679,
+      "lng": 106.8075
     },
     {
       "id": "cha-lui-bien-hoa",
@@ -834,7 +870,9 @@
         "ko": "부우롱 후인반응에 거리는 비엔호아를 대표하는 짜루이 거리입니다. 숯불에 노릇하게 구운 미니 롤을 신선한 채소와 덜 익은 망고, 오이와 함께 싸서 달콤새콤한 땅콩 소스에 찍어 먹는 별미입니다.",
         "ja": "ブーロンのフインヴァンゲー通りはビエンホア名物チャールイの名店街です。炭火でパリッと焼いた海老・豚包み串を青マンゴーや生野菜と巻き、甘酸っぱいピーナッツタレで味わう人気グルメです。"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.962,
+      "lng": 106.8058
     },
     {
       "id": "cao-minh",
@@ -891,7 +929,9 @@
         "ko": "매일 07:00 - 17:00",
         "ja": "毎日 07:00 - 17:00"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 11.0695,
+      "lng": 106.9891
     },
     {
       "id": "buu-long-park",
@@ -949,7 +989,9 @@
         "ko": "매일 07:00 - 17:00",
         "ja": "毎日 07:00 - 17:00"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.9718,
+      "lng": 106.7985
     },
     {
       "id": "tan-trieu-pomelo",
@@ -1007,7 +1049,9 @@
         "ko": "매일 07:30 - 19:00",
         "ja": "毎日 07:30 - 19:00"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 11.011,
+      "lng": 106.8295
     },
     {
       "id": "vuon-trai-cay-long-khanh",
@@ -1065,7 +1109,9 @@
         "ko": "동남부 대표 과일 산지인 롱카인의 빈록·바오꽝 농장에서는 그늘진 과수원을 걸으며 람부탄, 망고스틴, 두리안을 직접 맛볼 수 있습니다. 시골 식사와 기내 반입용 건과일 선물도 함께 제공합니다.",
         "ja": "ベトナム東南部最大の果樹産地ロンカインでは、ビンロックやバオクアンの農園でランブータンやマンゴスチンをもぎたてで味わえます。郷土料理や機内持込OKのドライフルーツ土産も人気です。"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 10.9716,
+      "lng": 107.2432
     },
     {
       "id": "tri-an-lake",
@@ -1124,7 +1170,9 @@
         "ko": "찌안 호수는 323㎢ 규모의 잔잔한 호수와 다오오·동쯔엉 섬이 어우러진 대표 생태 명소입니다. 호숫가 산책과 일몰 감상은 무료이며 건기(10월 - 4월)의 풍경이 특히 아름답습니다.",
         "ja": "チアン湖は323㎢の広大な水面にオ島とドンチュオン島が浮かぶ自然リゾートです。湖畔の散策やSUP、夕景鑑賞が楽しめ、乾季（10月〜4月）がベストシーズンです。"
       },
-      "family_friendly": false
+      "family_friendly": false,
+      "lat": 11.1235,
+      "lng": 107.041
     },
     {
       "id": "nui-chua-chan",
@@ -1181,7 +1229,9 @@
         "ko": "매일 06:00 - 17:00",
         "ja": "毎日 06:00 - 17:00"
       },
-      "family_friendly": false
+      "family_friendly": false,
+      "lat": 10.9346,
+      "lng": 107.3812
     },
     {
       "id": "suoi-mo-park",
@@ -1239,7 +1289,9 @@
         "ko": "수오이머 공원은 지하 용천수가 모여 형성된 15만㎡ 크기의 투명한 호수로 ‘숲속의 바다’로 불립니다. 워터 슬라이드, SUP 보드, 식당 시설이 완비되어 있으며 공항에서 약 86km 떨어져 있어 장기 환승객에게 알맞습니다.",
         "ja": "「森の中の海」と呼ばれるスオイモー公園は、山の湧水が集まる15万㎡の透明な天然湖です。スライダーやSUP、地元料理のレストランが揃い、空港から約86kmのため12時間以上の滞在におすすめです。"
       },
-      "family_friendly": true
+      "family_friendly": true,
+      "lat": 11.2136,
+      "lng": 107.4038
     }
   ],
   "ocop_products": [

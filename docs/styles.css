@@ -1350,6 +1350,120 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
 .footer { border-top: 1px solid var(--border); background: var(--surface); padding: 1.05rem 0; font-size: var(--fs-xs); color: var(--muted); }
 .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
 
+/* ========== BẢN ĐỒ TƯƠNG TÁC GOOGLE MAPS CUSTOM ========== */
+.aero-map-card { padding: 0.95rem 1rem 1rem; margin-bottom: 1rem; border-radius: 1.15rem; overflow: hidden; }
+.aero-map-head { display: flex; justify-content: space-between; align-items: center; gap: 0.65rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.aero-map-title { display: flex; align-items: center; gap: 0.55rem; min-width: 0; }
+.aero-map-title > .mini-svg { width: 1.95rem; height: 1.95rem; padding: 0.42rem; border-radius: 0.65rem; background: var(--blue-soft); color: var(--blue); flex-shrink: 0; }
+.aero-map-title strong { display: block; font-size: 0.92rem; color: var(--ink); line-height: 1.25; }
+.aero-map-title small { display: block; font-size: 0.72rem; color: var(--muted); }
+.aero-map-controls { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+.map-ctl-btn {
+  display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.36rem 0.68rem;
+  border-radius: 999px; border: 1px solid var(--border); background: var(--surface-alt);
+  color: var(--ink); font-size: 0.73rem; font-weight: 600; cursor: pointer; text-decoration: none;
+  transition: all 0.16s ease; white-space: nowrap;
+}
+.map-ctl-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.map-ctl-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.map-ctl-btn.map-locate-btn { background: var(--blue-soft); border-color: rgba(2, 132, 199, 0.35); color: var(--blue); }
+.map-ctl-btn.map-locate-btn.active { background: var(--blue); color: #fff; }
+.map-ctl-btn.map-locate-btn .mini-svg { width: 0.85rem; height: 0.85rem; }
+.map-ctl-btn.map-gmaps-link { background: var(--grad-sky); color: #fff; border-color: transparent; }
+.map-ctl-btn.map-gmaps-link:hover { filter: brightness(1.06); color: #fff; }
+.map-user-dist {
+  font-size: 0.75rem; font-weight: 600; color: var(--teal);
+  background: var(--teal-soft); border: 1px solid rgba(13, 148, 136, 0.25);
+  border-radius: 0.7rem; padding: 0.4rem 0.72rem; margin-bottom: 0.55rem;
+}
+.aero-map-canvas {
+  width: 100%; height: 340px; border-radius: 0.9rem; overflow: hidden;
+  border: 1px solid var(--border); background: var(--surface-alt); position: relative; z-index: 1;
+}
+[data-theme="dark"] .aero-map-canvas .leaflet-tile-pane { filter: brightness(0.86) contrast(1.06) saturate(0.95); }
+.map-fallback-note { margin-top: 0.45rem; font-size: 0.74rem; color: var(--muted); text-align: center; }
+
+/* Custom Leaflet pins */
+.aero-pin-airport {
+  width: 38px; height: 38px; border-radius: 999px;
+  background: linear-gradient(135deg, #0B1F38 0%, #0284C7 100%);
+  color: #fff; border: 3px solid #fff; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.42);
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.aero-pin-airport svg { width: 19px; height: 19px; }
+.aero-pin-airport::after {
+  content: ""; position: absolute; inset: -7px; border-radius: 999px;
+  border: 2px solid rgba(2, 132, 199, 0.45); animation: radarPing 2.2s ease-out infinite;
+}
+@keyframes radarPing { 0% { transform: scale(0.8); opacity: 0.85; } 100% { transform: scale(1.42); opacity: 0; } }
+
+.aero-pin-stop {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: linear-gradient(135deg, #0D9488 0%, #0284C7 100%);
+  color: #fff; border: 2.5px solid #fff; border-radius: 999px;
+  padding: 2px 9px 2px 4px; font-weight: 700; font-size: 11px;
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.38); white-space: nowrap;
+  transform: translate(-18px, -16px);
+}
+.aero-pin-stop b {
+  width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.24);
+  display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px;
+}
+.aero-pin-other {
+  width: 14px; height: 14px; border-radius: 999px;
+  background: #64748B; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.3); opacity: 0.86;
+}
+.aero-pin-user {
+  width: 18px; height: 18px; border-radius: 999px;
+  background: #2563EB; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.28);
+}
+.aero-route-dash { animation: dashFlow 1.6s linear infinite; }
+@keyframes dashFlow { to { stroke-dashoffset: -24; } }
+
+.leaflet-popup-content-wrapper { border-radius: 14px !important; padding: 0 !important; overflow: hidden; box-shadow: 0 12px 28px rgba(11, 25, 44, 0.22) !important; }
+.leaflet-popup-content { margin: 0 !important; width: 238px !important; }
+.aero-pop-card { font-family: var(--font); color: #0B192C; background: #fff; }
+.aero-pop-img { width: 100%; height: 108px; object-fit: cover; display: block; }
+.aero-pop-body { padding: 0.65rem 0.78rem 0.72rem; }
+.aero-pop-body strong { display: block; font-size: 0.83rem; line-height: 1.3; margin-bottom: 0.2rem; color: #0B192C; }
+.aero-pop-meta { font-size: 0.7rem; color: #475569; margin-bottom: 0.5rem; line-height: 1.35; }
+.aero-pop-actions { display: flex; gap: 0.35rem; }
+.aero-pop-actions a, .aero-pop-actions button {
+  flex: 1; text-align: center; padding: 0.35rem 0.4rem; border-radius: 0.55rem;
+  font-size: 0.7rem; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid #DCE8F4;
+}
+.aero-pop-dir { background: #0284C7; color: #fff !important; border-color: #0284C7 !important; }
+.aero-pop-rem { background: #FEF2F2; color: #DC2626 !important; border-color: #FECACA !important; }
+
+/* Nút bỏ điểm không mong muốn & thanh khôi phục */
+.spots-head-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
+.spots-head-row .section-heading { margin: 0; }
+.removed-spots-bar {
+  display: inline-flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+  background: var(--amber-soft); color: #92400E; border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: 999px; padding: 0.24rem 0.4rem 0.24rem 0.72rem; font-size: 0.72rem; font-weight: 600;
+}
+.rem-act-btn {
+  border: 0; border-radius: 999px; padding: 0.28rem 0.65rem; font-size: 0.7rem; font-weight: 700;
+  cursor: pointer; background: var(--navy); color: #fff; transition: opacity 0.15s;
+}
+.rem-act-btn.is-alt { background: var(--teal); }
+.rem-act-btn:hover { opacity: 0.9; }
+.spot-remove-btn {
+  position: absolute; top: 0.55rem; right: 0.55rem; z-index: 3;
+  display: inline-flex; align-items: center; gap: 0.22rem;
+  border: 1px solid rgba(255, 255, 255, 0.65); border-radius: 999px;
+  padding: 0.24rem 0.58rem; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px);
+  color: #fff; font-size: 0.68rem; font-weight: 700; cursor: pointer; transition: all 0.16s ease;
+}
+.spot-remove-btn:hover { background: #DC2626; border-color: #DC2626; transform: scale(1.03); }
+.empty-spots-card {
+  background: var(--surface); border: 1px dashed var(--border); border-radius: 1rem;
+  padding: 1.25rem 1rem; text-align: center; color: var(--muted); font-size: var(--fs-sm);
+}
+.empty-spots-actions { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; }
+.bp-cost-note { display: block; font-size: 0.68rem; opacity: 0.85; font-weight: 500; text-align: right; }
+
 /* ========== MÁY TÍNH BẢNG (<= 1040px) ========== */
 @media (max-width: 1040px) {
   .results-grid, .vision-grid, .shop-grid-wrap { grid-template-columns: 1fr; }
@@ -1371,6 +1485,12 @@ body.app-entering .setup-card { animation: staggerBlurUp 0.7s cubic-bezier(0.22,
   .interest-tile { padding: 0.46rem 0.78rem; font-size: 0.76rem; }
   .explore-toggle-card { padding: 0.9rem 1rem; }
   .explore-count-pill { display: none; }
+  .aero-map-card { padding: 0.8rem 0.75rem; }
+  .aero-map-canvas { height: 280px; }
+  .aero-map-controls { width: 100%; }
+  .map-ctl-btn { font-size: 0.69rem; padding: 0.34rem 0.58rem; }
+  .spots-head-row { flex-direction: column; align-items: flex-start; }
+  .removed-spots-bar { border-radius: 0.75rem; width: 100%; }
   .topbar-inner { min-height: 3.5rem; padding: 0.35rem 0.75rem; gap: 0.35rem; }
   .brand-group { flex: 1 1 auto; min-width: 0; gap: 0.35rem; overflow: hidden; }
   .brand { flex-shrink: 0; gap: 0.38rem; }

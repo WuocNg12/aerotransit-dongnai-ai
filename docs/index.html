@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -352,12 +354,9 @@
                 <span class="live-dot" aria-hidden="true"></span>
                 <span data-i18n="qc_now">Giờ thật</span>
               </button>
-              <button type="button" class="qc-pill num" data-clock-preset="08:00" data-i18n="qc_morn">Sáng 08:00</button>
-              <button type="button" class="qc-pill num" data-clock-preset="13:30" data-i18n="qc_noon">Trưa 13:30</button>
-              <button type="button" class="qc-pill num" data-clock-preset="17:00" data-i18n="qc_eve">Chiều 17:00</button>
               <button type="button" class="qc-pill" data-clock-preset="custom">
                 <span class="mini-svg" data-icon="clock"></span>
-                <span id="qcCustomLabel" data-i18n="qc_custom">Tự chọn...</span>
+                <span id="qcCustomLabel" data-i18n="qc_custom">Tùy chọn</span>
               </button>
             </div>
           </div>
@@ -520,9 +519,47 @@
             </div>
           </div>
 
+          <div class="card aero-map-card hidden" id="aeroMapCard">
+            <div class="aero-map-head">
+              <div class="aero-map-title">
+                <span class="mini-svg" data-icon="pin"></span>
+                <div>
+                  <strong data-i18n="map_title">Bản đồ lộ trình TP. Đồng Nai</strong>
+                  <small id="mapSubLabel" data-i18n="map_sub">Dữ liệu Google Maps • Highlight điểm đã phân tích</small>
+                </div>
+              </div>
+              <div class="aero-map-controls">
+                <button type="button" class="map-ctl-btn map-locate-btn" id="mapLocateBtn">
+                  <span class="mini-svg" data-icon="pin"></span>
+                  <span data-i18n="map_locate">Định vị của tôi</span>
+                </button>
+                <button type="button" class="map-ctl-btn" id="mapScopeBtn" data-i18n="map_scope_route">Lộ trình gợi ý</button>
+                <button type="button" class="map-ctl-btn" id="mapLayerBtn" data-i18n="map_layer_sat">Vệ tinh</button>
+                <a class="map-ctl-btn map-gmaps-link" id="mapOpenGmapsBtn" href="https://www.google.com/maps" target="_blank" rel="noopener" data-i18n="map_open_gmaps">Mở Google Maps</a>
+              </div>
+            </div>
+            <div class="map-user-dist hidden" id="mapUserDistBar"></div>
+            <div class="aero-map-canvas" id="aeroMapCanvas" aria-label="Bản đồ tương tác TP. Đồng Nai"></div>
+            <div class="map-fallback-note hidden" id="mapFallbackNote" data-i18n="map_fallback">Bản đồ trực tuyến đang tạm bận. Bấm Mở Google Maps ở trên để xem lộ trình.</div>
+          </div>
+
           <div id="spotsSection" class="spots-section hidden">
-            <h3 class="section-heading" data-i18n="sec_spots">Điểm đến đang mở cửa</h3>
+            <div class="spots-head-row">
+              <h3 class="section-heading" data-i18n="sec_spots">Điểm đến đang mở cửa</h3>
+              <div class="removed-spots-bar hidden" id="removedSpotsBar">
+                <span id="removedSpotsCount"></span>
+                <button type="button" class="rem-act-btn" id="restoreSpotsBtn" data-i18n="btn_restore_spots">Khôi phục lại</button>
+                <button type="button" class="rem-act-btn is-alt" id="swapSpotsBtn" data-i18n="btn_swap_spots">Đổi gợi ý khác</button>
+              </div>
+            </div>
             <div class="spots-grid" id="spotsGrid"></div>
+            <div class="empty-spots-card hidden" id="emptySpotsCard">
+              <p data-i18n="empty_spots_msg">Bạn đã bỏ tất cả điểm đến trong lịch trình này.</p>
+              <div class="empty-spots-actions">
+                <button type="button" class="rem-act-btn" id="restoreEmptyBtn" data-i18n="btn_restore_spots">Khôi phục lại</button>
+                <button type="button" class="rem-act-btn is-alt" id="swapEmptyBtn" data-i18n="btn_swap_spots">Đổi gợi ý khác</button>
+              </div>
+            </div>
           </div>
 
           <!-- Lịch trình chi tiết thu gọn mặc định -->
