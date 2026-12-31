@@ -116,6 +116,9 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "in_3_d": "Thảnh thơi lên chuyến bay kế tiếp với sự an tâm trọn vẹn.",
             "rest_t": "Nghỉ ngơi hồi sức tại Khu nghỉ quá cảnh Nhà ga T1",
             "rest_d": "Chờ tới khung giờ mở cửa buổi sáng rồi khởi hành lúc {t} để tham quan trọn vẹn các điểm bạn chọn.",
+            "day_rest_t": "Thư giãn tại Nhà ga T1 chờ giờ mở cửa",
+            "day_rest_d": "Thư giãn tại sảnh chờ khoảng {w}, sau đó xuất phát lúc {t} để đón đúng giờ mở cửa các điểm bạn chọn.",
+            "day_wait_note": "Thư giãn chờ tại Nhà ga T1 ({w}) và xuất phát lúc {t} để đón giờ mở cửa điểm đến.",
             "r_imm_t": "Bắt đầu hành trình tại Sân bay Long Thành",
             "r_imm_d": "Dự trù {m} phút cho thủ tục {ft}.",
             "ft_dom": "nội địa",
@@ -147,6 +150,9 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "in_3_d": "Board your onward flight relaxed with zero delay risk.",
             "rest_t": "Rest at Terminal 1 Transit Lounge before morning departure",
             "rest_d": "Wait comfortably overnight until venues open, then depart at {t} to enjoy your selected stops.",
+            "day_rest_t": "Relax at Terminal 1 until venues open",
+            "day_rest_d": "Relax inside the terminal for {w}, then depart at {t} to match venue opening hours.",
+            "day_wait_note": "Relax at Terminal 1 ({w}) and depart at {t} to match venue opening hours.",
             "r_imm_t": "Depart procedures at Long Thanh Airport",
             "r_imm_d": "Allows {m} minutes for {ft} processing.",
             "ft_dom": "domestic arrival",
@@ -178,6 +184,9 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "in_3_d": "지연 걱정 없이 편안하게 다음 항공편에 탑승하세요.",
             "rest_t": "T1 환승 라운지에서 휴식 후 아침 출발 대기",
             "rest_d": "명소 개장 시각에 맞춰 {t}에 출발하도록 일정을 자동 조정했습니다.",
+            "day_rest_t": "T1 터미널에서 개장 시간까지 여유롭게 대기",
+            "day_rest_d": "터미널에서 {w} 쉬었다가 {t}에 출발하면 개장 시간에 딱 맞습니다.",
+            "day_wait_note": "T1 터미널에서 {w} 대기 후 {t}에 출발하도록 구성했습니다.",
             "r_imm_t": "롱탄 공항 수속 진행",
             "r_imm_d": "{ft} 수속 시간 {m}분이 반영되어 있습니다.",
             "ft_dom": "국내선",
@@ -209,6 +218,9 @@ def _timeline_copy(lang: str) -> Dict[str, str]:
             "in_3_d": "遅延の心配なく安心して次のフライトへご搭乗いただけます。",
             "rest_t": "T1トランジットラウンジで夜間休憩",
             "rest_d": "開館時刻に合わせて{t}に出発し、ご希望のスポットを無理なく巡ります。",
+            "day_rest_t": "T1ターミナルで開館時刻まで待機",
+            "day_rest_d": "ターミナル内で{w}ほどゆっくり過ごし、{t}に出発して開館時刻に合わせます。",
+            "day_wait_note": "T1ターミナルで{w}待機後、開館に合わせて{t}に出発する行程です。",
             "r_imm_t": "ロンタン空港出発手続き",
             "r_imm_d": "{ft}の手続きとして{m}分を見込んでいます。",
             "ft_dom": "国内線",
@@ -679,9 +691,15 @@ def calculate_time_budget(
     chosen_spots = [item[0] for item in schedule]
     overnight_shifted = wait_minutes >= 60
     overnight_wait_min = wait_minutes if overnight_shifted else 0
+    is_night_wait = bool(earliest_exit.hour >= 20 or earliest_exit.hour < 6)
+    wait_is_overnight = bool(overnight_shifted and is_night_wait)
     w_h, w_m = divmod(overnight_wait_min, 60)
     w_label = f"{w_h}g {w_m}p" if w_h and w_m else (f"{w_h}g" if w_h else f"{w_m}p")
-    overnight_note = c["overnight_note"].format(w=w_label, t=_hhmm(chosen_depart_dt)) if overnight_shifted else ""
+    if overnight_shifted:
+        note_key = "overnight_note" if is_night_wait else "day_wait_note"
+        overnight_note = c[note_key].format(w=w_label, t=_hhmm(chosen_depart_dt))
+    else:
+        overnight_note = ""
     display_closed_count = 0 if overnight_shifted else first_window_closed_count
 
     max_oneway = max(s["travel_minutes_oneway"] for s in chosen_spots)
@@ -705,11 +723,13 @@ def calculate_time_budget(
         }
     ]
     if overnight_shifted:
+        rt_title = c["rest_t"] if is_night_wait else c["day_rest_t"]
+        rt_desc = (c["rest_d"].format(t=_hhmm(chosen_depart_dt)) if is_night_wait else c["day_rest_d"].format(w=w_label, t=_hhmm(chosen_depart_dt)))
         timeline.append(
             {
                 "time": f"{_hhmm(earliest_exit)} - {_hhmm(chosen_depart_dt)}",
-                "title": c["rest_t"],
-                "detail": c["rest_d"].format(t=_hhmm(chosen_depart_dt)),
+                "title": rt_title,
+                "detail": rt_desc,
                 "type": "terminal",
             }
         )
@@ -788,6 +808,7 @@ def calculate_time_budget(
         "filtered_closed_count": display_closed_count,
         "matched_interest_count": matched_count,
         "overnight_shifted": overnight_shifted,
+        "wait_is_overnight": wait_is_overnight,
         "overnight_note": overnight_note,
         "overnight_wait_minutes": overnight_wait_min,
         "depart_terminal_time": _hhmm(chosen_depart_dt),

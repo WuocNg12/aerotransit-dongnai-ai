@@ -277,6 +277,7 @@ async def analyze_culture_image(
             "staff_card_vi": sample.get("staff_card_vi", ""),
             "pronounce_text": sample.get("pronounce_text", tr["title"]),
             "near_spot_id": sample.get("near_spot_id", ""),
+            "search_area": sample.get("search_area"),
             "mode": mode,
             "is_relevant": True,
         }
@@ -398,15 +399,28 @@ async def analyze_culture_image(
                         "ai_live": bool(model_used),
                         "ai_model": model_used,
                     }
+                title_cleaned_out = _clean_text(str(parsed.get("title", "")))
                 return {
                     "is_relevant": True,
-                    "title": _clean_text(str(parsed.get("title", ""))),
+                    "title": title_cleaned_out,
                     "category_label": _clean_text(str(parsed.get("category_label", ""))),
                     "story": _clean_text(str(parsed.get("story", ""))),
                     "eating_tip": _clean_text(str(parsed.get("eating_tip", ""))),
                     "allergens": [_clean_text(str(a)) for a in (parsed.get("allergens") or [])],
                     "suitability": [_clean_text(str(s)) for s in (parsed.get("suitability") or [])],
-                    "pronounce_text": _clean_text(str(parsed.get("title", ""))),
+                    "pronounce_text": title_cleaned_out,
+                    "near_spot_id": "",
+                    "search_area": {
+                        "lat": 10.7756,
+                        "lng": 106.9551,
+                        "dish_keyword": title_cleaned_out,
+                        "area_label": {
+                            "vi": "Quanh khu vực Long Thành & TP. Đồng Nai",
+                            "en": "Around Long Thanh & Dong Nai City",
+                            "ko": "롱탄 및 동나이시 일대",
+                            "ja": "ロンタン・ドンナイ市周辺",
+                        },
+                    } if mode == "dish" else None,
                     "mode": mode,
                     "ai_live": bool(model_used),
                     "ai_model": model_used,

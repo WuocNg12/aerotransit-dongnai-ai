@@ -100,7 +100,8 @@
       },
       "family_friendly": true,
       "lat": 10.802,
-      "lng": 106.9946
+      "lng": 106.9946,
+      "exact_venue": true
     },
     {
       "id": "lt-quan",
@@ -158,7 +159,8 @@
       },
       "family_friendly": true,
       "lat": 10.7704,
-      "lng": 106.9556
+      "lng": 106.9556,
+      "exact_venue": true
     },
     {
       "id": "lt-hem-khoi",
@@ -217,7 +219,8 @@
       },
       "family_friendly": true,
       "lat": 10.7756,
-      "lng": 106.9551
+      "lng": 106.9551,
+      "exact_venue": true
     },
     {
       "id": "lt-bo-nuong",
@@ -276,7 +279,8 @@
       },
       "family_friendly": false,
       "lat": 10.78,
-      "lng": 106.9543
+      "lng": 106.9543,
+      "exact_venue": true
     },
     {
       "id": "sua-bo-long-thanh",
@@ -336,7 +340,8 @@
       },
       "family_friendly": true,
       "lat": 10.8352,
-      "lng": 106.9344
+      "lng": 106.9344,
+      "exact_venue": true
     },
     {
       "id": "son-tien",
@@ -394,7 +399,8 @@
       },
       "family_friendly": true,
       "lat": 10.8746,
-      "lng": 106.8704
+      "lng": 106.8704,
+      "exact_venue": true
     },
     {
       "id": "bo-cap-vang",
@@ -453,7 +459,8 @@
       },
       "family_friendly": false,
       "lat": 10.6592,
-      "lng": 106.856
+      "lng": 106.856,
+      "exact_venue": true
     },
     {
       "id": "vuon-xoai",
@@ -512,7 +519,8 @@
       },
       "family_friendly": true,
       "lat": 10.9189,
-      "lng": 106.9331
+      "lng": 106.9331,
+      "exact_venue": true
     },
     {
       "id": "giang-dien",
@@ -571,7 +579,8 @@
       },
       "family_friendly": true,
       "lat": 10.9167,
-      "lng": 106.9912
+      "lng": 106.9912,
+      "exact_venue": true
     },
     {
       "id": "thac-da-han",
@@ -632,7 +641,8 @@
       },
       "family_friendly": true,
       "lat": 10.9904,
-      "lng": 107.015
+      "lng": 107.015,
+      "exact_venue": true
     },
     {
       "id": "chua-ong",
@@ -692,7 +702,8 @@
       },
       "family_friendly": true,
       "lat": 10.9299,
-      "lng": 106.8258
+      "lng": 106.8258,
+      "exact_venue": true
     },
     {
       "id": "bien-hoa-pottery",
@@ -752,7 +763,8 @@
       },
       "family_friendly": true,
       "lat": 10.9571,
-      "lng": 106.7831
+      "lng": 106.7831,
+      "exact_venue": true
     },
     {
       "id": "tran-bien-temple",
@@ -812,7 +824,8 @@
       "featured_new": true,
       "family_friendly": true,
       "lat": 10.9645,
-      "lng": 106.8016
+      "lng": 106.8016,
+      "exact_venue": true
     },
     {
       "id": "cha-lui-bien-hoa",
@@ -872,7 +885,8 @@
       },
       "family_friendly": true,
       "lat": 10.9687,
-      "lng": 106.7981
+      "lng": 106.7981,
+      "exact_venue": false
     },
     {
       "id": "cao-minh",
@@ -931,7 +945,8 @@
       },
       "family_friendly": true,
       "lat": 11.0557,
-      "lng": 106.9943
+      "lng": 106.9943,
+      "exact_venue": true
     },
     {
       "id": "buu-long-park",
@@ -991,7 +1006,8 @@
       },
       "family_friendly": true,
       "lat": 10.963,
-      "lng": 106.7937
+      "lng": 106.7937,
+      "exact_venue": true
     },
     {
       "id": "tan-trieu-pomelo",
@@ -1051,7 +1067,8 @@
       },
       "family_friendly": true,
       "lat": 10.9965,
-      "lng": 106.7988
+      "lng": 106.7988,
+      "exact_venue": false
     },
     {
       "id": "vuon-trai-cay-long-khanh",
@@ -1111,7 +1128,8 @@
       },
       "family_friendly": true,
       "lat": 10.9721,
-      "lng": 107.2383
+      "lng": 107.2383,
+      "exact_venue": false
     },
     {
       "id": "tri-an-lake",
@@ -1172,7 +1190,8 @@
       },
       "family_friendly": false,
       "lat": 11.1023,
-      "lng": 107.0413
+      "lng": 107.0413,
+      "exact_venue": true
     },
     {
       "id": "nui-chua-chan",
@@ -1231,7 +1250,8 @@
       },
       "family_friendly": false,
       "lat": 10.9621,
-      "lng": 107.3794
+      "lng": 107.3794,
+      "exact_venue": true
     },
     {
       "id": "suoi-mo-park",
@@ -1291,7 +1311,8 @@
       },
       "family_friendly": true,
       "lat": 11.2291,
-      "lng": 107.4432
+      "lng": 107.4432,
+      "exact_venue": true
     }
   ],
   "ocop_products": [
@@ -1884,7 +1905,7 @@
       "group": "food",
       "spice_level": 1,
       "image": "./images/lens-goi-ca.jpg",
-      "near_spot_id": "tan-trieu-pomelo",
+      "near_spot_id": "",
       "title_short": {
         "vi": "Gỏi cá Biên Hòa",
         "en": "Bien Hoa Fish Salad",
@@ -1960,6 +1981,17 @@
           "story": "新鮮な川魚に香ばしい煎り米粉を合わせ、生野菜とライスペーパーでいただく名物です。",
           "eating_tip": "ハーブと一緒に巻いてタレを軽くつけてどうぞ。"
         }
+      },
+      "search_area": {
+        "lat": 10.945,
+        "lng": 106.835,
+        "dish_keyword": "gỏi cá",
+        "area_label": {
+          "vi": "Khu vực ven sông Biên Hòa",
+          "en": "Bien Hoa Riverside Area",
+          "ko": "비엔호아 강변 구역",
+          "ja": "ビエンホア川沿いエリア"
+        }
       }
     },
     {
@@ -1967,7 +1999,7 @@
       "group": "food",
       "spice_level": 0,
       "image": "./images/lens-goi-buoi.jpg",
-      "near_spot_id": "tan-trieu-pomelo",
+      "near_spot_id": "",
       "title_short": {
         "vi": "Gỏi bưởi Tân Triều",
         "en": "Pomelo Salad",
@@ -2042,6 +2074,17 @@
           "title": "タンチエウ産ポメロサラダ",
           "story": "爽やかなポメロ果肉に海老とハーブ、ピーナッツを合わせた名物前菜です。",
           "eating_tip": "えびせんべいに乗せてお召し上がりください。"
+        }
+      },
+      "search_area": {
+        "lat": 10.9965,
+        "lng": 106.7988,
+        "dish_keyword": "gỏi bưởi",
+        "area_label": {
+          "vi": "Khu vực Cù lao Tân Triều",
+          "en": "Tan Trieu Pomelo Islet",
+          "ko": "떤찌에우 자몽 마을",
+          "ja": "タンチエウ文旦村エリア"
         }
       }
     },
@@ -2129,7 +2172,7 @@
       "group": "food",
       "spice_level": 0,
       "image": "./images/lens-lau-kho-qua.jpg",
-      "near_spot_id": "lt-hem-khoi",
+      "near_spot_id": "",
       "title_short": {
         "vi": "Lẩu khổ qua rừng",
         "en": "Wild Bitter-Melon Hotpot",
@@ -2201,6 +2244,17 @@
           "story": "豚肉と魚のすり身を詰めた野生ゴーヤと若葉を澄んだ旨味スープで煮込み、白い米粉麺（ブン）といただくご当地回復鍋です。",
           "eating_tip": "野菜はさっと火を通すだけで、ほろ苦さと後味の甘みが引き立ちます。"
         }
+      },
+      "search_area": {
+        "lat": 10.953,
+        "lng": 107.243,
+        "dish_keyword": "lẩu khổ qua rừng",
+        "area_label": {
+          "vi": "Khu vực Long Khánh",
+          "en": "Long Khanh Area",
+          "ko": "롱칸 구역",
+          "ja": "ロンカンエリア"
+        }
       }
     },
     {
@@ -2208,7 +2262,7 @@
       "group": "food",
       "spice_level": 0,
       "image": "./images/lens-ga-hap-buoi.jpg",
-      "near_spot_id": "tan-trieu-pomelo",
+      "near_spot_id": "",
       "title_short": {
         "vi": "Gà hấp bưởi Tân Triều",
         "en": "Pomelo-Steamed Chicken",
@@ -2276,6 +2330,17 @@
           "story": "くり抜いたポメロの実と若葉で地鶏を蒸し上げた香り高い名物です。",
           "eating_tip": "辛さがなく柔らかいため、お子様やご年配の方にも最適です。"
         }
+      },
+      "search_area": {
+        "lat": 10.9965,
+        "lng": 106.7988,
+        "dish_keyword": "gà hấp bưởi",
+        "area_label": {
+          "vi": "Khu vực Cù lao Tân Triều",
+          "en": "Tan Trieu Pomelo Islet",
+          "ko": "떤찌에우 자몽 마을",
+          "ja": "タンチエウ文旦村エリア"
+        }
       }
     },
     {
@@ -2283,7 +2348,7 @@
       "group": "food",
       "spice_level": 0,
       "image": "./images/lens-trai-cay.jpg",
-      "near_spot_id": "vuon-xoai",
+      "near_spot_id": "",
       "title_short": {
         "vi": "Trái cây vườn Long Khánh",
         "en": "Orchard Tropical Fruits",
@@ -2350,6 +2415,17 @@
           "title": "ロンカイン赤土フルーツ",
           "story": "赤土の恵みが育む濃厚なジャックフルーツやランブータン、ドリアンが名産です。",
           "eating_tip": "機内には密閉ドライフルーツをお選びください。"
+        }
+      },
+      "search_area": {
+        "lat": 10.9721,
+        "lng": 107.2383,
+        "dish_keyword": "vườn trái cây",
+        "area_label": {
+          "vi": "Khu vực Bình Lộc, Long Khánh",
+          "en": "Binh Loc Orchard Zone, Long Khanh",
+          "ko": "롱칸 빈록 과수원 구역",
+          "ja": "ロンカン・ビンロック果樹園エリア"
         }
       }
     },
@@ -2508,7 +2584,7 @@
       "group": "food",
       "spice_level": 1,
       "image": "./images/lens-cha-lui.jpg",
-      "near_spot_id": "cha-lui-bien-hoa",
+      "near_spot_id": "",
       "title_short": {
         "vi": "Chả lụi Biên Hòa",
         "en": "Bien Hoa Cha Lui",
@@ -2583,6 +2659,17 @@
           "title": "ビエンホア チャールイ（炭火焼き包み串）",
           "story": "フインヴァンゲー通り名物の炭火焼き串。パリパリに焼いた海老豚包みを生野菜や青マンゴー、濃厚ピーナッツタレと味わいます。",
           "eating_tip": "熱々を青マンゴーと一緒に巻き、タレをたっぷりつけてどうぞ。"
+        }
+      },
+      "search_area": {
+        "lat": 10.9687,
+        "lng": 106.7981,
+        "dish_keyword": "chả lụi",
+        "area_label": {
+          "vi": "Đường Huỳnh Văn Nghệ, Bửu Long",
+          "en": "Huynh Van Nghe St, Buu Long",
+          "ko": "부우롱 후인반응에 거리",
+          "ja": "ブウロン・フインヴァンゲ通り"
         }
       }
     },

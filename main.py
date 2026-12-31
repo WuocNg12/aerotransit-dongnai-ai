@@ -5,11 +5,13 @@ Máy chủ FastAPI cho dự án AeroTransit DongNai (Đội AEROTRANSIT, DNTU).
 
 from __future__ import annotations
 
+import math
 import os
 import random
 import re
 import string
 import sys
+import unicodedata
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -46,6 +48,19 @@ _TTS_CACHE: Dict[str, bytes] = {}
 _TTS_MAX_CACHE = 64
 _ROUTE_CACHE: Dict[str, Dict[str, Any]] = {}
 _ROUTE_MAX_CACHE = 256
+_NEARBY_CACHE: Dict[str, Dict[str, Any]] = {}
+_NEARBY_MAX_CACHE = 128
+
+_EXCLUDED_FASTFOOD = (
+    "kfc",
+    "lotteria",
+    "jollibee",
+    "mcdonald",
+    "domino",
+    "pizza hut",
+    "highlands",
+    "starbucks",
+)
 
 VIETQR_BANK_INFO = {
     "bank_name": "Vietcombank",
@@ -128,6 +143,15 @@ class RouteRequest(BaseModel):
     points: List[List[float]] = Field(..., min_length=2, max_length=10)
 
 
+class NearbyEateryRequest(BaseModel):
+    lat: float = Field(..., ge=-90.0, le=90.0)
+    lng: float = Field(..., ge=-180.0, le=180.0)
+    radius_m: int = Field(default=3200, ge=500, le=10000)
+    dish_keyword: str = Field(default="", max_length=120)
+    strict_dish: bool = Field(default=False)
+    language: str = Field(default="vi")
+
+
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
@@ -193,6 +217,175 @@ async def text_to_speech(text: str, lang: str = "vi"):
 @app.get("/api/catalog")
 async def get_catalog():
     return load_catalog()
+
+
+def _haversine_km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
+    r = 6371.0
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp = math.radians(lat2 - lat1)
+    dl = math.radians(lng2 - lng1)
+    a = math.sin(dp / 2.0) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0) ** 2
+    return 2.0 * r * math.asin(math.sqrt(a))
+
+
+def _norm_vi(text: str) -> str:
+    s = (text or "").lower().replace("đ", "d")
+    s = unicodedata.normalize("NFD", s)
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+@app.post("/api/nearby-eateries")
+async def search_nearby_eateries(req: NearbyEateryRequest):
+    lang = req.language if req.language in ("vi", "en", "ko", "ja") else "vi"
+    kw_raw = (req.dish_keyword or "").strip()
+    kw_norm = _norm_vi(kw_raw)
+    radius_km = req.radius_m / 1000.0
+    cache_key = f"{req.lat:.3f},{req.lng:.3f}|{req.radius_m}|{kw_norm}|{int(req.strict_dish)}|{lang}"
+    cached = _NEARBY_CACHE.get(cache_key)
+    if cached:
+        return cached
+
+    search_q = f"{kw_raw} Đồng Nai".strip() if kw_raw else "quán ăn ngon gần đây"
+    gmaps_fallback = f"https://www.google.com/maps/search/?api=1&query={quote(search_q)}/@{req.lat:.5f},{req.lng:.5f},14z"
+
+    no_data_msgs = {
+        "vi": "Chưa có dữ liệu quán ăn nào gần đây",
+        "en": "No nearby eatery data available for this area yet",
+        "ko": "이 주변에 등록된 식당 데이터가 아직 없습니다",
+        "ja": "この周辺の飲食店データはまだありません",
+    }
+    found_msgs = {
+        "vi": "Đã tìm thấy {n} quán ăn gần khu vực này",
+        "en": "Found {n} eateries near this area",
+        "ko": "인근 식당 {n}곳을 찾았습니다",
+        "ja": "周辺の飲食店を{n}件見つけました",
+    }
+
+    candidates: List[Dict[str, Any]] = []
+    seen_names: set[str] = set()
+
+    # 1. Tìm trong danh mục quán ăn đã xác minh của dự án
+    catalog = load_catalog()
+    for dest in catalog.get("destinations", []):
+        if not dest.get("exact_venue", True):
+            continue
+        tags = set(dest.get("tags") or [])
+        if not tags.intersection({"food", "streetfood", "cafe"}):
+            continue
+        d_lat = dest.get("lat")
+        d_lng = dest.get("lng")
+        if not isinstance(d_lat, (int, float)) or not isinstance(d_lng, (int, float)):
+            continue
+        dist_km = _haversine_km(req.lat, req.lng, float(d_lat), float(d_lng))
+        if dist_km > radius_km:
+            continue
+        name_vi = (dest.get("name") or {}).get("vi", "")
+        if req.strict_dish and kw_norm:
+            haystack = _norm_vi(
+                " ".join(
+                    [
+                        name_vi,
+                        (dest.get("highlights") or {}).get("vi", ""),
+                        (dest.get("detail_desc") or {}).get("vi", ""),
+                    ]
+                )
+            )
+            if kw_norm not in haystack:
+                continue
+        n_key = _norm_vi(name_vi)
+        if not n_key or n_key in seen_names:
+            continue
+        seen_names.add(n_key)
+        hrs = "24/24" if dest.get("is_24h") else f"{dest.get('open_time', '')} - {dest.get('close_time', '')}"
+        addr_txt = (dest.get("address") or {}).get(lang) or (dest.get("address") or {}).get("vi", "")
+        name_loc = (dest.get("name") or {}).get(lang) or name_vi
+        candidates.append(
+            {
+                "name": name_loc,
+                "lat": float(d_lat),
+                "lng": float(d_lng),
+                "distance_km": round(dist_km, 1),
+                "address": addr_txt,
+                "hours": hrs,
+                "source": "catalog",
+                "gmaps_url": f"https://www.google.com/maps/search/?api=1&query={quote(f'{name_vi} {d_lat},{d_lng}')}",
+            }
+        )
+
+    # 2. Tìm thêm quán ăn địa phương từ dữ liệu OpenStreetMap Overpass
+    ov_query = (
+        f'[out:json][timeout:4];'
+        f'(node["amenity"~"restaurant|food_court"](around:{req.radius_m},{req.lat:.5f},{req.lng:.5f});'
+        f'way["amenity"~"restaurant|food_court"](around:{req.radius_m},{req.lat:.5f},{req.lng:.5f}););'
+        f'out center 18;'
+    )
+    client_kwargs: Dict[str, Any] = {"timeout": 4.2, "follow_redirects": True}
+    if sys.platform == "win32":
+        client_kwargs["transport"] = httpx.AsyncHTTPTransport(local_address="0.0.0.0")
+    try:
+        async with httpx.AsyncClient(**client_kwargs) as client:
+            ov_resp = await client.post(
+                "https://overpass-api.de/api/interpreter",
+                content=f"data={ov_query}",
+                headers={
+                    "User-Agent": "AeroTransitDongNai/1.0 (25710747@dntu.edu.vn)",
+                    "Accept": "application/json",
+                    "Content-Type": "application/x-www-form-urlencoded",
+                },
+            )
+        if ov_resp.status_code == 200:
+            for el in ov_resp.json().get("elements", []):
+                tags = el.get("tags") or {}
+                name = (tags.get("name") or "").strip()
+                if not name:
+                    continue
+                n_key = _norm_vi(name)
+                if not n_key or n_key in seen_names:
+                    continue
+                if any(ff in n_key for ff in _EXCLUDED_FASTFOOD):
+                    continue
+                if req.strict_dish and kw_norm:
+                    cuisine_norm = _norm_vi(str(tags.get("cuisine", "")))
+                    if kw_norm not in n_key and kw_norm not in cuisine_norm:
+                        continue
+                e_lat = el.get("lat") if el.get("lat") is not None else (el.get("center") or {}).get("lat")
+                e_lng = el.get("lon") if el.get("lon") is not None else (el.get("center") or {}).get("lon")
+                if e_lat is None or e_lng is None:
+                    continue
+                dist_km = _haversine_km(req.lat, req.lng, float(e_lat), float(e_lng))
+                seen_names.add(n_key)
+                street = (tags.get("addr:street") or "").strip()
+                addr_str = street if street else f"{round(dist_km, 1)} km"
+                candidates.append(
+                    {
+                        "name": name,
+                        "lat": round(float(e_lat), 5),
+                        "lng": round(float(e_lng), 5),
+                        "distance_km": round(dist_km, 1),
+                        "address": addr_str,
+                        "hours": (tags.get("opening_hours") or "").strip(),
+                        "source": "osm",
+                        "gmaps_url": f"https://www.google.com/maps/search/?api=1&query={quote(f'{name} {e_lat},{e_lng}')}",
+                    }
+                )
+    except Exception:
+        pass
+
+    candidates.sort(key=lambda x: x["distance_km"])
+    top_items = candidates[:4]
+    found = len(top_items) > 0
+    result = {
+        "ok": True,
+        "found": found,
+        "items": top_items,
+        "message": found_msgs[lang].format(n=len(top_items)) if found else no_data_msgs[lang],
+        "gmaps_search_url": gmaps_fallback,
+    }
+    if len(_NEARBY_CACHE) >= _NEARBY_MAX_CACHE:
+        _NEARBY_CACHE.pop(next(iter(_NEARBY_CACHE)))
+    _NEARBY_CACHE[cache_key] = result
+    return result
 
 
 @app.post("/api/route")

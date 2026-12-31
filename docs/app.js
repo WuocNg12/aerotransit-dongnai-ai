@@ -125,7 +125,25 @@ const I18N = {
     deck_title: "Thiết lập nhanh lịch trình nối chuyến",
     deck_sub: "Chọn thời gian chờ và đúng chủ đề bạn muốn trải nghiệm",
     deck_badge: "Chuẩn giờ mở cửa thực tế",
-    ex_toggle_sub: "Xem trọn bộ 21 điểm đến, đặc sản, giá vé và giờ mở cửa",
+    res_zone_badge: "KẾT QUẢ LỊCH TRÌNH CỦA BẠN",
+    chat_zone_badge: "CHATBOT HỖ TRỢ",
+    chat_intro_sender: "Trợ lý AeroTransit • Tóm tắt & hỗ trợ",
+    preview_zone_badge: "DANH MỤC THAM KHẢO • XEM TRƯỚC 21 ĐIỂM ĐẾN",
+    res_cfg_tpl: "Nối chuyến {h}h • {a} - {b}",
+    leg_day_wait: "Chờ tại T1",
+    map_nearby_btn: "Quán ăn gần đây",
+    map_nearby_loading: "Đang tìm quán ăn gần khu vực này...",
+    nearby_no_data: "Chưa có dữ liệu quán ăn nào gần đây",
+    nearby_try_gmaps: "Tìm thử trên Google Maps",
+    btn_find_nearby: "Tìm quán ăn gần nhất",
+    btn_find_nearby_zone: "Tìm quán ăn gần khu vực này",
+    area_zone_badge: "Khu vực đặc sản",
+    near_area_lbl: "Khu vực thưởng thức gợi ý (chưa gắn quán cố định)",
+    st_type_terminal: "Tại sân bay T1",
+    st_type_transit: "Di chuyển",
+    st_type_spot: "Điểm tham quan / Ăn uống",
+    st_type_alert: "Mốc quay về an toàn",
+    ex_toggle_sub: "Danh sách tra cứu tham khảo toàn bộ 21 điểm đến (độc lập với lịch trình của bạn)",
     ex_count_pill: "21 điểm đến",
     ex_open_btn: "Xem danh sách",
     ex_close_btn: "Thu gọn",
@@ -392,6 +410,24 @@ const I18N = {
     deck_title: "Quick layover planner",
     deck_sub: "Pick your transit window and exact experience theme",
     deck_badge: "Live opening hours synced",
+    res_zone_badge: "YOUR ITINERARY RESULTS",
+    chat_zone_badge: "SUPPORT CHATBOT",
+    chat_intro_sender: "AeroTransit Assistant • Summary & Support",
+    preview_zone_badge: "REFERENCE CATALOG • PREVIEW ALL 21 VENUES",
+    res_cfg_tpl: "{h}h layover • {a} - {b}",
+    leg_day_wait: "Wait at T1",
+    map_nearby_btn: "Nearby eateries",
+    map_nearby_loading: "Searching nearby eateries...",
+    nearby_no_data: "No nearby eatery data available for this area yet",
+    nearby_try_gmaps: "Search on Google Maps",
+    btn_find_nearby: "Find nearest eateries",
+    btn_find_nearby_zone: "Find eateries near this area",
+    area_zone_badge: "Specialty area",
+    near_area_lbl: "Suggested area (no fixed eatery assigned)",
+    st_type_terminal: "At Terminal 1",
+    st_type_transit: "Transit",
+    st_type_spot: "Stop / Dining",
+    st_type_alert: "Safe return cutoff",
     ex_toggle_sub: "Browse all 21 spots, food, ticket prices & opening hours",
     ex_count_pill: "21 venues",
     ex_open_btn: "Open catalog",
@@ -645,6 +681,24 @@ const I18N = {
     deck_title: "빠른 환승 일정 설정",
     deck_sub: "대기 시간과 원하는 테마를 선택하세요",
     deck_badge: "실시간 운영시간 연동",
+    res_zone_badge: "내 환승 일정 결과",
+    chat_zone_badge: "지원 챗봇",
+    chat_intro_sender: "AeroTransit 도우미 • 요약 및 상담",
+    preview_zone_badge: "참고 목록 • 전체 21곳 미리보기",
+    res_cfg_tpl: "{h}시간 환승 • {a} - {b}",
+    leg_day_wait: "T1 대기",
+    map_nearby_btn: "주변 식당",
+    map_nearby_loading: "주변 식당 검색 중...",
+    nearby_no_data: "이 주변에 등록된 식당 데이터가 아직 없습니다",
+    nearby_try_gmaps: "Google 지도에서 찾기",
+    btn_find_nearby: "가까운 식당 찾기",
+    btn_find_nearby_zone: "이 지역 주변 식당 찾기",
+    area_zone_badge: "특산 구역",
+    near_area_lbl: "추천 구역 (지정 식당 미등록)",
+    st_type_terminal: "T1 공항 내",
+    st_type_transit: "이동",
+    st_type_spot: "방문 / 식사",
+    st_type_alert: "안전 복귀 기준",
     ex_toggle_sub: "21개 명소·맛집·입장료·운영시간 전체 보기",
     ex_count_pill: "21곳",
     ex_open_btn: "목록 열기",
@@ -874,6 +928,24 @@ const I18N = {
     deck_title: "乗り継ぎプランをすぐ作成",
     deck_sub: "滞在時間とご希望のテーマをお選びください",
     deck_badge: "実際の営業時間に連動",
+    res_zone_badge: "あなたの乗り継ぎプラン結果",
+    chat_zone_badge: "サポートチャット",
+    chat_intro_sender: "AeroTransit アシスタント • 要約と案内",
+    preview_zone_badge: "参考カタログ • 全21スポット事前プレビュー",
+    res_cfg_tpl: "{h}時間滞在 • {a} - {b}",
+    leg_day_wait: "T1待機",
+    map_nearby_btn: "周辺の飲食店",
+    map_nearby_loading: "周辺の飲食店を検索中...",
+    nearby_no_data: "この周辺の飲食店データはまだありません",
+    nearby_try_gmaps: "Googleマップで探す",
+    btn_find_nearby: "近くの飲食店を探す",
+    btn_find_nearby_zone: "このエリアの飲食店を探す",
+    area_zone_badge: "名物エリア",
+    near_area_lbl: "おすすめエリア（固定店舗未登録）",
+    st_type_terminal: "T1ターミナル内",
+    st_type_transit: "移動",
+    st_type_spot: "観光 / 食事",
+    st_type_alert: "帰着リミット",
     ex_toggle_sub: "全21スポット・料金・営業時間をまとめて見る",
     ex_count_pill: "21スポット",
     ex_open_btn: "一覧を開く",
@@ -1147,11 +1219,13 @@ const state = {
   mapReturnLayer: null,
   mapMarkerLayer: null,
   mapUserLayer: null,
+  mapEateryLayer: null,
   mapSpotMarkers: {},
   mapSatellite: false,
   mapOpen: false,
   mapUserToggled: false,
   mapFocusMode: "route",
+  focusedSpotId: null,
   mapRouteReqId: 0,
   routeCache: new Map(),
   lastRoadBoundsPts: [],
@@ -1638,12 +1712,14 @@ function bindEvents() {
     document.getElementById("toggleAdvBtn").setAttribute("aria-expanded", String(open));
   });
 
-  // Collapsible timeline
+  // Collapsible timeline (mở sẵn mặc định)
   document.getElementById("toggleTimelineBtn").addEventListener("click", () => {
     const tl = document.getElementById("timelineList");
     const open = tl.classList.contains("hidden");
     tl.classList.toggle("hidden", !open);
     document.getElementById("toggleTimelineBtn").setAttribute("aria-expanded", String(open));
+    const lbl = document.getElementById("timelineToggleLabel");
+    if (lbl) lbl.textContent = open ? t("map_close_btn") : t("map_open_btn");
   });
 
   document.getElementById("useNowBtn").addEventListener("click", () => {
@@ -1734,7 +1810,24 @@ function bindEvents() {
     setAeroMapOpen(!state.mapOpen, true);
   });
   document.getElementById("mapLocateBtn")?.addEventListener("click", locateCustomerOnMap);
+  document.getElementById("mapNearbyBtn")?.addEventListener("click", searchNearbyOnMap);
+  document.getElementById("lensFindNearbyBtn")?.addEventListener("click", () => {
+    if (state.currentLensData?.search_area) loadLensNearbyEateries(state.currentLensData.search_area, true);
+  });
+  document.getElementById("spotDetailNearbyBtn")?.addEventListener("click", async () => {
+    const s = state.activeSpotDetail;
+    const outBox = document.getElementById("spotDetailNearbyResult");
+    const btn = document.getElementById("spotDetailNearbyBtn");
+    if (!s || !outBox || !btn) return;
+    btn.disabled = true;
+    outBox.classList.remove("hidden");
+    outBox.innerHTML = `<div class="nearby-empty-msg">${escapeHtml(t("map_nearby_loading"))}</div>`;
+    const res = await fetchNearbyEateries(s.lat, s.lng, "", false, 3500);
+    outBox.innerHTML = renderNearbyResultsHtml(res);
+    btn.disabled = false;
+  });
   document.getElementById("mapFitRouteBtn")?.addEventListener("click", () => {
+    state.focusedSpotId = null;
     state.mapFocusMode = "route";
     syncUserFocusChips();
     fitAeroMapBounds();
@@ -2300,19 +2393,22 @@ function renderPlan(plan) {
     : (b.arrive_airport_time || b.must_return_depart_time);
   document.getElementById("arrTimeEcho").textContent = b.arrival_time;
   document.getElementById("nextFlightClock").textContent = b.next_flight_time;
+  const cfgEcho = document.getElementById("resConfigEcho");
+  if (cfgEcho) cfgEcho.textContent = t("res_cfg_tpl", { h: state.layoverHours, a: b.arrival_time, b: b.next_flight_time });
   document.getElementById("aiStoryText").textContent = plan.ai_story || t("sub_safe");
   document.getElementById("timelineSafeChip").textContent = t("chip_safe", { m: b.safety_buffer_minutes });
 
   const total = Math.max(1, b.total_minutes);
   const airport = b.immigration_minutes + b.security_return_minutes;
   const ovWait = isSafe ? 0 : (b.overnight_wait_minutes || 0);
+  const waitLbl = plan.wait_is_overnight ? t("leg_overnight") : t("leg_day_wait");
   const playMin = isSafe ? b.experience_minutes : Math.min(b.experience_minutes, Math.max(0, total - airport - ovWait - b.roundtrip_travel_minutes - b.safety_buffer_minutes));
   const bufferTotal = isSafe ? 0 : Math.max(b.safety_buffer_minutes, total - airport - ovWait - b.roundtrip_travel_minutes - playMin);
   const segs = isSafe
     ? [{ label: t("leg_airport"), min: b.security_return_minutes, color: "#0B1F38" }, { label: t("leg_play"), min: b.experience_minutes, color: "#FDE68A" }]
     : [
         { label: t("leg_airport"), min: airport, color: "#0B1F38" },
-        ...(ovWait > 0 ? [{ label: t("leg_overnight"), min: ovWait, color: "#64748B" }] : []),
+        ...(ovWait > 0 ? [{ label: waitLbl, min: ovWait, color: "#64748B" }] : []),
         { label: t("leg_travel"), min: b.roundtrip_travel_minutes, color: "#38BDF8" },
         { label: t("leg_buffer"), min: bufferTotal, color: "#FBBF24" },
         { label: t("leg_play"), min: playMin, color: "#34D399" },
@@ -2349,6 +2445,7 @@ function renderPlan(plan) {
           <span class="photo-pill-bl num">${s.hours_label || ""}</span>
         </div>
         <div class="spot-body">
+          ${s.exact_venue === false ? `<span class="area-zone-pill">${escapeHtml(t("area_zone_badge"))}</span>` : ""}
           <h4 class="is-clickable" data-spot-detail="${s.id}">${escapeHtml(loc(s.name))}</h4>
           <p>${escapeHtml(loc(s.highlights))}</p>
           <div class="spot-meta-simple num">${s.distance_km} km • ${escapeHtml(loc(s.ticket_note))}${s.phone ? ` • ${escapeHtml(s.phone)}` : ""}</div>
@@ -2381,16 +2478,28 @@ function renderPlan(plan) {
     if (!state.mapUserToggled) {
       setAeroMapOpen(window.innerWidth > 768, false);
     }
+    state.focusedSpotId = null;
+    document.getElementById("mapNearbyBar")?.classList.add("hidden");
+    document.getElementById("mapNearbyBtn")?.classList.remove("active");
     renderAeroMap(plan);
   } else {
     sec.classList.add("hidden");
     mapCard?.classList.add("hidden");
   }
 
+  const stLabels = {
+    terminal: t("st_type_terminal"),
+    transit: t("st_type_transit"),
+    spot: t("st_type_spot"),
+    alert: t("st_type_alert"),
+  };
   document.getElementById("timelineList").innerHTML = (plan.timeline || []).map((st) => `
     <div class="step-row type-${st.type}">
-      <div class="step-time num">${st.time}</div>
-      <div class="step-card"><strong>${st.title}</strong><p>${st.detail}</p></div>
+      <div class="step-head-line">
+        <span class="step-time num">${escapeHtml(st.time)}</span>
+        <span class="step-type-tag">${escapeHtml(stLabels[st.type] || "")}</span>
+      </div>
+      <div class="step-card"><strong>${escapeHtml(st.title)}</strong><p>${escapeHtml(st.detail)}</p></div>
     </div>`).join("");
 }
 
@@ -2487,6 +2596,7 @@ function ensureAeroMap() {
     state.mapReturnLayer = window.L.layerGroup().addTo(state.map);
     state.mapRouteLayer = window.L.layerGroup().addTo(state.map);
     state.mapUserLayer = window.L.layerGroup().addTo(state.map);
+    state.mapEateryLayer = window.L.layerGroup().addTo(state.map);
     state.mapMarkerLayer = window.L.layerGroup().addTo(state.map);
   }
   return state.map;
@@ -2784,13 +2894,22 @@ async function renderAeroMap(plan) {
       });
       const mk = L.marker([s.lat, s.lng], { icon: stopIcon, zIndexOffset: 600 + idx })
         .bindTooltip(`${no}. ${escapeHtml(shortName)}`, { direction: "top", offset: [0, -16], className: "aero-pin-tip" })
-        .bindPopup(buildSpotPopupHtml(s, true), { autoPanPaddingTopLeft: [16, 48], autoPanPaddingBottomRight: [16, 20] })
+        .bindPopup(buildSpotPopupHtml(s, true), {
+          autoPan: true,
+          keepInView: true,
+          autoPanPaddingTopLeft: [24, 56],
+          autoPanPaddingBottomRight: [24, 24],
+        })
         .addTo(state.mapMarkerLayer);
       mk.on("popupopen", () => {
+        state.focusedSpotId = s.id;
         setTimeout(() => {
           const rm = document.querySelector(`[data-pop-remove="${s.id}"]`);
           if (rm) rm.addEventListener("click", () => { map.closePopup(); removeSpotFromPlan(s.id); });
         }, 20);
+      });
+      mk.on("popupclose", () => {
+        if (state.focusedSpotId === s.id) state.focusedSpotId = null;
       });
       state.mapSpotMarkers[s.id] = mk;
     });
@@ -2868,8 +2987,9 @@ async function renderAeroMap(plan) {
   if (state.userCoords) {
     await updateUserRouteOnMap(reqId);
   }
-  if (reqId === state.mapRouteReqId && state.map && state.mapOpen) {
+  if (reqId === state.mapRouteReqId && state.map && state.mapOpen && !state.focusedSpotId) {
     setTimeout(() => {
+      if (state.focusedSpotId) return;
       state.map.invalidateSize();
       fitAeroMapBounds();
     }, 120);
@@ -2879,6 +2999,7 @@ async function renderAeroMap(plan) {
 function focusSpotOnAeroMap(spotId, shouldScroll = true) {
   const card = document.getElementById("aeroMapCard");
   if (!card) return;
+  state.focusedSpotId = spotId;
   if (!state.mapOpen) setAeroMapOpen(true, true);
   if (shouldScroll) card.scrollIntoView({ behavior: "smooth", block: "center" });
 
@@ -2891,10 +3012,130 @@ function focusSpotOnAeroMap(spotId, shouldScroll = true) {
     state.map.invalidateSize();
     const mk = state.mapSpotMarkers[spotId];
     if (mk) {
-      state.map.setView(mk.getLatLng(), 15, { animate: true });
+      const target = mk.getLatLng();
+      state.map.setView([target.lat + 0.008, target.lng], 14, { animate: false });
       mk.openPopup();
     }
-  }, 320);
+  }, 340);
+}
+
+async function fetchNearbyEateries(lat, lng, dishKeyword = "", strictDish = false, radiusM = 3200) {
+  if (!state.useBackend) {
+    return {
+      ok: true,
+      found: false,
+      items: [],
+      message: t("nearby_no_data"),
+      gmaps_search_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dishKeyword || "quán ăn ngon")}/@${lat},${lng},14z`,
+    };
+  }
+  try {
+    const resp = await fetch("/api/nearby-eateries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        lat: Number(lat),
+        lng: Number(lng),
+        radius_m: radiusM,
+        dish_keyword: dishKeyword || "",
+        strict_dish: Boolean(strictDish),
+        language: state.lang,
+      }),
+    });
+    if (!resp.ok) throw new Error("nearby_err");
+    return await resp.json();
+  } catch (_) {
+    return {
+      ok: true,
+      found: false,
+      items: [],
+      message: t("nearby_no_data"),
+      gmaps_search_url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(dishKeyword || "quán ăn ngon")}/@${lat},${lng},14z`,
+    };
+  }
+}
+
+function renderNearbyResultsHtml(res) {
+  if (!res || !res.found || !res.items?.length) {
+    const gmLink = res?.gmaps_search_url
+      ? `<a class="nearby-gmaps-fallback" href="${escapeHtml(res.gmaps_search_url)}" target="_blank" rel="noopener">${escapeHtml(t("nearby_try_gmaps"))} &rarr;</a>`
+      : "";
+    return `<div class="nearby-empty-msg"><span>${escapeHtml(res?.message || t("nearby_no_data"))}</span>${gmLink}</div>`;
+  }
+  return `<div class="nearby-list">${res.items.map((it) => `
+    <div class="nearby-row">
+      <div class="nearby-row-info">
+        <strong>${escapeHtml(it.name)}</strong>
+        <small class="num">${it.distance_km} km${it.address ? ` • ${escapeHtml(it.address)}` : ""}${it.hours ? ` • ${escapeHtml(it.hours)}` : ""}</small>
+      </div>
+      <a class="nearby-row-link" href="${escapeHtml(it.gmaps_url)}" target="_blank" rel="noopener">${escapeHtml(t("btn_directions"))}</a>
+    </div>`).join("")}</div>`;
+}
+
+async function searchNearbyOnMap() {
+  const btn = document.getElementById("mapNearbyBtn");
+  const bar = document.getElementById("mapNearbyBar");
+  if (!bar) return;
+  const spots = state.lastPlan?.selected_destinations || [];
+  const targetSpot = spots.find((s) => s.id === state.focusedSpotId) || spots[0];
+  const anchor = targetSpot ? { lat: targetSpot.lat, lng: targetSpot.lng } : getLtiaCoords();
+
+  if (!state.mapOpen) setAeroMapOpen(true, true);
+  ensureAeroMap();
+  if (btn) btn.disabled = true;
+  bar.classList.remove("hidden");
+  bar.textContent = t("map_nearby_loading");
+  state.mapEateryLayer?.clearLayers();
+
+  const res = await fetchNearbyEateries(anchor.lat, anchor.lng, "", false, 3500);
+  if (btn) {
+    btn.disabled = false;
+    btn.classList.toggle("active", Boolean(res.found));
+  }
+  if (!res.found || !res.items?.length) {
+    bar.innerHTML = `<div class="nearby-empty-msg"><span>${escapeHtml(res.message || t("nearby_no_data"))}</span><a class="nearby-gmaps-fallback" href="${escapeHtml(res.gmaps_search_url || "https://www.google.com/maps")}" target="_blank" rel="noopener">${escapeHtml(t("nearby_try_gmaps"))} &rarr;</a></div>`;
+    return;
+  }
+
+  bar.innerHTML = `<div>${escapeHtml(res.message)}</div><div class="map-nearby-chips">${res.items.map((it, i) => `<button type="button" class="map-nearby-chip" data-eatery-idx="${i}">${escapeHtml(it.name)} (${it.distance_km} km)</button>`).join("")}</div>`;
+  const markers = [];
+  if (state.map && window.L && state.mapEateryLayer) {
+    res.items.forEach((it) => {
+      const icon = window.L.divIcon({
+        className: "",
+        html: `<div class="aero-pin-eatery">${AERO_ICONS.dining}</div>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14],
+      });
+      const mk = window.L.marker([it.lat, it.lng], { icon, zIndexOffset: 750 })
+        .bindPopup(`<div class="aero-pop-card"><div class="aero-pop-body"><strong>${escapeHtml(it.name)}</strong><div class="aero-pop-meta">${it.distance_km} km • ${escapeHtml(it.address || "")}</div><div class="aero-pop-actions"><a class="aero-pop-dir" href="${escapeHtml(it.gmaps_url)}" target="_blank" rel="noopener">${escapeHtml(t("btn_directions"))}</a></div></div></div>`, { autoPan: true, keepInView: true, autoPanPaddingTopLeft: [24, 52] })
+        .addTo(state.mapEateryLayer);
+      markers.push(mk);
+    });
+  }
+  bar.querySelectorAll("[data-eatery-idx]").forEach((ch) => {
+    ch.addEventListener("click", () => {
+      const mk = markers[Number(ch.dataset.eateryIdx)];
+      if (state.map && mk) {
+        state.map.setView(mk.getLatLng(), 15, { animate: true });
+        mk.openPopup();
+      }
+    });
+  });
+}
+
+async function loadLensNearbyEateries(area, showToastIfEmpty = false) {
+  const box = document.getElementById("lensNearbyResult");
+  const btn = document.getElementById("lensFindNearbyBtn");
+  if (!box || !area) return;
+  if (btn) btn.disabled = true;
+  box.classList.remove("hidden");
+  box.innerHTML = `<div class="nearby-empty-msg">${escapeHtml(t("map_nearby_loading"))}</div>`;
+  const res = await fetchNearbyEateries(area.lat, area.lng, area.dish_keyword || "", true, 4500);
+  box.innerHTML = renderNearbyResultsHtml(res);
+  if (btn) btn.disabled = false;
+  if (showToastIfEmpty && !res.found) showAeroToast(res.message || t("nearby_no_data"));
 }
 
 function locateCustomerOnMap() {
@@ -3215,6 +3456,7 @@ async function loadVisionSample(id) {
     staff_card_vi: s.staff_card_vi || "",
     pronounce_text: s.pronounce_text || tr.title,
     near_spot_id: s.near_spot_id || "",
+    search_area: s.search_area || null,
     mode: s.group === "heritage" ? "heritage" : "dish",
   });
 }
@@ -3315,12 +3557,30 @@ function renderVisionResult(data) {
   document.getElementById("visionAllergens").innerHTML = (data.allergens || []).map((a) => `<span class="allergy-pill">${a}</span>`).join("");
 
   const bar = document.getElementById("nearSpotBar");
-  const spot = state.catalog.destinations.find((d) => d.id === data.near_spot_id);
+  const lbl = document.getElementById("nearSpotLabel");
+  const mapLink = document.getElementById("nearSpotMapLink");
+  const findBtn = document.getElementById("lensFindNearbyBtn");
+  const resBox = document.getElementById("lensNearbyResult");
+  resBox?.classList.add("hidden");
+  if (resBox) resBox.innerHTML = "";
+
+  const spot = data.near_spot_id ? state.catalog.destinations.find((d) => d.id === data.near_spot_id) : null;
   if (spot) {
     bar.classList.remove("hidden");
+    if (lbl) lbl.textContent = t("near_lbl");
     document.getElementById("nearSpotName").textContent = loc(spot.name);
     document.getElementById("nearSpotMeta").textContent = `${spot.distance_km} km • ${spot.is_24h ? "24/24" : `${spot.open_time} - ${spot.close_time}`}`;
-    document.getElementById("nearSpotMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${loc(spot.name)} ${loc(spot.address)}`)}`;
+    mapLink.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${loc(spot.name)} ${loc(spot.address)}`)}`;
+    mapLink.classList.remove("hidden");
+    findBtn?.classList.add("hidden");
+  } else if (data.search_area) {
+    bar.classList.remove("hidden");
+    if (lbl) lbl.textContent = t("near_area_lbl");
+    document.getElementById("nearSpotName").textContent = loc(data.search_area.area_label) || t("area_zone_badge");
+    document.getElementById("nearSpotMeta").textContent = data.search_area.dish_keyword ? `#${data.search_area.dish_keyword}` : "";
+    mapLink.classList.add("hidden");
+    findBtn?.classList.remove("hidden");
+    loadLensNearbyEateries(data.search_area, false);
   } else {
     bar.classList.add("hidden");
   }
@@ -4054,6 +4314,13 @@ function openSpotDetail(spotId) {
   document.getElementById("spotSpecTravel").textContent = t("sd_travel_tpl", { km: s.distance_km, m: s.travel_minutes_oneway });
   document.getElementById("spotSpecAddr").textContent = loc(s.address);
   document.getElementById("spotDetailMapBtn").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${loc(s.name)} ${loc(s.address)}`)}`;
+  const nbBox = document.getElementById("spotDetailNearbyBox");
+  const nbRes = document.getElementById("spotDetailNearbyResult");
+  if (nbBox && nbRes) {
+    nbRes.classList.add("hidden");
+    nbRes.innerHTML = "";
+    nbBox.classList.toggle("hidden", s.exact_venue !== false);
+  }
   document.getElementById("spotDetailModal").classList.remove("hidden");
 }
 

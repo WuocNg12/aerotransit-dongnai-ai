@@ -485,7 +485,15 @@
 
       <!-- Khu vực kết quả hiển thị sau khi tạo lịch trình -->
       <section id="resultArea" class="results-grid hidden">
-        <div class="results-left">
+        <div class="results-left result-master-shell" id="resultMasterShell">
+          <div class="result-zone-bar">
+            <span class="zone-pill is-result">
+              <span class="zone-dot" aria-hidden="true"></span>
+              <span data-i18n="res_zone_badge">KẾT QUẢ LỊCH TRÌNH CỦA BẠN</span>
+            </span>
+            <span class="zone-config-echo num" id="resConfigEcho"></span>
+          </div>
+
           <div class="boarding-pass" id="boardingPass">
             <div class="bp-main">
               <div class="bp-meta-row">
@@ -519,9 +527,12 @@
             </div>
           </div>
 
-          <div id="spotsSection" class="spots-section hidden">
+          <div id="spotsSection" class="spots-section result-subblock hidden">
             <div class="spots-head-row">
-              <h3 class="section-heading" data-i18n="sec_spots">Điểm đến đang mở cửa</h3>
+              <h3 class="section-heading res-sec-title">
+                <span class="res-sec-num num">01</span>
+                <span data-i18n="sec_spots">Điểm đến trong lịch trình</span>
+              </h3>
               <div class="removed-spots-bar hidden" id="removedSpotsBar">
                 <span id="removedSpotsCount"></span>
                 <button type="button" class="rem-act-btn" id="restoreSpotsBtn" data-i18n="btn_restore_spots">Khôi phục lại</button>
@@ -538,10 +549,25 @@
             </div>
           </div>
 
-          <div class="card aero-map-card hidden" id="aeroMapCard">
+          <!-- Bảng mốc thời gian mở sẵn để khách nhìn liền mạch -->
+          <div class="card timeline-card result-subblock" id="timelineCard">
+            <button type="button" class="collapse-head" id="toggleTimelineBtn" aria-expanded="true" aria-controls="timelineList">
+              <span class="res-sec-title">
+                <span class="res-sec-num num">02</span>
+                <span data-i18n="sec_timeline">Bảng chi tiết từng mốc giờ</span>
+              </span>
+              <span class="tl-head-right">
+                <span class="safe-chip num" id="timelineSafeChip">Dự phòng 60p</span>
+                <span class="tl-toggle-pill" id="timelineToggleLabel" data-i18n="map_close_btn">Thu gọn</span>
+              </span>
+            </button>
+            <div class="stepper" id="timelineList"></div>
+          </div>
+
+          <div class="card aero-map-card result-subblock hidden" id="aeroMapCard">
             <button type="button" class="aero-map-toggle" id="aeroMapToggleBtn" aria-expanded="false" aria-controls="aeroMapBody">
               <div class="aero-map-toggle-left">
-                <span class="aero-map-toggle-ico" aria-hidden="true"><span data-icon="pin"></span></span>
+                <span class="res-sec-num num is-map">03</span>
                 <div class="aero-map-toggle-copy">
                   <strong data-i18n="map_title">Bản đồ lộ trình đường bộ</strong>
                   <small id="mapSummaryMeta" data-i18n="map_loading_route">Đang tính tuyến đường bộ thực tế...</small>
@@ -558,6 +584,10 @@
                   <span class="mini-svg" data-icon="pin"></span>
                   <span data-i18n="map_locate">Định vị của tôi</span>
                 </button>
+                <button type="button" class="map-ctl-btn map-nearby-btn" id="mapNearbyBtn">
+                  <span class="mini-svg" data-icon="dining"></span>
+                  <span data-i18n="map_nearby_btn">Quán ăn gần đây</span>
+                </button>
                 <button type="button" class="map-ctl-btn" id="mapLayerBtn" data-i18n="map_layer_sat">Vệ tinh</button>
                 <a class="map-ctl-btn map-gmaps-link" id="mapOpenGmapsBtn" href="https://www.google.com/maps" target="_blank" rel="noopener" data-i18n="map_open_gmaps">Chỉ đường Google Maps</a>
               </div>
@@ -569,6 +599,7 @@
                   <button type="button" class="map-u-clear" id="mapClearUserBtn" aria-label="Tắt định vị">✕</button>
                 </div>
               </div>
+              <div class="map-nearby-bar hidden" id="mapNearbyBar"></div>
               <div class="map-route-strip" id="mapRouteStrip" aria-label="Thứ tự điểm dừng"></div>
               <div class="aero-map-stage">
                 <div class="aero-map-canvas" id="aeroMapCanvas" aria-label="Bản đồ lộ trình đường bộ TP. Đồng Nai"></div>
@@ -577,23 +608,18 @@
               <div class="map-fallback-note hidden" id="mapFallbackNote" data-i18n="map_fallback">Bản đồ trực tuyến đang tạm bận. Bấm Chỉ đường Google Maps ở trên để xem lộ trình.</div>
             </div>
           </div>
-
-          <!-- Lịch trình chi tiết thu gọn mặc định -->
-          <div class="card timeline-card">
-            <button type="button" class="collapse-head" id="toggleTimelineBtn" aria-expanded="false">
-              <span data-i18n="sec_timeline">Xem chi tiết từng mốc giờ</span>
-              <span class="safe-chip num" id="timelineSafeChip">Dự phòng 60p</span>
-            </button>
-            <div class="stepper hidden" id="timelineList"></div>
-          </div>
         </div>
 
         <aside class="results-right">
-          <div class="card concierge-card" id="conciergeCard">
-            <div class="concierge-head">
+          <div class="card concierge-card chatbot-shell" id="conciergeCard">
+            <div class="concierge-head chatbot-head">
               <div class="concierge-brand">
                 <div class="ai-orb" aria-hidden="true"><span data-icon="concierge"></span></div>
                 <div>
+                  <span class="chat-zone-pill">
+                    <span class="chat-online-dot" aria-hidden="true"></span>
+                    <span data-i18n="chat_zone_badge">CHATBOT HỖ TRỢ</span>
+                  </span>
                   <strong data-i18n="ai_title">Trợ lý Hành trình</strong>
                   <small data-i18n="ai_sub">Hỏi chi tiết lịch trình, chi phí, đường đi</small>
                 </div>
@@ -601,36 +627,44 @@
               <button type="button" class="clear-chat-btn hidden" id="clearChatBtn" data-i18n="btn_clear_chat">Xóa</button>
             </div>
 
-            <div class="ai-brief-box">
-              <p class="ai-summary" id="aiStoryText"></p>
+            <div class="chatbot-body">
+              <div class="chat-msg ai chat-intro-msg">
+                <div class="chat-bubble chat-intro-bubble">
+                  <span class="chat-sender-tag" data-i18n="chat_intro_sender">Trợ lý AeroTransit • Tóm tắt &amp; hỗ trợ</span>
+                  <p class="ai-summary" id="aiStoryText"></p>
+                </div>
+              </div>
+
+              <div class="chat-thread" id="chatThread" aria-live="polite"></div>
+
+              <div class="quick-ask-list" id="quickAskRow">
+                <button type="button" class="quick-q" data-i18n="qq_1">Giá vé &amp; giờ mở cửa các điểm này</button>
+                <button type="button" class="quick-q" data-i18n="qq_2">Đi cùng gia đình lớn tuổi cần lưu ý gì?</button>
+                <button type="button" class="quick-q" data-i18n="qq_3">Gửi hành lý lớn &amp; gọi taxi tại sân bay</button>
+              </div>
+
+              <form class="chat-input-row" id="chatForm">
+                <input type="text" id="chatInput" maxlength="380" data-i18n-placeholder="chat_ph" placeholder="Đặt câu hỏi cụ thể về lịch trình, giá vé..." />
+                <button type="submit" class="send-btn" id="chatSendBtn" aria-label="Gửi">
+                  <span class="mini-svg" data-icon="send"></span>
+                </button>
+              </form>
             </div>
-
-            <div class="chat-thread" id="chatThread" aria-live="polite"></div>
-
-            <div class="quick-ask-list" id="quickAskRow">
-              <button type="button" class="quick-q" data-i18n="qq_1">Giá vé &amp; giờ mở cửa các điểm này</button>
-              <button type="button" class="quick-q" data-i18n="qq_2">Đi cùng gia đình lớn tuổi cần lưu ý gì?</button>
-              <button type="button" class="quick-q" data-i18n="qq_3">Gửi hành lý lớn &amp; gọi taxi tại sân bay</button>
-            </div>
-
-            <form class="chat-input-row" id="chatForm">
-              <input type="text" id="chatInput" maxlength="380" data-i18n-placeholder="chat_ph" placeholder="Đặt câu hỏi cụ thể về lịch trình, giá vé..." />
-              <button type="submit" class="send-btn" id="chatSendBtn" aria-label="Gửi">
-                <span class="mini-svg" data-icon="send"></span>
-              </button>
-            </form>
           </div>
         </aside>
       </section>
 
-      <!-- Danh sách 21 điểm đến & đặc sản TP. Đồng Nai -->
-      <section class="explore-catalog-section" id="exploreAllSection">
-        <button type="button" class="explore-toggle-card" id="exploreToggleBtn" aria-expanded="false" aria-controls="exploreCollapsibleBody">
+      <!-- Danh mục xem trước 21 điểm đến & đặc sản (tách biệt với kết quả lịch trình) -->
+      <section class="explore-catalog-section preview-zone-shell" id="exploreAllSection">
+        <div class="section-zone-divider">
+          <span data-i18n="preview_zone_badge">DANH MỤC THAM KHẢO • XEM TRƯỚC 21 ĐIỂM ĐẾN</span>
+        </div>
+        <button type="button" class="explore-toggle-card is-preview-card" id="exploreToggleBtn" aria-expanded="false" aria-controls="exploreCollapsibleBody">
           <div class="explore-toggle-left">
             <span class="explore-toggle-ico" aria-hidden="true"><span data-icon="compass"></span></span>
             <div class="explore-toggle-copy">
               <strong data-i18n="ex_title">Khám phá địa điểm &amp; ẩm thực TP. Đồng Nai</strong>
-              <span data-i18n="ex_toggle_sub">Xem trọn bộ 21 điểm đến, đặc sản, giá vé và giờ mở cửa</span>
+              <span data-i18n="ex_toggle_sub">Danh sách tra cứu tham khảo toàn bộ 21 điểm đến (độc lập với lịch trình của bạn)</span>
             </div>
           </div>
           <div class="explore-toggle-right">
@@ -744,15 +778,17 @@
               <div class="tag-list" id="visionAllergens"></div>
             </div>
 
-            <!-- Điểm thưởng thức gần sân bay nhất -->
+            <!-- Điểm thưởng thức gần sân bay nhất hoặc tìm quán theo khu vực -->
             <div class="near-spot-bar hidden" id="nearSpotBar">
-              <div>
-                <small data-i18n="near_lbl">Gợi ý nơi thưởng thức / tham quan gần nhất</small>
+              <div class="ns-info">
+                <small id="nearSpotLabel" data-i18n="near_lbl">Gợi ý nơi thưởng thức / tham quan gần nhất</small>
                 <strong id="nearSpotName"></strong>
                 <span class="num" id="nearSpotMeta"></span>
               </div>
               <a class="spot-btn-ghost" id="nearSpotMapLink" target="_blank" rel="noopener" data-i18n="btn_map">Xem bản đồ</a>
+              <button type="button" class="spot-btn-ask hidden" id="lensFindNearbyBtn" data-i18n="btn_find_nearby">Tìm quán ăn gần nhất</button>
             </div>
+            <div class="nearby-results-box hidden" id="lensNearbyResult"></div>
 
             <!-- Hỏi thêm về món/di sản này -->
             <form class="chat-input-row" id="lensAskForm">
@@ -1204,6 +1240,11 @@
             <small data-i18n="sd_addr">Địa chỉ</small>
             <strong id="spotSpecAddr"></strong>
           </div>
+        </div>
+
+        <div class="spot-nearby-section hidden" id="spotDetailNearbyBox">
+          <button type="button" class="nearby-trigger-btn" id="spotDetailNearbyBtn" data-i18n="btn_find_nearby_zone">Tìm quán ăn gần khu vực này</button>
+          <div class="nearby-results-box hidden" id="spotDetailNearbyResult"></div>
         </div>
 
         <div class="modal-actions-row">
